@@ -6,7 +6,7 @@ A REGRA DE OURO
 Nunca mande tudo de uma vez. Mensagem grande + link logo de cara = parece
 spam, e ninguem le. Va por etapas, como numa conversa normal:
   1) cumprimento curto  ->  espera responder
-  2) pergunta simples   ->  espera responder
+  2) achar o responsavel -> espera responder
   3) so entao o link
 
 Troque o que esta entre [colchetes]. Mande uma por uma, nunca em massa.
@@ -34,30 +34,17 @@ Falo com o responsavel pela [nome da lanchonete]?
 
 (espere a resposta)
 
-ETAPA 3 - pergunta que faz pensar
----------------------------------
+ETAPA 3 - direto ao ponto, com o link
+-------------------------------------
 Prazer, meu nome e [seu nome], sou aqui da regiao. Vi voces no Google
-Maps e fiquei curioso: hoje os pedidos de voces chegam mais pelo iFood
-ou pelo WhatsApp?
+Maps e reparei que ainda nao tem um site. Com um cardapio online, mais
+gente consegue pedir direto pelo WhatsApp de voces, sem pagar comissao
+de aplicativo. Fiz esse exemplo pra mostrar como fica:
+[link da lanchonete]
 
 (espere a resposta)
 
-ETAPA 4 - mostrar o exemplo (adapte a resposta dele)
-----------------------------------------------------
-Se respondeu "iFood":
-  Entendi! E o iFood leva uma comissao boa de cada pedido, ne? Eu monto
-  cardapio digital pra lanchonete aqui do bairro: o cliente escolhe o
-  lanche e o pedido cai direto no WhatsApp de voces, sem comissao.
-  Fiz esse exemplo pra mostrar como fica, da uma olhada:
-  [link da lanchonete]
-
-Se respondeu "WhatsApp":
-  Legal! E da trabalho ficar mandando cardapio e somando pedido na mao,
-  ne? Eu monto um cardapio digital em que o cliente escolhe tudo e o
-  pedido ja chega pronto no WhatsApp, com total e endereco.
-  Fiz esse exemplo, da uma olhada: [link da lanchonete]
-
-ETAPA 5 - o preco (so depois que ele gostar)
+ETAPA 4 - o preco (so depois que ele gostar)
 --------------------------------------------
 Faco o de voces com o nome, os lanches e as fotos de voces. Fica R$ 120,
 pagamento unico, sem mensalidade, pronto em 2 dias. Quer que eu faca?
@@ -75,16 +62,13 @@ ETAPA 2:  Falo com o responsavel pela [nome da barbearia]?
 
 ETAPA 3:
 Prazer, sou o [seu nome], aqui da regiao. Vi a barbearia de voces no
-Google Maps. Hoje os clientes agendam como, pelo WhatsApp ou chegam direto?
+Google Maps e reparei que ainda nao tem um site. Com um site de
+agendamento, o cliente escolhe o servico, o dia e o horario, e ja chega
+tudo certinho no WhatsApp de voces. Fiz esse exemplo pra mostrar como
+fica: [link da barbearia]
 (espere)
 
 ETAPA 4:
-Entendi! Eu monto site pra barbearia com agendamento: o cliente escolhe
-o servico, o barbeiro, o dia e o horario, e ja chega tudo certinho no
-WhatsApp de voces. Fiz esse exemplo, olha so como fica:
-[link da barbearia]
-
-ETAPA 5:
 Faco o de voces com o nome, os precos e as fotos da barbearia. Fica
 R$ 80, pagamento unico, pronto em 2 dias. Bora?
 

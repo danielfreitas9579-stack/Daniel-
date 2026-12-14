@@ -1,98 +1,158 @@
-MENSAGENS DE VENDA - SITES PARA COMERCIOS
-============================================
+MENSAGENS DE VENDA - JEITO HUMANO, EM ETAPAS
+=============================================
 
-Troque o que esta entre [colchetes] antes de enviar.
-Links dos exemplos (ative o link publico em "Compartilhar" antes de mandar):
+A REGRA DE OURO
+---------------
+Nunca mande tudo de uma vez. Mensagem grande + link logo de cara = parece
+spam, e ninguem le. Va por etapas, como numa conversa normal:
+  1) cumprimento curto  ->  espera responder
+  2) pergunta simples   ->  espera responder
+  3) so entao o link
+
+Troque o que esta entre [colchetes]. Mande uma por uma, nunca em massa.
+Links dos exemplos (ative o link publico em "Compartilhar"):
 - Barbearia:  https://claude.ai/artifact/PnxwozsQ4u1pUeEtHzuVAD
 - Lanchonete: https://claude.ai/artifact/9JqQr7mS87JBKpu5mJ9E88
 
-
-PASSO 0 - ACHAR CLIENTES NO GOOGLE MAPS
----------------------------------------
-1. Pesquise: "barbearia [seu bairro]", "lanchonete [seu bairro]",
-   "hamburgueria [seu bairro]", "acai [seu bairro]".
-2. Abra cada lugar. Se NAO tiver o botao "Site" (ou se o site for so o
-   Instagram), anote: nome, bairro e WhatsApp.
-3. Prefira quem tem nota 4 ou mais e muitas avaliacoes.
-4. Meta: lista com 20 a 30 lugares.
+Melhores horarios: lanchonete de 14h as 17h (antes do movimento).
+Barbearia de manha ou no meio da tarde, em dia de semana.
 
 
-MENSAGEM 1 - PRIMEIRO CONTATO (BARBEARIA)
------------------------------------------
-Ola, tudo bem? Vi a [nome da barbearia] no Google Maps e reparei que voces
-ainda nao tem site. Eu faco sites com agendamento: o cliente escolhe o
-servico, o barbeiro, o dia e o horario, e o pedido chega pronto no
-WhatsApp de voces. Olha um exemplo de como fica: [link da barbearia]
-Faco o de voces por R$ 80, pronto em ate 2 dias. Posso fazer?
+=============================================
+LANCHONETE
+=============================================
 
+ETAPA 1 - so o cumprimento
+--------------------------
+Boa tarde! Tudo bem?
 
-MENSAGEM 1 - PRIMEIRO CONTATO (LANCHONETE)
-------------------------------------------
-Ola! Vi a [nome da lanchonete] no Google Maps. Voces recebem pedidos pelo
-WhatsApp? Eu faco um cardapio digital com carrinho: o cliente monta o
-pedido e ele chega pronto no WhatsApp de voces, com total e endereco,
-sem pagar comissao de aplicativo. Olha um exemplo: [link da lanchonete]
-Faco o de voces por R$ 120, pronto em 2 dias. Posso fazer?
+(espere a resposta)
 
+ETAPA 2 - achar o dono
+----------------------
+Falo com o responsavel pela [nome da lanchonete]?
 
-MENSAGEM 2 - SE NAO RESPONDER (mandar 2 dias depois)
+(espere a resposta)
+
+ETAPA 3 - pergunta que faz pensar
+---------------------------------
+Prazer, meu nome e [seu nome], sou aqui da regiao. Vi voces no Google
+Maps e fiquei curioso: hoje os pedidos de voces chegam mais pelo iFood
+ou pelo WhatsApp?
+
+(espere a resposta)
+
+ETAPA 4 - mostrar o exemplo (adapte a resposta dele)
 ----------------------------------------------------
-Oi, [nome]! Passando so pra saber se voce chegou a ver o exemplo que
-mandei. Se quiser, faco uma versao rapidinha com o nome de voces pra voce
-ver como ficaria, sem compromisso.
+Se respondeu "iFood":
+  Entendi! E o iFood leva uma comissao boa de cada pedido, ne? Eu monto
+  cardapio digital pra lanchonete aqui do bairro: o cliente escolhe o
+  lanche e o pedido cai direto no WhatsApp de voces, sem comissao.
+  Fiz esse exemplo pra mostrar como fica, da uma olhada:
+  [link da lanchonete]
+
+Se respondeu "WhatsApp":
+  Legal! E da trabalho ficar mandando cardapio e somando pedido na mao,
+  ne? Eu monto um cardapio digital em que o cliente escolhe tudo e o
+  pedido ja chega pronto no WhatsApp, com total e endereco.
+  Fiz esse exemplo, da uma olhada: [link da lanchonete]
+
+ETAPA 5 - o preco (so depois que ele gostar)
+--------------------------------------------
+Faco o de voces com o nome, os lanches e as fotos de voces. Fica R$ 120,
+pagamento unico, sem mensalidade, pronto em 2 dias. Quer que eu faca?
 
 
-RESPOSTAS PRONTAS PARA DUVIDAS
-------------------------------
+=============================================
+BARBEARIA
+=============================================
+
+ETAPA 1:  Bom dia! Tudo certo?
+(espere)
+
+ETAPA 2:  Falo com o responsavel pela [nome da barbearia]?
+(espere)
+
+ETAPA 3:
+Prazer, sou o [seu nome], aqui da regiao. Vi a barbearia de voces no
+Google Maps. Hoje os clientes agendam como, pelo WhatsApp ou chegam direto?
+(espere)
+
+ETAPA 4:
+Entendi! Eu monto site pra barbearia com agendamento: o cliente escolhe
+o servico, o barbeiro, o dia e o horario, e ja chega tudo certinho no
+WhatsApp de voces. Fiz esse exemplo, olha so como fica:
+[link da barbearia]
+
+ETAPA 5:
+Faco o de voces com o nome, os precos e as fotos da barbearia. Fica
+R$ 80, pagamento unico, pronto em 2 dias. Bora?
+
+
+=============================================
+SE NAO RESPONDER
+=============================================
+Nao respondeu a etapa 1 ou 2: mande de novo so no dia seguinte, em outro
+horario:  "Oi, boa tarde! Consegue me responder rapidinho?"
+
+Viu o link e sumiu (2 dias depois):
+"Oi, [nome]! Conseguiu ver o exemplo? Se quiser, monto uma previa
+rapidinha com o nome de voces, sem compromisso nenhum."
+
+Depois disso, nao insista mais. Parta para o proximo da lista.
+
+
+=============================================
+RESPOSTAS PRONTAS
+=============================================
 "Ta caro":
-Entendo! Posso fazer por R$ [valor menor] se fecharmos hoje. E lembra:
-e pagamento unico, sem mensalidade, e cada pedido que chega pelo site e
-um pedido sem comissao de aplicativo.
+Entendo. Consigo fazer por R$ [valor menor] se fecharmos hoje. E e
+pagamento unico: com poucos pedidos sem comissao ja se paga.
 
 "Ja tenho Instagram":
 O Instagram e otimo pra divulgar! O site complementa: voce coloca o link
-na bio e o cliente ja ve precos e faz o pedido/agendamento direto, sem
-ficar perguntando no direct.
+na bio e o cliente ja ve tudo e pede direto, sem ficar perguntando preco
+no direct.
 
 "Vou pensar":
-Claro, sem pressa! Posso te mandar uma previa com o nome e os precos de
-voces pra ajudar a decidir?
+Claro, sem pressa! Posso montar uma previa com o nome de voces pra
+ajudar a decidir?
+
+"Quem e voce?" / "Como conseguiu meu numero?":
+Sou [seu nome], moro aqui na regiao e faco sites pra comercio local.
+Peguei o contato de voces no Google Maps. Se nao tiver interesse, sem
+problema, desculpa o incomodo!
 
 
-MENSAGEM 3 - QUANDO O CLIENTE TOPAR
------------------------------------
-Que otimo! Pra montar o site, me manda por aqui:
+=============================================
+QUANDO FECHAR
+=============================================
+Pra montar, me manda por aqui:
 1. Nome do estabelecimento (e logo, se tiver)
-2. Lista de servicos/lanches com os precos
+2. Lista de lanches/servicos com precos
 3. Horario de funcionamento
 4. Endereco
-5. Numero de WhatsApp que vai receber os pedidos
-6. Algumas fotos (do local, dos cortes ou dos lanches)
-O pagamento e metade agora (R$ [metade]) e metade na entrega.
+5. WhatsApp que vai receber os pedidos
+6. Algumas fotos (dos lanches, dos cortes ou do local)
+Pagamento: metade agora (R$ [metade]) e metade na entrega.
 Meu Pix: [sua chave Pix]
 
+ENTREGA:
+Pronto, [nome]! O site de voces esta no ar: [link]
+Testa fazendo um pedido. Qualquer ajuste, e so falar.
+Pode mandar o restante (R$ [metade]) no Pix: [chave Pix]
+Dica: coloca o link na bio do Instagram e no Google Maps.
 
-MENSAGEM 4 - ENTREGA DO SITE
-----------------------------
-Pronto, [nome]! O site de voces esta no ar: [link do site]
-Testa fazendo um pedido/agendamento. Se quiser mudar alguma coisa,
-e so me falar. Pode me mandar o restante (R$ [metade]) no Pix: [chave Pix]
-Dica: coloca esse link na bio do Instagram e no Google Maps.
-
-
-MENSAGEM 5 - PEDIR INDICACAO
-----------------------------
-Obrigado pela confianca, [nome]! Se voce conhecer outro comerciante que
-precise de site, me indica? Pra cada indicacao que fechar, te dou
-R$ 20 de desconto em qualquer alteracao futura.
+INDICACAO:
+Valeu demais pela confianca! Se conhecer outro comerciante que precise
+de site, me indica? Ajuda muito quem ta comecando.
 
 
-METAS
------
-- Mandar a Mensagem 1 para 20 a 30 lugares.
-- 2 clientes de lanchonete (R$ 120) ou 2 de barbearia (R$ 80) ja passam
-  de R$ 110.
-- Quando alguem topar, mande os dados para o Claude montar o site.
-
-CUIDADO: nao mande mensagem em massa para quem nao conhece (o WhatsApp
-pode bloquear seu numero). Mande uma por uma, com o nome do lugar.
+=============================================
+IMPORTANTE
+=============================================
+- Seja sempre voce mesmo. NAO finja ser cliente: quando a pessoa
+  descobre, perde a confianca e voce perde a venda.
+- Mensagens curtas, uma ideia por vez, como se fosse um vizinho.
+- Use o nome do lugar sempre, assim nao parece automatico.
+- Meta: comecar 20 a 30 conversas. Com 2 vendas voce ja passa de R$ 110.

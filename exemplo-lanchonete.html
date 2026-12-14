@@ -204,7 +204,7 @@ textarea{min-height:64px;resize:vertical}
   <div class="sheet" id="done" role="dialog" aria-modal="true" aria-label="Pedido concluído">
     <div class="sh"><h2>Pedido concluído</h2><button class="x" type="button" data-close aria-label="Fechar">✕</button></div>
     <div class="sb" id="doneBody"></div>
-    <div class="sf ff" style="gap:8px"><button class="btn wa" type="button" id="reopen">Abrir o WhatsApp de novo</button><button class="btn ghost" type="button" data-close>Voltar ao cardápio</button></div>
+    <div class="sf ff" style="gap:8px"><button class="btn wa" type="button" id="reopen">Abrir o WhatsApp</button><button class="btn ghost" type="button" data-close>Voltar ao cardápio</button></div>
   </div>
 </div>
 
@@ -223,8 +223,10 @@ function sfx(kind){try{AC=AC||new (window.AudioContext||window.webkitAudioContex
  if(kind==='add'){tone(523,0,.12,'triangle');tone(784,.08,.18,'triangle')}
  if(kind==='done'){tone(523,0,.18);tone(659,.12,.18);tone(784,.24,.2);tone(1047,.36,.45,'triangle',.2)}
 }catch(e){}}
-function say(t){try{const ss=window.speechSynthesis;if(!ss)return;ss.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=1.02;u.pitch=1.1;
- const v=ss.getVoices().find(v=>/pt[-_]BR/i.test(v.lang))||ss.getVoices().find(v=>/^pt/i.test(v.lang));if(v)u.voice=v;ss.speak(u)}catch(e){}}
+function say(t,cb){let fired=false;const done=()=>{if(fired)return;fired=true;cb&&cb()};
+ try{const ss=window.speechSynthesis;if(!ss){setTimeout(done,1500);return}ss.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=1.02;u.pitch=1.1;
+ const v=ss.getVoices().find(v=>/pt[-_]BR/i.test(v.lang))||ss.getVoices().find(v=>/^pt/i.test(v.lang));if(v)u.voice=v;
+ u.onend=()=>setTimeout(done,300);u.onerror=done;ss.speak(u);setTimeout(done,7000)}catch(e){setTimeout(done,1500)}}
 try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
 
 /* ---------- desenhos ---------- */
@@ -391,18 +393,17 @@ $('send').onclick=()=>{
   if(mode==='entrega'){L.push('Entregar em: '+$('ad').value.trim());if($('cp').value.trim())L.push('Complemento: '+$('cp').value.trim())}else L.push('Vou retirar no balcão');
   L.push('Pagamento: '+$('pay').value+($('pay').value==='Dinheiro'&&$('tr').value?' (troco para R$ '+$('tr').value+')':''));
   lastUrl='https://wa.me/'+PHONE+'?text='+encodeURIComponent(L.join('\n'));
-  openWA();
   const rs=cart.map(l=>`<div><span>${l.q}x ${items[l.i].n}</span><span>${brl(lineUnit(l)*l.q)}</span></div>`).join('');
   const ent=mode==='entrega';
   $('doneBody').innerHTML=`<div class="ok"><div class="chk"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
    <h3>Pedido concluído!</h3><p>Obrigado, ${esc($('nm').value.trim().split(' ')[0])}! Seu pedido foi montado e aberto no WhatsApp da lanchonete.</p><span class="num">Pedido #${num}</span></div>
    <ul class="tl"><li class="on"><b>✓</b><span>Pedido montado<small>Itens, endereço e pagamento já estão na mensagem.</small></span></li>
-   <li><b>2</b><span>Toque em enviar no WhatsApp<small>Se a conversa não abriu, use o botão verde abaixo.</small></span></li>
+   <li><b>2</b><span>Toque em enviar no WhatsApp<small><span id="waNote">O WhatsApp abre em instantes.</span> Se não abrir, use o botão verde abaixo.</small></span></li>
    <li><b>3</b><span>A lanchonete confirma<small>Você recebe a confirmação e o tempo de ${ent?'entrega':'preparo'} pelo WhatsApp.</small></span></li>
    <li><b>4</b><span>${ent?'Saiu para entrega':'Pronto para retirar'}<small>${ent?'Previsão de 30 a 45 minutos.':'Retire no balcão na Rua Exemplo, 456.'}</small></span></li></ul>
    <div class="rs">${rs}<div style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:700"><span>Total</span><span>${brl(t)}</span></div><div><span>Pagamento</span><span>${esc($('pay').value)}</span></div></div>`;
   cart=[];save();renderMenu();renderCart();
-  show('done');sfx('done');const nome=$('nm').value.trim().split(' ')[0];say(`Parabéns pelo pedido${nome?', '+nome:''}! Seu lanche já vai começar a ser preparado.`);
+  show('done');sfx('done');const nome=$('nm').value.trim().split(' ')[0];say(`Parabéns pelo pedido${nome?', '+nome:''}! Seu lanche já vai começar a ser preparado.`,()=>{$('waNote').textContent='Abrindo o WhatsApp…';openWA()});
 };
 let lastUrl='';
 function openWA(){if(!lastUrl)return;const a=document.createElement('a');a.href=lastUrl;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}

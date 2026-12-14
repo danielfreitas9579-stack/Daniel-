@@ -4,191 +4,278 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exemplo de site para barbearia</title>
-<meta name="claude:search" content="Página de exemplo de uma barbearia fictícia, feita para mostrar a donos de negócios locais como fica um site simples. Tem serviços com preços, horários, endereço e botão para agendar pelo WhatsApp. Visual vermelho escuro com detalhes dourados e ilustração de poste de barbeiro, no estilo landing page de uma página.">
+<meta name="claude:search" content="Site de exemplo de uma barbearia fictícia, feito para mostrar a donos de negócios locais como fica um site profissional. O visitante escolhe serviço, barbeiro, dia e horário e confirma o agendamento pelo WhatsApp; há tabela de preços, equipe, galeria, plano mensal, perguntas frequentes e localização. Visual claro e sóbrio em preto, branco e vermelho, no estilo de site de barbearia moderna.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--red:#7a1420;--deep:#4a0b13;--gold:#d9a441;--bg:light-dark(#fbf7f1,#120d0d);--card:light-dark(#ffffff,#1d1515);--ink:light-dark(#1b1414,#f3ebe3);--soft:light-dark(#6b5d58,#b9aaa2);--line:light-dark(#eadfd3,#33292a)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1012);--alt:light-dark(#f4f2ef,#17181b);--card:light-dark(#ffffff,#1c1d21);--ink:light-dark(#141416,#f2f0ec);--soft:light-dark(#5f5d5a,#a9a6a1);--line:light-dark(#e6e2dc,#2c2d32);--red:#b3121f;--dark:#141416;--wa:#1fa855}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
-h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.5px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+h1,h2,.logo{font-family:Oswald,Impact,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h3{margin:0;font-size:18px}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.demo{background:var(--gold);color:#1b1414;text-align:center;font-size:13px;padding:6px 12px;font-weight:600}
-nav{background:var(--deep);color:#f6eee6;position:sticky;top:0;z-index:5}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap}
-.logo{font-family:Anton,sans-serif;font-size:22px;letter-spacing:1px}
-.logo span{color:var(--gold)}
-.links{display:flex;gap:18px;font-weight:600;font-size:15px}
-.links a{text-decoration:none;padding:10px 0}
-@media(max-width:640px){.links{display:none}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:#25d366;color:#0b2b16;font-weight:700;text-decoration:none;border:0;font-size:16px}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.btn.ghost{background:transparent;color:#f6eee6;border:2px solid #f6eee6}
-.hero{background:var(--red);color:#f6eee6}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding-block:48px}
-.hero h1{font-size:clamp(40px,7vw,72px)}
-.hero h1 em{font-style:normal;color:var(--gold)}
-.hero p{font-size:18px;max-width:34ch;color:#f1dcd6;margin:18px 0 26px}
+.demo{background:#ffe08a;color:#3a2c00;text-align:center;font-size:13px;padding:6px 12px}
+.top{background:var(--dark);color:#cfccc6;font-size:13px}
+.top .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:8px}
+.top b{color:#fff;font-weight:600}
+nav{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.logo{font-size:24px;letter-spacing:1px;display:flex;align-items:center;gap:10px;text-decoration:none}
+.pole{width:14px;height:30px;border-radius:7px;background:repeating-linear-gradient(135deg,var(--red) 0 6px,#fff 6px 12px,#1d3f8f 12px 18px,#fff 18px 24px);border:2px solid var(--ink)}
+.links{display:flex;gap:22px;font-weight:500;font-size:15px}
+.links a{text-decoration:none;padding:10px 0}.links a:hover{color:var(--red)}
+@media(max-width:860px){.links{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:8px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;border:0;font:600 16px Inter,sans-serif;cursor:pointer}
+.btn.wa{background:var(--wa)}
+.btn.line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hero{background:linear-gradient(180deg,#141416 0,#1e1f23 100%);color:#f2f0ec}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px;align-items:center;padding-block:56px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-block:36px}}
+.kicker{display:inline-block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:4px 12px;font-size:13px;color:#e8e4de}
+.hero h1{font-size:clamp(40px,6vw,64px);margin:16px 0;text-transform:uppercase}
+.hero h1 span{color:#ff4d57}
+.hero p{font-size:18px;color:#c9c5bf;max-width:46ch;margin:0 0 24px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px;font-size:14px;color:#f1dcd6}
-.facts b{display:block;font-size:22px;color:#fff}
-.hero svg{width:100%;height:auto;max-height:440px}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-block:32px}.hero svg{max-height:260px;order:-1}}
-section{padding:64px 0}
-.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-.head h2{font-size:clamp(32px,5vw,48px)}
-.head p{margin:0;color:var(--soft);max-width:44ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
-.svc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:6px}
-.svc .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.svc h3{margin:0;font-size:19px}
-.price{font-family:Anton,sans-serif;font-size:28px;color:var(--red)}
-:root[data-theme=dark] .price{color:var(--gold)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .price{color:var(--gold)}}
-.svc p{margin:0;color:var(--soft);font-size:15px}
-.svc small{color:var(--soft);font-size:13px}
-.steps{background:var(--deep);color:#f6eee6}
-.steps .head p{color:#e3c9c2}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
-.step b{font-family:Anton,sans-serif;font-size:44px;color:var(--gold);line-height:1}
-.step h3{margin:8px 0 4px;font-size:19px}
-.step p{margin:0;color:#e3c9c2}
-.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
-@media(max-width:760px){.info{grid-template-columns:1fr}}
-.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.box h3{margin:0 0 14px;font-size:20px}
+.hero .btn.line{color:#fff;border-color:#fff}
+.perks{display:flex;gap:24px;flex-wrap:wrap;margin-top:28px;color:#c9c5bf;font-size:14px}
+.perks div::before{content:"✓ ";color:#ff4d57;font-weight:700}
+.book{background:var(--card);color:var(--ink);border-radius:14px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.book h2{font-size:24px;text-transform:uppercase}
+.book p.sub{margin:4px 0 16px;color:var(--soft);font-size:14px}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+select{width:100%;min-height:46px;font:16px Inter,sans-serif;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;min-height:44px;min-width:56px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;line-height:1.2}
+.chip small{display:block;font-size:12px;color:var(--soft)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true] small{color:inherit}
+.chip:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.sum{margin:16px 0 12px;padding:12px;border-radius:8px;background:var(--alt);font-size:14px;display:flex;justify-content:space-between;gap:10px}
+.sum b{font-size:18px}
+.book .btn{width:100%}
+section{padding:72px 0}
+section.alt{background:var(--alt)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.head h2{font-size:clamp(32px,4.5vw,44px);text-transform:uppercase}
+.head p{margin:0;color:var(--soft);max-width:46ch}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:4px 48px}
+.item{padding:16px 0;border-bottom:1px solid var(--line)}
+.item .l{display:flex;align-items:baseline;gap:10px}
+.item .l i{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.item .l b{font-family:Oswald,sans-serif;font-size:22px;font-weight:500}
+.item p{margin:4px 0 0;color:var(--soft);font-size:14px}
+.tag{font-size:11px;font-weight:700;background:var(--red);color:#fff;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.pro{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pro .ph{aspect-ratio:4/3;display:grid;place-items:center;font:600 56px Oswald,sans-serif;color:#fff}
+.pro div.t{padding:16px}
+.pro p{margin:4px 0 0;color:var(--soft);font-size:14px}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:640px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shot{aspect-ratio:1;border-radius:12px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:600;font-size:14px}
+.shot svg{position:absolute;inset:0;width:100%;height:100%}
+.shot span{position:relative;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:6px}
+.note{margin-top:12px;font-size:13px;color:var(--soft)}
+.plan{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;background:var(--dark);color:#f2f0ec;border-radius:16px;padding:36px}
+@media(max-width:800px){.plan{grid-template-columns:1fr;padding:24px}}
+.plan h2{font-size:clamp(30px,4vw,40px);text-transform:uppercase}
+.plan p{color:#c9c5bf}
+.plan ul{margin:0;padding:0;list-style:none}
+.plan li{padding:10px 0;border-bottom:1px solid #2c2d32}
+.plan li::before{content:"✓ ";color:#ff4d57;font-weight:700}
+.big{font:600 52px Oswald,sans-serif;line-height:1}
+.big small{font-size:18px;color:#c9c5bf;font-family:Inter,sans-serif;font-weight:500}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px;list-style-position:outside}
+details p{margin:0 0 16px;color:var(--soft)}
+.loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px}
+@media(max-width:800px){.loc{grid-template-columns:1fr}}
 table{width:100%;border-collapse:collapse}
 td{padding:10px 0;border-bottom:1px solid var(--line)}
 td:last-child{text-align:right;font-weight:600}
 tr.today td{color:var(--red);font-weight:700}
-:root[data-theme=dark] tr.today td{color:var(--gold)}
-.map{margin-top:16px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.map{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 .map svg{display:block;width:100%;height:auto}
-footer{background:var(--red);color:#f6eee6;padding:48px 0 96px}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
-footer h2{font-size:clamp(30px,5vw,44px)}
-footer p{margin:8px 0 0;color:#f1dcd6}
-.float{position:fixed;right:16px;bottom:16px;z-index:9;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+footer{background:var(--dark);color:#a9a6a1;padding:40px 0 100px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .logo{color:#fff;margin-bottom:8px}
+.float{position:fixed;right:16px;bottom:16px;z-index:9;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
-<div class="demo">Página de exemplo · barbearia fictícia · nome, endereço e telefone são ilustrativos</div>
+<div class="demo">Site de exemplo · barbearia fictícia · nomes, endereço, telefone e fotos são ilustrativos</div>
+
+<div class="top"><div class="wrap">
+  <span>📍 Rua Exemplo, 123 · Vila Modelo · São Paulo</span>
+  <span id="todayTop">Hoje: <b>9h às 20h</b></span>
+</div></div>
 
 <nav><div class="wrap">
-  <div class="logo">NAVALHA <span>&amp;</span> CIA</div>
-  <div class="links"><a href="#servicos">Serviços</a><a href="#como">Como agendar</a><a href="#horarios">Horários</a></div>
-  <a class="btn" id="navBtn" href="#" style="min-height:44px;padding:0 18px">Agendar</a>
+  <a class="logo" href="#"><span class="pole"></span>NAVALHA &amp; CIA</a>
+  <div class="links"><a href="#servicos">Serviços</a><a href="#equipe">Equipe</a><a href="#galeria">Galeria</a><a href="#clube">Clube</a><a href="#local">Localização</a></div>
+  <a class="btn" href="#agendar">Agendar</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
   <div>
-    <h1>Corte na régua,<br><em>sem fila.</em></h1>
-    <p>Barbearia de bairro com hora marcada. Corte, barba e sobrancelha. Você agenda em 1 minuto pelo WhatsApp.</p>
-    <div class="cta">
-      <a class="btn" id="heroBtn" href="#">Agendar pelo WhatsApp</a>
-      <a class="btn ghost" href="#servicos">Ver preços</a>
-    </div>
-    <div class="facts">
-      <div><b>Ter a Sáb</b>9h às 20h</div>
-      <div><b>A partir de R$ 35</b>corte masculino</div>
-      <div><b>Pix e cartão</b>formas de pagamento</div>
-    </div>
+    <span class="kicker">Barbearia com hora marcada · desde 2016</span>
+    <h1>Seu corte no horário <span>que você escolher</span></h1>
+    <p>Corte, barba e acabamento na navalha com barbeiros experientes. Agende online em menos de 1 minuto e chegue sem fila.</p>
+    <div class="cta"><a class="btn" href="#agendar">Agendar horário</a><a class="btn line" href="#servicos">Ver preços</a></div>
+    <div class="perks"><div>Café e água por conta da casa</div><div>Pix, cartão e dinheiro</div><div>Estacionamento ao lado</div></div>
   </div>
-  <svg viewBox="0 0 400 420" role="img" aria-label="Ilustração de poste de barbeiro e cadeira de barbearia">
-    <defs>
-      <clipPath id="tube"><rect x="60" y="70" width="70" height="250" rx="35"/></clipPath>
-      <pattern id="stripes" width="70" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-        <rect width="70" height="70" fill="#f6eee6"/><rect width="70" height="18" fill="#c8102e"/><rect y="35" width="70" height="18" fill="#1f4fa3"/>
-      </pattern>
-    </defs>
-    <circle cx="250" cy="210" r="170" fill="#8e1b28"/>
-    <rect x="70" y="40" width="50" height="34" rx="8" fill="#d9a441"/>
-    <circle cx="95" cy="36" r="18" fill="#d9a441"/>
-    <g clip-path="url(#tube)"><rect x="60" y="70" width="70" height="250" fill="url(#stripes)">
-      <animate attributeName="y" from="0" to="70" dur="3s" repeatCount="indefinite"/></rect></g>
-    <rect x="60" y="70" width="70" height="250" rx="35" fill="none" stroke="#d9a441" stroke-width="6"/>
-    <rect x="70" y="316" width="50" height="34" rx="8" fill="#d9a441"/>
-    <!-- cadeira -->
-    <rect x="215" y="120" width="110" height="130" rx="22" fill="#1b1414"/>
-    <rect x="228" y="134" width="84" height="104" rx="14" fill="#2e2222"/>
-    <rect x="200" y="240" width="140" height="44" rx="14" fill="#1b1414"/>
-    <rect x="190" y="220" width="22" height="64" rx="10" fill="#d9a441"/>
-    <rect x="328" y="220" width="22" height="64" rx="10" fill="#d9a441"/>
-    <rect x="258" y="284" width="24" height="60" fill="#c9c2bb"/>
-    <ellipse cx="270" cy="356" rx="70" ry="14" fill="#c9c2bb"/>
-    <rect x="232" y="296" width="76" height="10" rx="5" fill="#1b1414"/>
-    <!-- tesoura -->
-    <g transform="translate(300 60) rotate(20)" fill="none" stroke="#f6eee6" stroke-width="7" stroke-linecap="round">
-      <circle cx="0" cy="0" r="14"/><circle cx="34" cy="0" r="14"/>
-      <path d="M8 12 L60 80 M26 12 L-20 80"/>
-    </g>
-  </svg>
+
+  <form class="book" id="agendar" aria-label="Agendamento">
+    <h2>Agende seu horário</h2>
+    <p class="sub">Escolha e confirme direto no nosso WhatsApp.</p>
+    <label for="svc">Serviço</label><select id="svc"></select>
+    <label for="pro">Barbeiro</label><select id="pro"></select>
+    <label>Dia</label><div class="chips" id="days"></div>
+    <label>Horário</label><div class="chips" id="times"></div>
+    <div class="sum"><span id="sumTxt">Escolha dia e horário</span><b id="sumPrice"></b></div>
+    <button class="btn wa" type="submit">Confirmar pelo WhatsApp</button>
+  </form>
 </div></header>
 
 <section id="servicos"><div class="wrap">
-  <div class="head"><h2>Serviços e preços</h2><p>Preço fechado, sem surpresa. Combos saem mais em conta.</p></div>
-  <div class="grid" id="svcs"></div>
+  <div class="head"><h2>Serviços e preços</h2><p>Preço fechado, sem surpresa no caixa. Toalha quente e finalização inclusas.</p></div>
+  <div class="menu" id="menu"></div>
 </div></section>
 
-<section class="steps" id="como"><div class="wrap">
-  <div class="head"><h2>Como agendar</h2><p>Sem aplicativo e sem cadastro. Tudo pelo WhatsApp.</p></div>
-  <div class="row" id="steps"></div>
+<section class="alt" id="equipe"><div class="wrap">
+  <div class="head"><h2>Nossa equipe</h2><p>Escolha seu barbeiro preferido na hora de agendar.</p></div>
+  <div class="team" id="team"></div>
 </div></section>
 
-<section id="horarios"><div class="wrap">
-  <div class="head"><h2>Horários e endereço</h2><p>Fácil de chegar, perto do metrô.</p></div>
-  <div class="info">
-    <div class="box"><h3>Funcionamento</h3><table><tbody id="hours"></tbody></table></div>
-    <div class="box">
-      <h3>Onde estamos</h3>
-      <p style="margin:0">Rua Exemplo, 123, Vila Modelo, São Paulo, SP</p>
-      <p style="margin:4px 0 0;color:var(--soft)">5 minutos a pé da estação</p>
-      <div class="map"><svg viewBox="0 0 400 180" aria-label="Mapa ilustrativo">
-        <rect width="400" height="180" fill="#e9e3da"/>
-        <path d="M0 60 H400 M0 130 H400 M90 0 V180 M250 0 V180" stroke="#fff" stroke-width="16"/>
-        <path d="M0 95 H400" stroke="#cfc6ba" stroke-width="6" stroke-dasharray="14 10"/>
-        <rect x="300" y="78" width="60" height="34" rx="6" fill="#1f4fa3"/><text x="330" y="100" font-size="14" fill="#fff" text-anchor="middle" font-family="sans-serif">Metrô</text>
-        <circle cx="170" cy="60" r="16" fill="#7a1420"/><circle cx="170" cy="60" r="6" fill="#fff"/>
-        <text x="170" y="34" font-size="14" fill="#1b1414" text-anchor="middle" font-family="sans-serif" font-weight="700">Navalha &amp; Cia</text>
-      </svg></div>
+<section id="galeria"><div class="wrap">
+  <div class="head"><h2>Galeria</h2><p>Alguns trabalhos da casa. Mais no nosso Instagram, @navalhaecia.</p></div>
+  <div class="gal" id="gal"></div>
+  <p class="note">Neste exemplo as imagens são ilustrações. No site real entram as fotos da barbearia e dos cortes.</p>
+</div></section>
+
+<section class="alt" id="clube"><div class="wrap">
+  <div class="plan">
+    <div>
+      <h2>Clube Navalha</h2>
+      <p>Para quem gosta de estar sempre na régua. Pague uma vez por mês e corte quantas vezes quiser.</p>
+      <div class="big">R$ 99<small> /mês</small></div>
     </div>
+    <ul>
+      <li>Cortes ilimitados de terça a quinta</li>
+      <li>10% de desconto em barba e produtos</li>
+      <li>Prioridade no agendamento</li>
+      <li>Sem fidelidade: cancele quando quiser</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><h2>Perguntas frequentes</h2></div>
+  <div id="faq"></div>
+</div></section>
+
+<section class="alt" id="local"><div class="wrap">
+  <div class="head"><h2>Onde estamos</h2><p>Rua Exemplo, 123 · Vila Modelo · São Paulo, SP · a 5 minutos do metrô</p></div>
+  <div class="loc">
+    <div><h3 style="margin-bottom:8px">Horário de funcionamento</h3><table><tbody id="hours"></tbody></table></div>
+    <div class="map"><svg viewBox="0 0 480 300" aria-label="Mapa ilustrativo da localização">
+      <rect width="480" height="300" fill="#e8e5df"/>
+      <rect x="0" y="0" width="160" height="110" fill="#d7e8cf"/>
+      <path d="M0 120 H480 M0 220 H480 M170 0 V300 M330 0 V300" stroke="#fff" stroke-width="22"/>
+      <path d="M0 170 L480 140" stroke="#fff" stroke-width="12"/>
+      <path d="M0 120 H480" stroke="#f5c542" stroke-width="4"/>
+      <text x="40" y="60" font-size="13" fill="#4a6b3f" font-family="sans-serif">Praça</text>
+      <text x="400" y="112" font-size="12" fill="#6b6762" font-family="sans-serif">Av. Exemplo</text>
+      <rect x="360" y="190" width="70" height="30" rx="6" fill="#1d3f8f"/><text x="395" y="210" font-size="13" fill="#fff" text-anchor="middle" font-family="sans-serif">Metrô</text>
+      <path d="M250 70 c-16 0 -26 12 -26 26 c0 20 26 46 26 46 s26 -26 26 -46 c0 -14 -10 -26 -26 -26z" fill="#b3121f"/>
+      <circle cx="250" cy="96" r="9" fill="#fff"/>
+      <rect x="196" y="22" width="108" height="26" rx="6" fill="#141416"/><text x="250" y="40" font-size="13" fill="#fff" text-anchor="middle" font-family="sans-serif" font-weight="600">Navalha &amp; Cia</text>
+    </svg></div>
   </div>
 </div></section>
 
 <footer><div class="wrap">
-  <div><h2>Bora dar um trato no visual?</h2><p>WhatsApp: (11) 90000-0000</p></div>
-  <a class="btn" id="footBtn" href="#">Agendar agora</a>
+  <div><div class="logo">NAVALHA &amp; CIA</div>Rua Exemplo, 123 · Vila Modelo · São Paulo, SP<br>WhatsApp: (11) 90000-0000 · Instagram: @navalhaecia</div>
+  <div>© 2026 Navalha &amp; Cia · Todos os direitos reservados</div>
 </div></footer>
 
-<a class="btn float" id="floatBtn" href="#" aria-label="Agendar pelo WhatsApp">WhatsApp</a>
+<a class="btn wa float" id="floatBtn" href="#">WhatsApp</a>
 
 <script>
 {
+const PHONE='5511900000000';
 const services=[
-  ["Corte masculino","R$ 35","Máquina e tesoura, acabamento na navalha.","40 min"],
-  ["Barba completa","R$ 30","Toalha quente, navalha e hidratação.","30 min"],
-  ["Corte + barba","R$ 55","O combo mais pedido da casa.","1h10"],
-  ["Degradê / fade","R$ 40","Disfarce do zero ao comprimento que você quiser.","45 min"],
-  ["Sobrancelha","R$ 15","Limpeza na navalha ou na pinça.","10 min"],
-  ["Corte infantil","R$ 30","Até 12 anos, com paciência.","30 min"]
+  {n:'Corte masculino',p:40,d:'Máquina e tesoura, acabamento na navalha.',t:40},
+  {n:'Corte + barba',p:65,d:'O combo mais pedido da casa.',t:70,tag:'Mais pedido'},
+  {n:'Barba completa',p:35,d:'Toalha quente, navalha e hidratação.',t:30},
+  {n:'Degradê / fade',p:45,d:'Disfarce do zero ao comprimento que você quiser.',t:45},
+  {n:'Pezinho e acabamento',p:20,d:'Contorno e nuca entre um corte e outro.',t:15},
+  {n:'Sobrancelha',p:15,d:'Limpeza na navalha.',t:10},
+  {n:'Corte infantil',p:35,d:'Até 12 anos, com paciência.',t:30},
+  {n:'Platinado / luzes',p:120,d:'Descoloração com produtos de qualidade.',t:120}
 ];
-const steps=[
-  ["Escolha o serviço","Veja a lista acima e decida o que vai fazer."],
-  ["Chame no WhatsApp","Toque no botão verde e diga o dia e o horário."],
-  ["Confirmação","A gente responde confirmando o seu horário."],
-  ["É só chegar","Sem espera. Pague com Pix, cartão ou dinheiro."]
+const team=[
+  {n:'Rafael',r:'Fundador · especialista em fade',c:'#b3121f'},
+  {n:'Thiago',r:'Barba e navalha',c:'#1d3f8f'},
+  {n:'Lucas',r:'Cortes clássicos e infantil',c:'#3b3b40'}
 ];
-const hours=[["Domingo","Fechado"],["Segunda","Fechado"],["Terça","9h às 20h"],["Quarta","9h às 20h"],["Quinta","9h às 20h"],["Sexta","9h às 20h"],["Sábado","8h às 18h"]];
-document.getElementById('svcs').innerHTML=services.map(s=>`<div class="svc"><div class="top"><h3>${s[0]}</h3><span class="price">${s[1]}</span></div><p>${s[2]}</p><small>Duração média: ${s[3]}</small></div>`).join('');
-document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
-const d=new Date().getDay();
-document.getElementById('hours').innerHTML=hours.map((h,i)=>`<tr class="${i===d?'today':''}"><td>${h[0]}${i===d?' (hoje)':''}</td><td>${h[1]}</td></tr>`).join('');
-const wa='https://wa.me/5511900000000?text='+encodeURIComponent('Olá! Vi o site e quero agendar um horário.');
-for(const id of ['navBtn','heroBtn','footBtn','floatBtn']){const a=document.getElementById(id);a.href=wa;a.target='_blank';a.rel='noopener'}
+const gal=['Low fade','Barba alinhada','Corte social','Mid fade','Navalhado','Infantil'];
+const faq=[
+  ['Preciso agendar ou posso chegar direto?','Atendemos por ordem de chegada quando há horário livre, mas quem agenda tem prioridade e não espera.'],
+  ['Quais formas de pagamento vocês aceitam?','Pix, cartão de débito, crédito e dinheiro.'],
+  ['Posso remarcar ou cancelar?','Pode. Avise pelo WhatsApp com pelo menos 2 horas de antecedência.'],
+  ['Vocês atendem crianças?','Sim, crianças a partir de 2 anos, acompanhadas de um responsável.']
+];
+const hours=[['Domingo',null],['Segunda',null],['Terça',[9,20]],['Quarta',[9,20]],['Quinta',[9,20]],['Sexta',[9,20]],['Sábado',[8,18]]];
+const $=id=>document.getElementById(id);
+const brl=v=>'R$ '+v;
+
+$('menu').innerHTML=services.map(s=>`<div class="item"><div class="l"><h3>${s.n}${s.tag?`<span class="tag">${s.tag}</span>`:''}</h3><i></i><b>${brl(s.p)}</b></div><p>${s.d} · ${s.t} min</p></div>`).join('');
+$('team').innerHTML=team.map(t=>`<div class="pro"><div class="ph" style="background:${t.c}">${t.n[0]}</div><div class="t"><h3>${t.n}</h3><p>${t.r}</p></div></div>`).join('');
+const cols=[['#2a2b30','#4a4b52'],['#3a1d20','#6b2e33'],['#1e2a44','#34497a'],['#2f2f2f','#56544f'],['#3b2a1e','#6a4b33'],['#24303a','#41586a']];
+const head=i=>`<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${cols[i][1]}"/><stop offset="1" stop-color="${cols[i][0]}"/></linearGradient></defs><rect width="200" height="200" fill="url(#g${i})"/><g fill="none" stroke="rgba(255,255,255,.55)" stroke-width="4" stroke-linecap="round" transform="translate(100 92)"><circle cx="-14" cy="-18" r="10"/><circle cx="14" cy="-18" r="10"/><path d="M-8 -10 L22 30 M8 -10 L-22 30"/></g></svg>`;
+$('gal').innerHTML=gal.map((g,i)=>`<div class="shot">${head(i)}<span>${g}</span></div>`).join('');
+$('faq').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+const now=new Date();const dow=now.getDay();
+$('hours').innerHTML=hours.map((h,i)=>`<tr class="${i===dow?'today':''}"><td>${h[0]}${i===dow?' (hoje)':''}</td><td>${h[1]?h[1][0]+'h às '+h[1][1]+'h':'Fechado'}</td></tr>`).join('');
+$('todayTop').innerHTML='Hoje: <b>'+(hours[dow][1]?hours[dow][1][0]+'h às '+hours[dow][1][1]+'h':'Fechado')+'</b>';
+
+$('svc').innerHTML=services.map((s,i)=>`<option value="${i}">${s.n} · ${brl(s.p)}</option>`).join('');
+$('pro').innerHTML='<option value="">Qualquer barbeiro</option>'+team.map(t=>`<option>${t.n}</option>`).join('');
+const wd=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const days=[];for(let k=0;days.length<7&&k<14;k++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k);if(hours[d.getDay()][1])days.push(d)}
+let selDay=0,selTime=null;
+const fmt=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
+function seed(n){let x=Math.sin(n)*1e4;return x-Math.floor(x)}
+function renderDays(){$('days').innerHTML=days.map((d,i)=>`<button type="button" class="chip" data-d="${i}" aria-pressed="${i===selDay}">${i===0&&d.getDate()===now.getDate()?'Hoje':wd[d.getDay()]}<small>${fmt(d)}</small></button>`).join('')}
+function renderTimes(){
+  const d=days[selDay];const [a,b]=hours[d.getDay()][1];const out=[];
+  for(let h=a;h<b;h++)for(const m of [0,30]){
+    const past=d.getDate()===now.getDate()&&d.getMonth()===now.getMonth()&&(h<now.getHours()+1);
+    const busy=seed(d.getDate()*100+h*2+m)<.3;
+    const t=String(h).padStart(2,'0')+':'+(m?'30':'00');
+    out.push(`<button type="button" class="chip" data-t="${t}" aria-pressed="${t===selTime}" ${past||busy?'disabled':''}>${t}</button>`)}
+  $('times').innerHTML=out.join('')||'<span class="note">Sem horários hoje</span>';
+}
+function sum(){const s=services[$('svc').value];$('sumPrice').textContent=brl(s.p);$('sumTxt').textContent=selTime?`${wd[days[selDay].getDay()]} ${fmt(days[selDay])} às ${selTime}`:'Escolha dia e horário'}
+$('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;selDay=+b.dataset.d;selTime=null;renderDays();renderTimes();sum()});
+$('times').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||b.disabled)return;selTime=b.dataset.t;renderTimes();sum()});
+$('svc').addEventListener('change',sum);
+const waLink=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
+$('agendar').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!selTime){$('sumTxt').textContent='Escolha um horário primeiro';return}
+  const s=services[$('svc').value];const p=$('pro').value||'qualquer barbeiro';
+  const msg=`Olá! Quero agendar: ${s.n} (${brl(s.p)}) com ${p}, ${wd[days[selDay].getDay()]} ${fmt(days[selDay])} às ${selTime}.`;
+  const a=document.createElement('a');a.href=waLink(msg);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+});
+const f=$('floatBtn');f.href=waLink('Olá! Vi o site e quero agendar um horário.');f.target='_blank';f.rel='noopener';
+renderDays();renderTimes();sum();
 }
 </script>
 </body>

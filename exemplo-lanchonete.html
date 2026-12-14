@@ -109,6 +109,20 @@ textarea{min-height:64px;resize:vertical}
 .tot div.big{font-size:20px;font-weight:700;color:var(--ink);padding-top:6px}
 .err{color:var(--r);font-size:14px;min-height:20px;margin:6px 0}
 .ff{flex-direction:column;align-items:stretch;gap:0}
+.ok{text-align:center;padding:24px 0 8px}
+.ok .chk{width:84px;height:84px;border-radius:50%;background:var(--wa);display:grid;place-items:center;margin:0 auto 14px;animation:pop .4s ease-out}
+@keyframes pop{0%{transform:scale(.4);opacity:0}80%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.ok h3{font:800 26px Rubik,sans-serif}
+.ok p{color:var(--soft);margin:6px 0}
+.ok .num{display:inline-block;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 14px;font-weight:700}
+.tl{list-style:none;margin:20px 0 0;padding:0;text-align:left}
+.tl li{display:flex;gap:12px;align-items:flex-start;padding:10px 0}
+.tl li b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:13px}
+.tl li.on b{background:var(--wa);color:#fff}
+.tl li span small{display:block;color:var(--soft);font-size:13px}
+.rs{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:16px;text-align:left;font-size:14px}
+.rs div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);justify-content:center}
 </style>
 </head>
 <body>
@@ -186,6 +200,11 @@ textarea{min-height:64px;resize:vertical}
       </div>
     </div>
     <div class="sf ff"><div class="tot"><div><span>Subtotal</span><span id="sub"></span></div><div id="feeRow"><span>Taxa de entrega</span><span>R$ 6,00</span></div><div class="big"><span>Total</span><span id="tot"></span></div></div><div class="err" id="err"></div><button class="btn wa" id="send" type="button">Enviar pedido pelo WhatsApp</button></div>
+  </div>
+  <div class="sheet" id="done" role="dialog" aria-modal="true" aria-label="Pedido concluído">
+    <div class="sh"><h2>Pedido concluído</h2><button class="x" type="button" data-close aria-label="Fechar">✕</button></div>
+    <div class="sb" id="doneBody"></div>
+    <div class="sf ff" style="gap:8px"><button class="btn wa" type="button" id="reopen">Abrir o WhatsApp de novo</button><button class="btn ghost" type="button" data-close>Voltar ao cardápio</button></div>
   </div>
 </div>
 
@@ -352,14 +371,30 @@ $('send').onclick=()=>{
   if(!$('nm').value.trim()){err.textContent='Informe seu nome.';$('nm').focus();return}
   if(mode==='entrega'&&!$('ad').value.trim()){err.textContent='Informe o endereço de entrega.';$('ad').focus();return}
   if(mode==='entrega'&&s<MIN){err.textContent='Pedido mínimo para entrega: '+brl(MIN)+'.';return}
-  const L=['*NOVO PEDIDO · Brasa & Pão*',''];
+  const num=String(Math.floor(1000+Math.random()*9000));
+  const L=['*NOVO PEDIDO #'+num+' · Brasa & Pão*',''];
   cart.forEach(l=>{L.push(`*${l.q}x ${items[l.i].n}* · ${brl(lineUnit(l)*l.q)}`);const d=lineDesc(l);if(d)L.push('   '+d)});
   L.push('','Subtotal: '+brl(s));if(mode==='entrega')L.push('Entrega: '+brl(FEE));L.push('*Total: '+brl(t)+'*','');
   L.push('Nome: '+$('nm').value.trim());
   if(mode==='entrega'){L.push('Entregar em: '+$('ad').value.trim());if($('cp').value.trim())L.push('Complemento: '+$('cp').value.trim())}else L.push('Vou retirar no balcão');
   L.push('Pagamento: '+$('pay').value+($('pay').value==='Dinheiro'&&$('tr').value?' (troco para R$ '+$('tr').value+')':''));
-  const a=document.createElement('a');a.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(L.join('\n'));a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  lastUrl='https://wa.me/'+PHONE+'?text='+encodeURIComponent(L.join('\n'));
+  openWA();
+  const rs=cart.map(l=>`<div><span>${l.q}x ${items[l.i].n}</span><span>${brl(lineUnit(l)*l.q)}</span></div>`).join('');
+  const ent=mode==='entrega';
+  $('doneBody').innerHTML=`<div class="ok"><div class="chk"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+   <h3>Pedido concluído!</h3><p>Obrigado, ${esc($('nm').value.trim().split(' ')[0])}! Seu pedido foi montado e aberto no WhatsApp da lanchonete.</p><span class="num">Pedido #${num}</span></div>
+   <ul class="tl"><li class="on"><b>✓</b><span>Pedido montado<small>Itens, endereço e pagamento já estão na mensagem.</small></span></li>
+   <li><b>2</b><span>Toque em enviar no WhatsApp<small>Se a conversa não abriu, use o botão verde abaixo.</small></span></li>
+   <li><b>3</b><span>A lanchonete confirma<small>Você recebe a confirmação e o tempo de ${ent?'entrega':'preparo'} pelo WhatsApp.</small></span></li>
+   <li><b>4</b><span>${ent?'Saiu para entrega':'Pronto para retirar'}<small>${ent?'Previsão de 30 a 45 minutos.':'Retire no balcão na Rua Exemplo, 456.'}</small></span></li></ul>
+   <div class="rs">${rs}<div style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:700"><span>Total</span><span>${brl(t)}</span></div><div><span>Pagamento</span><span>${esc($('pay').value)}</span></div></div>`;
+  cart=[];save();renderMenu();renderCart();
+  show('done');
 };
+let lastUrl='';
+function openWA(){if(!lastUrl)return;const a=document.createElement('a');a.href=lastUrl;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+$('reopen').onclick=openWA;
 
 /* ---------- horário ---------- */
 const hours=[['Domingo',[18,23]],['Segunda',null],['Terça',[18,23]],['Quarta',[18,23]],['Quinta',[18,23]],['Sexta',[18,24]],['Sábado',[18,24]]];

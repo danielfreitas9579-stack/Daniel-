@@ -215,6 +215,18 @@ const $=id=>document.getElementById(id);
 const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+/* ---------- sons ---------- */
+let AC=null;
+function tone(f,start,dur,type='sine',vol=.18){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,AC.currentTime+start);g.gain.setValueAtTime(0,AC.currentTime+start);g.gain.linearRampToValueAtTime(vol,AC.currentTime+start+.015);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+start+dur);o.connect(g).connect(AC.destination);o.start(AC.currentTime+start);o.stop(AC.currentTime+start+dur+.05)}
+function sfx(kind){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+ if(kind==='tap')tone(660,0,.08,'triangle',.12);
+ if(kind==='add'){tone(523,0,.12,'triangle');tone(784,.08,.18,'triangle')}
+ if(kind==='done'){tone(523,0,.18);tone(659,.12,.18);tone(784,.24,.2);tone(1047,.36,.45,'triangle',.2)}
+}catch(e){}}
+function say(t){try{const ss=window.speechSynthesis;if(!ss)return;ss.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=1.02;u.pitch=1.1;
+ const v=ss.getVoices().find(v=>/pt[-_]BR/i.test(v.lang))||ss.getVoices().find(v=>/^pt/i.test(v.lang));if(v)u.voice=v;ss.speak(u)}catch(e){}}
+try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
+
 /* ---------- desenhos ---------- */
 function burger(L,x=100,base=118,w=1){
   const W=76*w;let y=base;let s=`<path d="M${x-W+4} ${y} Q${x-W+4} ${y+18} ${x} ${y+18} Q${x+W-4} ${y+18} ${x+W-4} ${y}Z" fill="url(#bunB)"/>`;
@@ -339,7 +351,7 @@ $('pMinus').onclick=()=>{if(cur.q>1){cur.q--;updProd()}};
 $('pPlus').onclick=()=>{cur.q++;updProd()};
 $('pAdd').onclick=()=>{cur.obs=$('pObs').value.trim();
   const same=cart.find(l=>l.i===cur.i&&JSON.stringify(l.sel)===JSON.stringify(cur.sel)&&l.obs===cur.obs);
-  same?same.q+=cur.q:cart.push(cur);upd();hide()};
+  same?same.q+=cur.q:cart.push(cur);sfx('add');upd();hide()};
 
 /* ---------- sacola ---------- */
 function totals(){let n=0,s=0;cart.forEach(l=>{n+=l.q;s+=lineUnit(l)*l.q});return{n,s,t:s+(mode==='entrega'&&n?FEE:0)}}
@@ -355,7 +367,7 @@ let last=null;
 function show(id){last=document.activeElement;document.querySelectorAll('.sheet').forEach(s=>s.classList.toggle('act',s.id===id));document.body.classList.add('on-sheet');$('err').textContent='';setTimeout(()=>$(id).querySelector('.x').focus(),30)}
 function hide(){document.body.classList.remove('on-sheet');document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('act'));if(last&&last.focus)last.focus()}
 document.addEventListener('click',e=>{
-  const o=e.target.closest('[data-open]');if(o){openProd(+o.dataset.open);return}
+  const o=e.target.closest('[data-open]');if(o){sfx('tap');openProd(+o.dataset.open);return}
   if(e.target.closest('[data-close]')||e.target.id==='shade'){hide();return}
   const inc=e.target.closest('[data-inc]');if(inc){cart[+inc.dataset.inc].q++;upd();return}
   const dec=e.target.closest('[data-dec]');if(dec){const k=+dec.dataset.dec;cart[k].q--;if(cart[k].q<=0)cart.splice(k,1);upd();return}
@@ -390,7 +402,7 @@ $('send').onclick=()=>{
    <li><b>4</b><span>${ent?'Saiu para entrega':'Pronto para retirar'}<small>${ent?'Previsão de 30 a 45 minutos.':'Retire no balcão na Rua Exemplo, 456.'}</small></span></li></ul>
    <div class="rs">${rs}<div style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:700"><span>Total</span><span>${brl(t)}</span></div><div><span>Pagamento</span><span>${esc($('pay').value)}</span></div></div>`;
   cart=[];save();renderMenu();renderCart();
-  show('done');
+  show('done');sfx('done');const nome=$('nm').value.trim().split(' ')[0];say(`Parabéns pelo pedido${nome?', '+nome:''}! Seu lanche já vai começar a ser preparado.`);
 };
 let lastUrl='';
 function openWA(){if(!lastUrl)return;const a=document.createElement('a');a.href=lastUrl;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}

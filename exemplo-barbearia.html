@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplo de site para barbearia</title>
+<meta name="claude:search" content="Página de exemplo de uma barbearia fictícia, feita para mostrar a donos de negócios locais como fica um site simples. Tem serviços com preços, horários, endereço e botão para agendar pelo WhatsApp. Visual vermelho escuro com detalhes dourados e ilustração de poste de barbeiro, no estilo landing page de uma página.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:#7a1420;--deep:#4a0b13;--gold:#d9a441;--bg:light-dark(#fbf7f1,#120d0d);--card:light-dark(#ffffff,#1d1515);--ink:light-dark(#1b1414,#f3ebe3);--soft:light-dark(#6b5d58,#b9aaa2);--line:light-dark(#eadfd3,#33292a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.5px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.demo{background:var(--gold);color:#1b1414;text-align:center;font-size:13px;padding:6px 12px;font-weight:600}
+nav{background:var(--deep);color:#f6eee6;position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap}
+.logo{font-family:Anton,sans-serif;font-size:22px;letter-spacing:1px}
+.logo span{color:var(--gold)}
+.links{display:flex;gap:18px;font-weight:600;font-size:15px}
+.links a{text-decoration:none;padding:10px 0}
+@media(max-width:640px){.links{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:#25d366;color:#0b2b16;font-weight:700;text-decoration:none;border:0;font-size:16px}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.ghost{background:transparent;color:#f6eee6;border:2px solid #f6eee6}
+.hero{background:var(--red);color:#f6eee6}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding-block:48px}
+.hero h1{font-size:clamp(40px,7vw,72px)}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{font-size:18px;max-width:34ch;color:#f1dcd6;margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px;font-size:14px;color:#f1dcd6}
+.facts b{display:block;font-size:22px;color:#fff}
+.hero svg{width:100%;height:auto;max-height:440px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-block:32px}.hero svg{max-height:260px;order:-1}}
+section{padding:64px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{font-size:clamp(32px,5vw,48px)}
+.head p{margin:0;color:var(--soft);max-width:44ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.svc .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.svc h3{margin:0;font-size:19px}
+.price{font-family:Anton,sans-serif;font-size:28px;color:var(--red)}
+:root[data-theme=dark] .price{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .price{color:var(--gold)}}
+.svc p{margin:0;color:var(--soft);font-size:15px}
+.svc small{color:var(--soft);font-size:13px}
+.steps{background:var(--deep);color:#f6eee6}
+.steps .head p{color:#e3c9c2}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
+.step b{font-family:Anton,sans-serif;font-size:44px;color:var(--gold);line-height:1}
+.step h3{margin:8px 0 4px;font-size:19px}
+.step p{margin:0;color:#e3c9c2}
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:760px){.info{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.box h3{margin:0 0 14px;font-size:20px}
+table{width:100%;border-collapse:collapse}
+td{padding:10px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:600}
+tr.today td{color:var(--red);font-weight:700}
+:root[data-theme=dark] tr.today td{color:var(--gold)}
+.map{margin-top:16px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.map svg{display:block;width:100%;height:auto}
+footer{background:var(--red);color:#f6eee6;padding:48px 0 96px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer h2{font-size:clamp(30px,5vw,44px)}
+footer p{margin:8px 0 0;color:#f1dcd6}
+.float{position:fixed;right:16px;bottom:16px;z-index:9;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+<div class="demo">Página de exemplo · barbearia fictícia · nome, endereço e telefone são ilustrativos</div>
+
+<nav><div class="wrap">
+  <div class="logo">NAVALHA <span>&amp;</span> CIA</div>
+  <div class="links"><a href="#servicos">Serviços</a><a href="#como">Como agendar</a><a href="#horarios">Horários</a></div>
+  <a class="btn" id="navBtn" href="#" style="min-height:44px;padding:0 18px">Agendar</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>Corte na régua,<br><em>sem fila.</em></h1>
+    <p>Barbearia de bairro com hora marcada. Corte, barba e sobrancelha. Você agenda em 1 minuto pelo WhatsApp.</p>
+    <div class="cta">
+      <a class="btn" id="heroBtn" href="#">Agendar pelo WhatsApp</a>
+      <a class="btn ghost" href="#servicos">Ver preços</a>
+    </div>
+    <div class="facts">
+      <div><b>Ter a Sáb</b>9h às 20h</div>
+      <div><b>A partir de R$ 35</b>corte masculino</div>
+      <div><b>Pix e cartão</b>formas de pagamento</div>
+    </div>
+  </div>
+  <svg viewBox="0 0 400 420" role="img" aria-label="Ilustração de poste de barbeiro e cadeira de barbearia">
+    <defs>
+      <clipPath id="tube"><rect x="60" y="70" width="70" height="250" rx="35"/></clipPath>
+      <pattern id="stripes" width="70" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+        <rect width="70" height="70" fill="#f6eee6"/><rect width="70" height="18" fill="#c8102e"/><rect y="35" width="70" height="18" fill="#1f4fa3"/>
+      </pattern>
+    </defs>
+    <circle cx="250" cy="210" r="170" fill="#8e1b28"/>
+    <rect x="70" y="40" width="50" height="34" rx="8" fill="#d9a441"/>
+    <circle cx="95" cy="36" r="18" fill="#d9a441"/>
+    <g clip-path="url(#tube)"><rect x="60" y="70" width="70" height="250" fill="url(#stripes)">
+      <animate attributeName="y" from="0" to="70" dur="3s" repeatCount="indefinite"/></rect></g>
+    <rect x="60" y="70" width="70" height="250" rx="35" fill="none" stroke="#d9a441" stroke-width="6"/>
+    <rect x="70" y="316" width="50" height="34" rx="8" fill="#d9a441"/>
+    <!-- cadeira -->
+    <rect x="215" y="120" width="110" height="130" rx="22" fill="#1b1414"/>
+    <rect x="228" y="134" width="84" height="104" rx="14" fill="#2e2222"/>
+    <rect x="200" y="240" width="140" height="44" rx="14" fill="#1b1414"/>
+    <rect x="190" y="220" width="22" height="64" rx="10" fill="#d9a441"/>
+    <rect x="328" y="220" width="22" height="64" rx="10" fill="#d9a441"/>
+    <rect x="258" y="284" width="24" height="60" fill="#c9c2bb"/>
+    <ellipse cx="270" cy="356" rx="70" ry="14" fill="#c9c2bb"/>
+    <rect x="232" y="296" width="76" height="10" rx="5" fill="#1b1414"/>
+    <!-- tesoura -->
+    <g transform="translate(300 60) rotate(20)" fill="none" stroke="#f6eee6" stroke-width="7" stroke-linecap="round">
+      <circle cx="0" cy="0" r="14"/><circle cx="34" cy="0" r="14"/>
+      <path d="M8 12 L60 80 M26 12 L-20 80"/>
+    </g>
+  </svg>
+</div></header>
+
+<section id="servicos"><div class="wrap">
+  <div class="head"><h2>Serviços e preços</h2><p>Preço fechado, sem surpresa. Combos saem mais em conta.</p></div>
+  <div class="grid" id="svcs"></div>
+</div></section>
+
+<section class="steps" id="como"><div class="wrap">
+  <div class="head"><h2>Como agendar</h2><p>Sem aplicativo e sem cadastro. Tudo pelo WhatsApp.</p></div>
+  <div class="row" id="steps"></div>
+</div></section>
+
+<section id="horarios"><div class="wrap">
+  <div class="head"><h2>Horários e endereço</h2><p>Fácil de chegar, perto do metrô.</p></div>
+  <div class="info">
+    <div class="box"><h3>Funcionamento</h3><table><tbody id="hours"></tbody></table></div>
+    <div class="box">
+      <h3>Onde estamos</h3>
+      <p style="margin:0">Rua Exemplo, 123, Vila Modelo, São Paulo, SP</p>
+      <p style="margin:4px 0 0;color:var(--soft)">5 minutos a pé da estação</p>
+      <div class="map"><svg viewBox="0 0 400 180" aria-label="Mapa ilustrativo">
+        <rect width="400" height="180" fill="#e9e3da"/>
+        <path d="M0 60 H400 M0 130 H400 M90 0 V180 M250 0 V180" stroke="#fff" stroke-width="16"/>
+        <path d="M0 95 H400" stroke="#cfc6ba" stroke-width="6" stroke-dasharray="14 10"/>
+        <rect x="300" y="78" width="60" height="34" rx="6" fill="#1f4fa3"/><text x="330" y="100" font-size="14" fill="#fff" text-anchor="middle" font-family="sans-serif">Metrô</text>
+        <circle cx="170" cy="60" r="16" fill="#7a1420"/><circle cx="170" cy="60" r="6" fill="#fff"/>
+        <text x="170" y="34" font-size="14" fill="#1b1414" text-anchor="middle" font-family="sans-serif" font-weight="700">Navalha &amp; Cia</text>
+      </svg></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><h2>Bora dar um trato no visual?</h2><p>WhatsApp: (11) 90000-0000</p></div>
+  <a class="btn" id="footBtn" href="#">Agendar agora</a>
+</div></footer>
+
+<a class="btn float" id="floatBtn" href="#" aria-label="Agendar pelo WhatsApp">WhatsApp</a>
+
+<script>
+{
+const services=[
+  ["Corte masculino","R$ 35","Máquina e tesoura, acabamento na navalha.","40 min"],
+  ["Barba completa","R$ 30","Toalha quente, navalha e hidratação.","30 min"],
+  ["Corte + barba","R$ 55","O combo mais pedido da casa.","1h10"],
+  ["Degradê / fade","R$ 40","Disfarce do zero ao comprimento que você quiser.","45 min"],
+  ["Sobrancelha","R$ 15","Limpeza na navalha ou na pinça.","10 min"],
+  ["Corte infantil","R$ 30","Até 12 anos, com paciência.","30 min"]
+];
+const steps=[
+  ["Escolha o serviço","Veja a lista acima e decida o que vai fazer."],
+  ["Chame no WhatsApp","Toque no botão verde e diga o dia e o horário."],
+  ["Confirmação","A gente responde confirmando o seu horário."],
+  ["É só chegar","Sem espera. Pague com Pix, cartão ou dinheiro."]
+];
+const hours=[["Domingo","Fechado"],["Segunda","Fechado"],["Terça","9h às 20h"],["Quarta","9h às 20h"],["Quinta","9h às 20h"],["Sexta","9h às 20h"],["Sábado","8h às 18h"]];
+document.getElementById('svcs').innerHTML=services.map(s=>`<div class="svc"><div class="top"><h3>${s[0]}</h3><span class="price">${s[1]}</span></div><p>${s[2]}</p><small>Duração média: ${s[3]}</small></div>`).join('');
+document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+const d=new Date().getDay();
+document.getElementById('hours').innerHTML=hours.map((h,i)=>`<tr class="${i===d?'today':''}"><td>${h[0]}${i===d?' (hoje)':''}</td><td>${h[1]}</td></tr>`).join('');
+const wa='https://wa.me/5511900000000?text='+encodeURIComponent('Olá! Vi o site e quero agendar um horário.');
+for(const id of ['navBtn','heroBtn','footBtn','floatBtn']){const a=document.getElementById(id);a.href=wa;a.target='_blank';a.rel='noopener'}
+}
+</script>
+</body>
+</html>

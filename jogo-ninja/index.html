@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Névoa Azul — O Caminho do Ninja</title>
+<meta name="description" content="RPG ninja de mundo aberto: suba de nível, distribua atributos e complete missões.">
+<meta name="theme-color" content="#0b0a1a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- ===================== HUD ===================== -->
+<div id="hud" class="hidden">
+  <div class="panel status">
+    <div class="ava" id="hAva">N</div>
+    <div class="sinfo">
+      <div class="nameRow"><span id="hName">Ninja</span><span class="lv">Nv <b id="hLv">1</b></span></div>
+      <div class="bar hp"><i id="hHp"></i><span id="hHpT">100/100</span></div>
+      <div class="bar ck"><i id="hCk"></i><span id="hCkT">50/50</span></div>
+      <div class="bar xp"><i id="hXp"></i><span id="hXpT">0/100 XP</span></div>
+    </div>
+  </div>
+
+  <div class="topRight">
+    <div class="coins panel"><span class="coinIco"></span><b id="hCoins">100</b></div>
+    <div class="btnRow">
+      <button class="hbtn" id="bAttr" title="Atributos (C)">⚔<span>Atributos</span><em id="hPts" class="badge" style="display:none">0</em></button>
+      <button class="hbtn" id="bMis" title="Missões (M)">📜<span>Missões</span></button>
+      <button class="hbtn" id="bMenu" title="Menu">☰<span>Menu</span></button>
+    </div>
+    <canvas id="mini" width="120" height="120"></canvas>
+  </div>
+
+  <div id="tracker" class="panel" style="display:none"></div>
+  <div id="zoneTag"></div>
+</div>
+
+<!-- ===================== CONTROLES DE TOQUE ===================== -->
+<div id="touch" class="hidden">
+  <div id="joyzone"></div>
+  <div id="joy"><div></div></div>
+  <div class="actBtns">
+    <button class="abtn interact" data-act="interact" id="bInteract" style="display:none">!</button>
+    <button class="abtn jutsu" data-act="jutsu" id="bJutsu">✦<small>Jutsu</small></button>
+    <button class="abtn attack" data-act="attack">⚔<small>Atacar</small></button>
+  </div>
+</div>
+<div id="keys" class="hidden">WASD mover · J/Espaço atacar · K jutsu · E interagir · C atributos · M missões</div>
+
+<!-- ===================== MENU INICIAL ===================== -->
+<div id="menu">
+  <div class="menuBox">
+    <div class="logo">
+      <div class="logoKanji">霧</div>
+      <h1>NÉVOA AZUL</h1>
+      <p>O Caminho do Ninja</p>
+    </div>
+    <div id="slots"></div>
+    <p class="menuNote" id="menuNote">Seu progresso fica salvo neste aparelho.</p>
+  </div>
+</div>
+
+<div id="modal" class="hidden"><div class="mbox" id="mbox"></div></div>
+<div id="toasts"></div>
+<div id="lvlup"><small>VOCÊ SUBIU PARA O</small><b>NÍVEL <span id="lvlNum">2</span></b><em>+5 pontos de atributo</em></div>
+<div id="vignette"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

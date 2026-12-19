@@ -174,3 +174,107 @@ static func warning(pos: Vector3, radius: float, time: float, color := Color(1.0
 	mi.scale = Vector3(radius, 1, radius)
 	mi.create_tween().tween_method(func(v): mat.set_shader_parameter("fill", v), 0.0, 1.0, time)
 	_free_later(mi, time + 0.05)
+
+## Pilar de luz vertical (técnicas especiais).
+static func pillar(pos: Vector3, color: Color, height := 12.0, radius := 1.2, dur := 0.7) -> void:
+	var root := _root()
+	if root == null:
+		return
+	var mi := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = radius * 0.6
+	cm.bottom_radius = radius
+	cm.height = height
+	cm.radial_segments = 16
+	cm.rings = 1
+	cm.cap_top = false
+	cm.cap_bottom = false
+	mi.mesh = cm
+	var mat := Visuals.energy(color, 2.5)
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(mi)
+	mi.global_position = pos + Vector3(0, height * 0.5, 0)
+	mi.scale = Vector3(0.2, 1, 0.2)
+	var tw := mi.create_tween().set_parallel(true)
+	tw.tween_property(mi, "scale", Vector3(1.4, 1, 1.4), dur).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tw.tween_method(func(v): mat.set_shader_parameter("fade", v), 1.0, 0.0, dur)
+	_free_later(mi, dur + 0.05)
+
+## Raio/feixe entre dois pontos (relâmpago, cortes).
+static func beam(a: Vector3, b: Vector3, color: Color, width := 0.25, dur := 0.35) -> void:
+	var root := _root()
+	if root == null or a.distance_to(b) < 0.05:
+		return
+	var mi := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = Vector3(width, width, a.distance_to(b))
+	mi.mesh = bm
+	var mat := Visuals.energy(color, 3.0)
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(mi)
+	mi.global_position = (a + b) * 0.5
+	if absf((b - a).normalized().dot(Vector3.UP)) < 0.98:
+		mi.look_at(b, Vector3.UP)
+	var tw := mi.create_tween().set_parallel(true)
+	tw.tween_property(mi, "scale", Vector3(0.1, 0.1, 1.0), dur)
+	tw.tween_method(func(v): mat.set_shader_parameter("fade", v), 1.0, 0.0, dur)
+	_free_later(mi, dur + 0.05)
+
+## Relâmpago em zigue-zague entre dois pontos.
+static func lightning(a: Vector3, b: Vector3, color: Color, segs := 6) -> void:
+	var prev := a
+	for i in range(1, segs + 1):
+		var t := float(i) / segs
+		var p := a.lerp(b, t)
+		if i < segs:
+			p += Vector3(randf_range(-0.5, 0.5), randf_range(-0.4, 0.4), randf_range(-0.5, 0.5))
+		beam(prev, p, color, 0.12, 0.3)
+		prev = p
+
+## Corte em arco gigante (meia-lua) — usado na técnica secreta e na lâmina de vento.
+static func slash_arc(pos: Vector3, yaw: float, color: Color, radius := 3.0, dur := 0.35) -> void:
+	var root := _root()
+	if root == null:
+		return
+	var mi := MeshInstance3D.new()
+	var tm := TorusMesh.new()
+	tm.inner_radius = radius * 0.82
+	tm.outer_radius = radius
+	tm.rings = 24
+	tm.ring_segments = 4
+	mi.mesh = tm
+	var mat := Visuals.energy(color, 3.0)
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(mi)
+	mi.global_position = pos
+	mi.rotation = Vector3(0, yaw, deg_to_rad(randf_range(-25, 25)))
+	mi.scale = Vector3(0.5, 0.25, 0.5)
+	var tw := mi.create_tween().set_parallel(true)
+	tw.tween_property(mi, "scale", Vector3(1.0, 0.3, 1.0), dur).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tw.tween_method(func(v): mat.set_shader_parameter("fade", v), 1.0, 0.0, dur)
+	_free_later(mi, dur + 0.05)
+
+## Rastro de partículas que segue um nó (projéteis).
+static func trail(parent: Node3D, color: Color, size := 1.0) -> CPUParticles3D:
+	var p := CPUParticles3D.new()
+	p.amount = maxi(6, int(28 * Settings.particles_mult()))
+	p.lifetime = 0.4
+	p.local_coords = false
+	p.mesh = _particle_mesh()
+	p.direction = Vector3.UP
+	p.spread = 180.0
+	p.initial_velocity_min = 0.2
+	p.initial_velocity_max = 1.2
+	p.gravity = Vector3.ZERO
+	p.scale_amount_min = 1.0 * size
+	p.scale_amount_max = 2.2 * size
+	var g := Gradient.new()
+	g.set_color(0, color)
+	g.set_color(1, Color(color.r, color.g, color.b, 0.0))
+	p.color_ramp = g
+	parent.add_child(p)
+	p.emitting = true
+	return p

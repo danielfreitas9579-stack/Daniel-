@@ -251,6 +251,7 @@ func _melee_hit(step: Dictionary) -> void:
 		_hitstop(0.045)
 		if rig:
 			rig.shake(0.5 if step.get("aoe", false) else 0.25)
+	Fx.slash_arc(global_position + Vector3(0, 1.0, 0) + facing * 0.7, atan2(facing.x, facing.z), Color(0.7, 0.85, 1.0), 1.3 if not step.get("aoe", false) else 2.0, 0.18)
 	if step.get("aoe", false):
 		Fx.shockwave(global_position + facing * 1.2, 2.2, Color(0.6, 0.8, 1.0), 0.3)
 		Fx.dust(global_position + facing * 1.2, 10)
@@ -292,6 +293,7 @@ func _start_dodge(dir: Vector3) -> void:
 		invuln = 0.35
 		Audio.sfx("blink")
 		_blink_hits.clear()
+		_blink_start = global_position
 		model.play("dodge", 0.04, 2.0, true)
 		return
 	cooldowns.dodge = 0.55
@@ -309,6 +311,7 @@ func _state_dodge(_delta: float) -> void:
 		_set_state(S.NORMAL)
 
 var _blink_hits: Array = []
+var _blink_start := Vector3.ZERO
 func _state_blink(_delta: float) -> void:
 	velocity.x = _dodge_dir.x * 30.0
 	velocity.z = _dodge_dir.z * 30.0
@@ -319,14 +322,25 @@ func _state_blink(_delta: float) -> void:
 	for e in get_tree().get_nodes_in_group("damageable"):
 		if not is_instance_valid(e) or _blink_hits.has(e) or not e.has_method("take_hit"):
 			continue
-		if (e as Node3D).global_position.distance_to(global_position) < 1.8:
+		if (e as Node3D).global_position.distance_to(global_position) < 2.4:
 			_blink_hits.append(e)
 			var dmg := float(Game.d.atk) * Game.skill_power("passo_relampago")
-			e.take_hit(dmg, false, global_position, 2.0)
+			e.take_hit(dmg, randf() < 0.35, global_position, 3.0)
+			Fx.lightning(global_position + Vector3(0, 1.0, 0), (e as Node3D).global_position + Vector3(0, 1.0, 0), Color(0.6, 0.9, 1.0))
 	if _t > 0.2:
 		velocity.x *= 0.1
 		velocity.z *= 0.1
-		Fx.burst(global_position + Vector3(0, 0.8, 0), Color(0.5, 0.85, 1.0), 14, 4.0, 0.35)
+		Fx.lightning(_blink_start + Vector3(0, 1.0, 0), global_position + Vector3(0, 1.0, 0), Color(0.55, 0.85, 1.0), 8)
+		Fx.explosion(global_position + Vector3(0, 0.6, 0), 1.6, Color(0.5, 0.85, 1.0))
+		Audio.sfx("hit", 0.1, -4.0)
+		if not _blink_hits.is_empty():
+			_hitstop(0.06)
+			if rig:
+				rig.shake(0.6)
+		# dano elétrico em área no ponto de chegada
+		for e in get_tree().get_nodes_in_group("damageable"):
+			if is_instance_valid(e) and e.has_method("take_hit") and not _blink_hits.has(e) and (e as Node3D).global_position.distance_to(global_position) < 2.6:
+				e.take_hit(float(Game.d.atk) * Game.skill_power("passo_relampago") * 0.6, false, global_position, 3.0)
 		_set_state(S.NORMAL)
 
 # ------------------------------------------------------------------ habilidades
@@ -386,19 +400,45 @@ func _fire_skill(id: String) -> void:
 			_fire_secret(dmg)
 		"lamina_vento":
 			Audio.sfx("wind")
-			Projectile.spawn(get_parent(), "wind", origin, facing, dmg, self)
+			Audio.sfx("slash2", 0.1, -4.0)
+			Fx.slash_arc(global_position + Vector3(0, 1.0, 0) + facing * 0.8, atan2(facing.x, facing.z), Color(0.55, 1.0, 0.85), 1.8, 0.25)
+			if rig:
+				rig.shake(0.3)
+			# nível 3+: três lâminas em leque
+			var angles := [0.0] if Game.skill_level(id) < 3 else [-0.3, 0.0, 0.3]
+			for a in angles:
+				Projectile.spawn(get_parent(), "wind", origin, facing.rotated(Vector3.UP, a), dmg, self)
 		"esfera_chakra":
 			Audio.sfx("orb")
-			Projectile.spawn(get_parent(), "orb", origin, facing, dmg, self, _auto_target(18.0))
+			Fx.burst(origin, Color(0.4, 0.7, 1.0), 20, 4.0, 0.4, 1.3, 0.0)
+			Projectile.spawn(get_parent(), "orb", origin, facing, dmg, self, _auto_target(20.0))
 		"pulso_celeste":
-			Audio.sfx("pulse")
-			Fx.explosion(global_position + Vector3(0, 0.5, 0), 3.2, Color(0.45, 0.8, 1.0))
-			Fx.shockwave(global_position, 6.5, Color(0.6, 0.9, 1.0), 0.6)
-			if rig:
-				rig.shake(1.0)
-			for e in get_tree().get_nodes_in_group("damageable"):
-				if is_instance_valid(e) and e.has_method("take_hit") and (e as Node3D).global_position.distance_to(global_position) < 6.5:
-					e.take_hit(dmg, randf() < 0.25, global_position, 6.0)
+			_pulse_waves(dmg)
+
+## Pulso Celeste: pilar de luz + três ondas que lançam os inimigos para o alto.
+func _pulse_waves(dmg: float) -> void:
+	var center := global_position
+	Audio.sfx("pulse")
+	Audio.sfx("explosion", 0.0, -3.0)
+	Fx.pillar(center, Color(0.5, 0.85, 1.0), 14.0, 1.2, 0.7)
+	Fx.explosion(center + Vector3(0, 0.8, 0), 1.8, Color(0.45, 0.8, 1.0))
+	Fx.burst(center + Vector3(0, 1.0, 0), Color(0.7, 0.95, 1.0), 60, 9.0, 0.9, 1.6, 2.0)
+	if rig:
+		rig.shake(1.3)
+	var hit: Array = []
+	for wave in 3:
+		var r := 3.5 + wave * 2.5
+		Fx.shockwave(center, r, Color(0.6, 0.9, 1.0) if wave != 1 else Color(0.75, 0.6, 1.0), 0.5)
+		for i in 8:
+			var a := TAU * i / 8.0 + wave * 0.3
+			Fx.burst(center + Vector3(cos(a) * r, 0.3, sin(a) * r), Color(0.6, 0.9, 1.0), 6, 3.0, 0.4)
+		for e in get_tree().get_nodes_in_group("damageable"):
+			if is_instance_valid(e) and e.has_method("take_hit") and not hit.has(e) and (e as Node3D).global_position.distance_to(center) < r + 0.5:
+				hit.append(e)
+				e.take_hit(dmg * (1.0 - wave * 0.15), randf() < 0.35, center, 9.0)
+		if wave == 0 and not hit.is_empty():
+			_hitstop(0.08)
+		await get_tree().create_timer(0.14, false).timeout
 
 # ------------------------------------------------------------------ técnica secreta e cenas de ataque
 func _try_secret() -> void:
@@ -423,11 +463,19 @@ func _fire_secret(dmg: float) -> void:
 	Audio.sfx("explosion")
 	if rig:
 		rig.shake(1.4)
-	# corte gigante em linha: explosões em sequência à frente
-	for i in 5:
-		var p := global_position + facing * (1.5 + i * 2.0)
-		Fx.explosion(p + Vector3(0, 0.4, 0), 1.3 + i * 0.15, Color(1.0, 0.85, 0.45) if i % 2 == 0 else Color(0.5, 0.85, 1.0))
-	Fx.shockwave(global_position, 4.0, Color(1.0, 0.9, 0.6), 0.5)
+	# corte gigante: meia-lua dourada enorme, feixe no chão e explosões em sequência
+	var yaw := atan2(facing.x, facing.z)
+	Fx.slash_arc(global_position + Vector3(0, 1.2, 0) + facing * 2.0, yaw, Color(1.0, 0.85, 0.45), 6.0, 0.5)
+	Fx.slash_arc(global_position + Vector3(0, 1.0, 0) + facing * 3.0, yaw, Color(0.6, 0.9, 1.0), 4.5, 0.45)
+	Fx.beam(global_position + facing * 1.5 + Vector3(0, 0.3, 0), global_position + facing * 13.0 + Vector3(0, 0.3, 0), Color(1.0, 0.85, 0.45), 0.8, 0.6)
+	_hitstop(0.12)
+	for i in 6:
+		var p := global_position + facing * (1.5 + i * 2.1)
+		if i > 0:
+			Fx.explosion(p + Vector3(0, 0.4, 0), 1.1 + i * 0.15, Color(1.0, 0.85, 0.45) if i % 2 == 0 else Color(0.5, 0.85, 1.0))
+		if i % 2 == 1:
+			Fx.pillar(p, Color(1.0, 0.85, 0.45), 9.0, 0.6, 0.6)
+	Fx.shockwave(global_position, 6.0, Color(1.0, 0.9, 0.6), 0.6)
 	for e in get_tree().get_nodes_in_group("damageable"):
 		if not is_instance_valid(e) or not e.has_method("take_hit"):
 			continue
@@ -435,7 +483,7 @@ func _fire_secret(dmg: float) -> void:
 		to.y = 0
 		var along := to.dot(facing)
 		var side := (to - facing * along).length()
-		if along > -1.0 and along < 11.5 and side < 2.6:
+		if along > -1.0 and along < 13.5 and side < 3.2:
 			e.take_hit(dmg, true, global_position, 8.0)
 
 ## Cena cinematográfica curta para golpes especiais. Respeita a opção do jogador.

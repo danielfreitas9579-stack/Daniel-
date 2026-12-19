@@ -377,6 +377,8 @@ func take_hit(dmg: float, crit: bool, from_pos: Vector3, knock := 1.5) -> void:
 	var away := -to_att.normalized()
 	if not _super_armor and state != S.BLOCK:
 		_knock = away * knock * 2.0
+		if knock >= 6.0 and is_on_floor():
+			velocity.y = minf(9.0, knock * 0.9)   # lançado para o alto
 		if state != S.ATTACK or crit:
 			_go(S.HURT)
 			model.play("hurt", 0.05, 1.2, true)

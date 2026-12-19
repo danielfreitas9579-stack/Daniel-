@@ -4,6 +4,7 @@ extends RefCounted
 
 const TOON := preload("res://assets/shaders/toon.gdshader")
 const OUTLINE := preload("res://assets/shaders/outline.gdshader")
+const ENERGY_SOLID := preload("res://assets/shaders/energy_solid.gdshader")
 const ENERGY := preload("res://assets/shaders/energy.gdshader")
 const RING := preload("res://assets/shaders/ring.gdshader")
 
@@ -39,7 +40,8 @@ static func toon(color: Color, emission := Color.BLACK, rim := 0.2, outline := 0
 
 static func energy(color: Color, intensity := 1.5) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
-	m.shader = ENERGY
+	# técnicas e explosões (intensidade alta) usam a versão opaca, que aparece de dia
+	m.shader = ENERGY_SOLID if intensity >= 1.2 else ENERGY
 	m.set_shader_parameter("color", color)
 	m.set_shader_parameter("intensity", intensity)
 	return m

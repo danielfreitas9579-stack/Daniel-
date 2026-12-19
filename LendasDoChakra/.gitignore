@@ -1,0 +1,8 @@
+# cache de importação do Godot e builds (gerados automaticamente)
+.godot/
+build/
+export/
+*.tmp
+# nunca versionar chaves de assinatura
+*.keystore
+*.jks

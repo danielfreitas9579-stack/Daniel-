@@ -1,0 +1,38 @@
+{
+  "ladrao": {
+    "name": "Ladrão de Recursos", "model": "ladrao", "behavior": "thief",
+    "hp": 55, "atk": 9, "def": 1, "speed": 4.6, "xp": 22, "coins": [4, 9],
+    "attack_range": 1.6, "attack_cd": 1.3, "aggro": 13.0,
+    "drops": [{ "item": "pocao_vida", "chance": 0.15 }]
+  },
+  "guerreiro_cinza": {
+    "name": "Guerreiro da Cinza", "model": "guerreiro_cinza", "behavior": "warrior",
+    "hp": 95, "atk": 13, "def": 5, "speed": 3.4, "xp": 35, "coins": [6, 12],
+    "attack_range": 1.9, "attack_cd": 1.6, "aggro": 14.0,
+    "drops": [{ "item": "pocao_vida", "chance": 0.2 }, { "item": "fragmento_cinza", "chance": 0.25 }]
+  },
+  "arqueiro": {
+    "name": "Arqueiro Sombrio", "model": "arqueiro", "behavior": "archer",
+    "hp": 60, "atk": 11, "def": 2, "speed": 3.6, "xp": 32, "coins": [5, 11],
+    "attack_range": 13.0, "attack_cd": 2.2, "aggro": 18.0,
+    "drops": [{ "item": "pocao_chakra", "chance": 0.25 }]
+  },
+  "renegado": {
+    "name": "Ninja Renegado", "model": "renegado", "behavior": "ninja",
+    "hp": 85, "atk": 15, "def": 3, "speed": 5.4, "xp": 45, "coins": [8, 15],
+    "attack_range": 1.8, "attack_cd": 1.2, "aggro": 16.0,
+    "drops": [{ "item": "pocao_chakra", "chance": 0.2 }, { "item": "fita_veloz", "chance": 0.05 }]
+  },
+  "guardiao": {
+    "name": "Guardião de Elite", "model": "guardiao", "behavior": "elite",
+    "hp": 220, "atk": 22, "def": 10, "speed": 2.8, "xp": 90, "coins": [18, 30],
+    "attack_range": 2.6, "attack_cd": 2.2, "aggro": 14.0,
+    "drops": [{ "item": "pocao_vida_grande", "chance": 0.35 }, { "item": "armadura_guardiao", "chance": 0.12 }]
+  },
+  "varkun": {
+    "name": "Varkun, o Carrasco Cinzento", "model": "varkun", "behavior": "boss",
+    "hp": 1600, "atk": 26, "def": 12, "speed": 3.6, "xp": 900, "coins": [250, 250],
+    "attack_range": 3.4, "attack_cd": 1.6, "aggro": 40.0,
+    "drops": [{ "item": "lamina_aurora", "chance": 1.0 }]
+  }
+}

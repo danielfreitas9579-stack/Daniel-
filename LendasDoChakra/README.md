@@ -1,7 +1,12 @@
 # Lendas do Chakra — O Despertar
 
 RPG de ação 3D com visual de anime, para Android, em Godot 4.5 com GDScript. Funciona offline, em modo de um jogador e com a tela na horizontal.
-Esta versão traz o **Capítulo 1 completo**: 5 missões principais, 2 missões secundárias e o chefe **Varkun**.
+Esta versão traz dois capítulos completos:
+
+- **Capítulo 1 — O Despertar:** Vila de Aokiri, Bosque das Sombras e Templo Abandonado, com o chefe **Varkun**.
+- **Capítulo 2 — A Voz da Cinza:** Terras de Brasa, com a aliada **Isuzu**, a técnica **Lança Celeste** e a chefe **Ignara**.
+
+Ao todo são 10 missões principais e 5 secundárias.
 
 > Os personagens, nomes, cenários, músicas e a história são originais. Nada vem de animes existentes.
 
@@ -18,9 +23,9 @@ LendasDoChakra/
     autoload/             Events, Db (dados), Settings, SaveSystem, Game (estado), Audio
     player/               jogador, câmera em 3ª pessoa, controles (toque e teclado)
     combat/               projéteis e modelo animado
-    enemies/              IA dos inimigos e chefe Varkun (boss_varkun.gd)
-    maps/                 Vila de Aokiri, Bosque das Sombras, Templo Abandonado e objetos
-    npc/                  NPCs com rotina, diálogos e loja
+    enemies/              IA dos inimigos e chefes (boss_varkun.gd, boss_ignara.gd)
+    maps/                 Vila de Aokiri, Bosque das Sombras, Templo Abandonado, Terras de Brasa e objetos
+    npc/                  NPCs com rotina, diálogos e loja; aliada que acompanha o jogador (ally.gd)
     interfaces/           HUD, minimapa, botões de toque, diálogos, menus e telas
     fx/                   efeitos (explosões, ondas, pilares de luz, raios) e materiais
     tests/                testes automáticos (não entram no APK)
@@ -38,12 +43,13 @@ Os números do jogo (dano, preços, XP, missões) ficam nos arquivos de `data/`.
 ### Testes automáticos (no computador)
 
 ```bash
-# joga o Capítulo 1 inteiro sem tela e confere 74 pontos
+# joga os Capítulos 1 e 2 inteiros sem tela e confere 100 pontos
 # (XP, atributos, loja, missões, chefe e save corrompido ou adulterado)
 godot --headless res://scenes/tests/smoke.tscn          # deve terminar com "SMOKE OK"
 
 # tira fotos de cada técnica (precisa de tela, ou de xvfb-run no Linux)
 godot res://scenes/tests/fx_shots.tscn                  # as fotos vão para a pasta user://
+godot res://scenes/tests/brasa_shots.tscn               # fotos das Terras de Brasa e da chefe Ignara
 ```
 
 ### No celular

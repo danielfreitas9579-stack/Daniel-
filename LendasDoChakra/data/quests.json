@@ -1,87 +1,624 @@
 {
-  "m1": {
-    "title": "O Primeiro Treinamento", "type": "main", "chapter": 1, "giver": "hoshin", "requires": [], "auto_start": true,
-    "start_dialogue": "m1_start", "end_dialogue": "m1_end",
-    "objectives": [
-      { "type": "train", "count": 6, "text": "Golpeie os bonecos de treino", "marker": "vila:treino" },
-      { "type": "use_skill", "target": "lamina_vento", "count": 2, "text": "Use a Lâmina de Vento", "marker": "vila:treino" },
-      { "type": "dodge", "count": 3, "text": "Esquive 3 vezes" },
-      { "type": "talk", "target": "hoshin", "text": "Fale com o Mestre Hoshin", "marker": "vila:hoshin" }
-    ],
-    "rewards": { "xp": 120, "coins": 50, "items": { "pocao_vida": 3, "colete_aprendiz": 1 }, "unlock": "esfera_chakra" },
-    "next": "m2"
+ "m1": {
+  "title": "O Primeiro Treinamento",
+  "type": "main",
+  "chapter": 1,
+  "giver": "hoshin",
+  "requires": [],
+  "auto_start": true,
+  "start_dialogue": "m1_start",
+  "end_dialogue": "m1_end",
+  "objectives": [
+   {
+    "type": "train",
+    "count": 6,
+    "text": "Golpeie os bonecos de treino",
+    "marker": "vila:treino"
+   },
+   {
+    "type": "use_skill",
+    "target": "lamina_vento",
+    "count": 2,
+    "text": "Use a Lâmina de Vento",
+    "marker": "vila:treino"
+   },
+   {
+    "type": "dodge",
+    "count": 3,
+    "text": "Esquive 3 vezes"
+   },
+   {
+    "type": "talk",
+    "target": "hoshin",
+    "text": "Fale com o Mestre Hoshin",
+    "marker": "vila:hoshin"
+   }
+  ],
+  "rewards": {
+   "xp": 120,
+   "coins": 50,
+   "items": {
+    "pocao_vida": 3,
+    "colete_aprendiz": 1
+   },
+   "unlock": "esfera_chakra"
   },
-  "m2": {
-    "title": "A Vila em Perigo", "type": "main", "chapter": 1, "giver": "hoshin", "requires": ["m1"], "auto_start": true,
-    "start_cutscene": "m2_intro", "end_dialogue": "m2_end", "night": true,
-    "objectives": [
-      { "type": "kill", "target": "any", "map": "vila", "count": 6, "text": "Derrote os invasores da Ordem da Cinza", "marker": "vila:portao", "spawn": "ataque_vila" },
-      { "type": "cutscene", "target": "m2_despertar", "text": "..." },
-      { "type": "talk", "target": "hoshin", "text": "Fale com o Mestre Hoshin", "marker": "vila:hoshin" }
-    ],
-    "rewards": { "xp": 260, "coins": 80, "items": { "pocao_chakra": 2 }, "unlock": "pulso_celeste", "unlock2": "ceu_partido" },
-    "next": "m3"
+  "next": "m2"
+ },
+ "m2": {
+  "title": "A Vila em Perigo",
+  "type": "main",
+  "chapter": 1,
+  "giver": "hoshin",
+  "requires": [
+   "m1"
+  ],
+  "auto_start": true,
+  "start_cutscene": "m2_intro",
+  "end_dialogue": "m2_end",
+  "night": true,
+  "objectives": [
+   {
+    "type": "kill",
+    "target": "any",
+    "map": "vila",
+    "count": 6,
+    "text": "Derrote os invasores da Ordem da Cinza",
+    "marker": "vila:portao",
+    "spawn": "ataque_vila"
+   },
+   {
+    "type": "cutscene",
+    "target": "m2_despertar",
+    "text": "..."
+   },
+   {
+    "type": "talk",
+    "target": "hoshin",
+    "text": "Fale com o Mestre Hoshin",
+    "marker": "vila:hoshin"
+   }
+  ],
+  "rewards": {
+   "xp": 260,
+   "coins": 80,
+   "items": {
+    "pocao_chakra": 2
+   },
+   "unlock": "pulso_celeste",
+   "unlock2": "ceu_partido"
   },
-  "m3": {
-    "title": "O Bosque das Sombras", "type": "main", "chapter": 1, "giver": "hoshin", "requires": ["m2"], "auto_start": true,
-    "end_dialogue": "m3_end",
-    "objectives": [
-      { "type": "reach_map", "target": "bosque", "text": "Vá ao Bosque das Sombras (portão norte)", "marker": "vila:saida_norte" },
-      { "type": "kill", "target": "any", "map": "bosque", "count": 5, "text": "Derrote inimigos no bosque", "marker": "bosque:centro" }
-    ],
-    "rewards": { "xp": 300, "coins": 100, "items": { "katana_aco_azul": 1 } },
-    "next": "m4"
+  "next": "m3"
+ },
+ "m3": {
+  "title": "O Bosque das Sombras",
+  "type": "main",
+  "chapter": 1,
+  "giver": "hoshin",
+  "requires": [
+   "m2"
+  ],
+  "auto_start": true,
+  "end_dialogue": "m3_end",
+  "objectives": [
+   {
+    "type": "reach_map",
+    "target": "bosque",
+    "text": "Vá ao Bosque das Sombras (portão norte)",
+    "marker": "vila:saida_norte"
+   },
+   {
+    "type": "kill",
+    "target": "any",
+    "map": "bosque",
+    "count": 5,
+    "text": "Derrote inimigos no bosque",
+    "marker": "bosque:centro"
+   }
+  ],
+  "rewards": {
+   "xp": 300,
+   "coins": 100,
+   "items": {
+    "katana_aco_azul": 1
+   }
   },
-  "m4": {
-    "title": "O Ninja Desaparecido", "type": "main", "chapter": 1, "giver": "hoshin", "requires": ["m3"], "auto_start": true,
-    "end_dialogue": "m4_end",
-    "objectives": [
-      { "type": "reach", "target": "bosque:clareira_ryo", "text": "Siga os rastros de Ryo até a clareira leste", "marker": "bosque:clareira_ryo", "dialogue": "m4_emboscada" },
-      { "type": "kill", "target": "any", "map": "bosque", "tag": "emboscada", "count": 4, "text": "Derrote a emboscada", "marker": "bosque:clareira_ryo", "spawn": "emboscada" },
-      { "type": "talk", "target": "ryo", "text": "Fale com Ryo", "marker": "bosque:clareira_ryo" }
-    ],
-    "rewards": { "xp": 360, "coins": 120, "items": { "chave_templo": 1, "pocao_vida": 2 }, "unlock": "passo_relampago" },
-    "next": "m5"
+  "next": "m4"
+ },
+ "m4": {
+  "title": "O Ninja Desaparecido",
+  "type": "main",
+  "chapter": 1,
+  "giver": "hoshin",
+  "requires": [
+   "m3"
+  ],
+  "auto_start": true,
+  "end_dialogue": "m4_end",
+  "objectives": [
+   {
+    "type": "reach",
+    "target": "bosque:clareira_ryo",
+    "text": "Siga os rastros de Ryo até a clareira leste",
+    "marker": "bosque:clareira_ryo",
+    "dialogue": "m4_emboscada"
+   },
+   {
+    "type": "kill",
+    "target": "any",
+    "map": "bosque",
+    "tag": "emboscada",
+    "count": 4,
+    "text": "Derrote a emboscada",
+    "marker": "bosque:clareira_ryo",
+    "spawn": "emboscada"
+   },
+   {
+    "type": "talk",
+    "target": "ryo",
+    "text": "Fale com Ryo",
+    "marker": "bosque:clareira_ryo"
+   }
+  ],
+  "rewards": {
+   "xp": 360,
+   "coins": 120,
+   "items": {
+    "chave_templo": 1,
+    "pocao_vida": 2
+   },
+   "unlock": "passo_relampago"
   },
-  "m5": {
-    "title": "O Carrasco Cinzento", "type": "main", "chapter": 1, "giver": "hoshin", "requires": ["m4"], "auto_start": true,
-    "end_cutscene": "m5_final",
-    "objectives": [
-      { "type": "reach_map", "target": "templo", "text": "Entre no Templo Abandonado (leste do bosque)", "marker": "bosque:portao_templo" },
-      { "type": "reach", "target": "templo:arena", "text": "Atravesse o templo até a arena", "marker": "templo:arena", "dialogue": "m5_boss_intro" },
-      { "type": "boss", "target": "varkun", "text": "Derrote Varkun, o Carrasco Cinzento", "marker": "templo:arena" }
-    ],
-    "rewards": { "xp": 600, "coins": 300, "items": { "amuleto_despertar": 1 }, "flag": "capitulo1_completo" },
-    "next": ""
+  "next": "m5"
+ },
+ "m5": {
+  "title": "O Carrasco Cinzento",
+  "type": "main",
+  "chapter": 1,
+  "giver": "hoshin",
+  "requires": [
+   "m4"
+  ],
+  "auto_start": true,
+  "end_cutscene": "m5_final",
+  "objectives": [
+   {
+    "type": "reach_map",
+    "target": "templo",
+    "text": "Entre no Templo Abandonado (leste do bosque)",
+    "marker": "bosque:portao_templo"
+   },
+   {
+    "type": "reach",
+    "target": "templo:arena",
+    "text": "Atravesse o templo até a arena",
+    "marker": "templo:arena",
+    "dialogue": "m5_boss_intro"
+   },
+   {
+    "type": "boss",
+    "target": "varkun",
+    "text": "Derrote Varkun, o Carrasco Cinzento",
+    "marker": "templo:arena"
+   }
+  ],
+  "rewards": {
+   "xp": 600,
+   "coins": 300,
+   "items": {
+    "amuleto_despertar": 1
+   },
+   "flag": "capitulo1_completo"
   },
-  "s1": {
-    "title": "Ervas Lunares", "type": "side", "chapter": 1, "giver": "mirei", "requires": ["m1"],
-    "start_dialogue": "s1_start", "end_dialogue": "s1_end",
-    "objectives": [
-      { "type": "collect", "target": "erva_lunar", "count": 4, "text": "Colete Ervas Lunares no bosque", "marker": "bosque:ervas" },
-      { "type": "talk", "target": "mirei", "text": "Entregue as ervas para Mirei", "marker": "vila:mirei", "consume": true }
-    ],
-    "rewards": { "xp": 140, "coins": 60, "items": { "pocao_chakra": 3 } },
-    "next": ""
+  "next": "m6",
+  "chapter_end": 1
+ },
+ "s1": {
+  "title": "Ervas Lunares",
+  "type": "side",
+  "chapter": 1,
+  "giver": "mirei",
+  "requires": [
+   "m1"
+  ],
+  "start_dialogue": "s1_start",
+  "end_dialogue": "s1_end",
+  "objectives": [
+   {
+    "type": "collect",
+    "target": "erva_lunar",
+    "count": 4,
+    "text": "Colete Ervas Lunares no bosque",
+    "marker": "bosque:ervas"
+   },
+   {
+    "type": "talk",
+    "target": "mirei",
+    "text": "Entregue as ervas para Mirei",
+    "marker": "vila:mirei",
+    "consume": true
+   }
+  ],
+  "rewards": {
+   "xp": 140,
+   "coins": 60,
+   "items": {
+    "pocao_chakra": 3
+   }
   },
-  "s2": {
-    "title": "O Pergaminho Esquecido", "type": "side", "chapter": 1, "giver": "hoshin", "requires": ["m2"],
-    "start_dialogue": "s2_start", "end_dialogue": "s2_end",
-    "objectives": [
-      { "type": "collect", "target": "pergaminho_antigo", "count": 1, "text": "Encontre o pergaminho na clareira escondida", "marker": "bosque:segredo" },
-      { "type": "talk", "target": "hoshin", "text": "Leve o pergaminho ao Mestre Hoshin", "marker": "vila:hoshin", "consume": true }
-    ],
-    "rewards": { "xp": 160, "coins": 40, "items": { "pergaminho_habilidade": 1 } },
-    "next": ""
+  "next": ""
+ },
+ "s2": {
+  "title": "O Pergaminho Esquecido",
+  "type": "side",
+  "chapter": 1,
+  "giver": "hoshin",
+  "requires": [
+   "m2"
+  ],
+  "start_dialogue": "s2_start",
+  "end_dialogue": "s2_end",
+  "objectives": [
+   {
+    "type": "collect",
+    "target": "pergaminho_antigo",
+    "count": 1,
+    "text": "Encontre o pergaminho na clareira escondida",
+    "marker": "bosque:segredo"
+   },
+   {
+    "type": "talk",
+    "target": "hoshin",
+    "text": "Leve o pergaminho ao Mestre Hoshin",
+    "marker": "vila:hoshin",
+    "consume": true
+   }
+  ],
+  "rewards": {
+   "xp": 160,
+   "coins": 40,
+   "items": {
+    "pergaminho_habilidade": 1
+   }
   },
-  "s3": {
-    "title": "Noites Tranquilas", "type": "side", "chapter": 1, "giver": "tomo", "requires": ["m2"],
-    "start_dialogue": "s3_start", "end_dialogue": "s3_end",
-    "objectives": [
-      { "type": "kill", "target": "any", "count": 12, "text": "Derrote 12 inimigos" },
-      { "type": "talk", "target": "tomo", "text": "Volte ao velho Tomo", "marker": "vila:tomo" }
-    ],
-    "rewards": { "xp": 180, "coins": 100, "items": { "pocao_vida_grande": 2 } },
-    "next": ""
-  }
+  "next": ""
+ },
+ "s3": {
+  "title": "Noites Tranquilas",
+  "type": "side",
+  "chapter": 1,
+  "giver": "tomo",
+  "requires": [
+   "m2"
+  ],
+  "start_dialogue": "s3_start",
+  "end_dialogue": "s3_end",
+  "objectives": [
+   {
+    "type": "kill",
+    "target": "any",
+    "count": 12,
+    "text": "Derrote 12 inimigos"
+   },
+   {
+    "type": "talk",
+    "target": "tomo",
+    "text": "Volte ao velho Tomo",
+    "marker": "vila:tomo"
+   }
+  ],
+  "rewards": {
+   "xp": 180,
+   "coins": 100,
+   "items": {
+    "pocao_vida_grande": 2
+   }
+  },
+  "next": ""
+ },
+ "m6": {
+  "title": "Rastro de Cinzas",
+  "type": "main",
+  "chapter": 2,
+  "giver": "hoshin",
+  "requires": [
+   "m5"
+  ],
+  "auto_start": true,
+  "start_dialogue": "m6_start",
+  "objectives": [
+   {
+    "type": "reach_map",
+    "target": "brasa",
+    "text": "Siga para o sul, até as Terras de Brasa",
+    "marker": "vila:saida_sul"
+   },
+   {
+    "type": "reach",
+    "target": "brasa:aldeia",
+    "text": "Procure sobreviventes nas ruínas do Clã Hayari",
+    "marker": "brasa:aldeia",
+    "dialogue": "m6_aldeia"
+   }
+  ],
+  "rewards": {
+   "xp": 420,
+   "coins": 120,
+   "items": {
+    "pocao_vida": 3
+   }
+  },
+  "next": "m7"
+ },
+ "m7": {
+  "title": "A Última Hayari",
+  "type": "main",
+  "chapter": 2,
+  "giver": "isuzu",
+  "requires": [
+   "m6"
+  ],
+  "auto_start": true,
+  "start_dialogue": "m7_start",
+  "end_dialogue": "m7_end",
+  "objectives": [
+   {
+    "type": "kill",
+    "target": "any",
+    "map": "brasa",
+    "tag": "cerco",
+    "count": 4,
+    "text": "Defenda a aldeia do cerco da Ordem",
+    "marker": "brasa:aldeia",
+    "spawn": "cerco_aldeia"
+   },
+   {
+    "type": "talk",
+    "target": "isuzu",
+    "text": "Fale com Isuzu",
+    "marker": "brasa:aldeia"
+   }
+  ],
+  "rewards": {
+   "xp": 560,
+   "coins": 160,
+   "items": {
+    "fita_hayari": 1
+   },
+   "unlock": "lanca_celeste",
+   "flag": "isuzu_aliada"
+  },
+  "next": "m8"
+ },
+ "m8": {
+  "title": "Os Três Selos",
+  "type": "main",
+  "chapter": 2,
+  "giver": "isuzu",
+  "requires": [
+   "m7"
+  ],
+  "auto_start": true,
+  "start_dialogue": "m8_start",
+  "end_dialogue": "m8_end",
+  "objectives": [
+   {
+    "type": "reach",
+    "target": "brasa:selo1",
+    "text": "Quebre o primeiro selo (leste)",
+    "marker": "brasa:selo1",
+    "dialogue": "selo1"
+   },
+   {
+    "type": "kill",
+    "target": "any",
+    "map": "brasa",
+    "tag": "selo1",
+    "count": 3,
+    "text": "Derrote os guardas do primeiro selo",
+    "marker": "brasa:selo1",
+    "spawn": "guarda_selo1"
+   },
+   {
+    "type": "reach",
+    "target": "brasa:selo2",
+    "text": "Quebre o segundo selo (oeste, além do rio)",
+    "marker": "brasa:selo2",
+    "dialogue": "selo2"
+   },
+   {
+    "type": "kill",
+    "target": "any",
+    "map": "brasa",
+    "tag": "selo2",
+    "count": 3,
+    "text": "Derrote os guardas do segundo selo",
+    "marker": "brasa:selo2",
+    "spawn": "guarda_selo2"
+   },
+   {
+    "type": "reach",
+    "target": "brasa:selo3",
+    "text": "Quebre o último selo (perto do altar)",
+    "marker": "brasa:selo3",
+    "dialogue": "selo3"
+   }
+  ],
+  "rewards": {
+   "xp": 700,
+   "coins": 200,
+   "items": {
+    "pocao_vida_grande": 2,
+    "pocao_chakra": 2
+   }
+  },
+  "next": "m9"
+ },
+ "m9": {
+  "title": "O Acampamento da Ordem",
+  "type": "main",
+  "chapter": 2,
+  "giver": "isuzu",
+  "requires": [
+   "m8"
+  ],
+  "auto_start": true,
+  "start_dialogue": "m9_start",
+  "end_dialogue": "m9_end",
+  "objectives": [
+   {
+    "type": "reach",
+    "target": "brasa:acampamento",
+    "text": "Infiltre-se no acampamento da Ordem (sudeste)",
+    "marker": "brasa:acampamento",
+    "dialogue": "m9_alarme"
+   },
+   {
+    "type": "kill",
+    "target": "any",
+    "map": "brasa",
+    "tag": "acampamento",
+    "count": 7,
+    "text": "Derrote os soldados do acampamento",
+    "marker": "brasa:acampamento",
+    "spawn": "acampamento"
+   },
+   {
+    "type": "collect",
+    "target": "mapa_ordem",
+    "count": 1,
+    "text": "Pegue o Mapa da Ordem na tenda central",
+    "marker": "brasa:acampamento"
+   }
+  ],
+  "rewards": {
+   "xp": 820,
+   "coins": 240,
+   "items": {
+    "pergaminho_habilidade": 1
+   }
+  },
+  "next": "m10"
+ },
+ "m10": {
+  "title": "A Viúva das Brasas",
+  "type": "main",
+  "chapter": 2,
+  "giver": "isuzu",
+  "requires": [
+   "m9"
+  ],
+  "auto_start": true,
+  "end_cutscene": "m10_final",
+  "chapter_end": 2,
+  "night": true,
+  "objectives": [
+   {
+    "type": "reach",
+    "target": "brasa:altar",
+    "text": "Suba ao Altar das Brasas (norte)",
+    "marker": "brasa:altar",
+    "dialogue": "m10_boss_intro"
+   },
+   {
+    "type": "boss",
+    "target": "ignara",
+    "text": "Derrote Ignara, a Viúva das Brasas",
+    "marker": "brasa:altar"
+   }
+  ],
+  "rewards": {
+   "xp": 1400,
+   "coins": 500,
+   "items": {
+    "pergaminho_habilidade": 1
+   },
+   "flag": "capitulo2_completo"
+  },
+  "next": ""
+ },
+ "s4": {
+  "title": "Cristais para a Forja",
+  "type": "side",
+  "chapter": 2,
+  "giver": "goro",
+  "requires": [
+   "m6"
+  ],
+  "start_dialogue": "s4_start",
+  "end_dialogue": "s4_end",
+  "objectives": [
+   {
+    "type": "collect",
+    "target": "cristal_brasa",
+    "count": 4,
+    "text": "Colete 4 Cristais de Brasa (há vários na caverna escondida a oeste)",
+    "marker": "brasa:cristais"
+   },
+   {
+    "type": "talk",
+    "target": "goro",
+    "text": "Leve os cristais ao ferreiro Goro",
+    "marker": "brasa:goro",
+    "consume": true
+   }
+  ],
+  "rewards": {
+   "xp": 380,
+   "coins": 120,
+   "items": {
+    "martelo_goro": 1
+   }
+  },
+  "next": ""
+ },
+ "s5": {
+  "title": "Os Túmulos do Clã",
+  "type": "side",
+  "chapter": 2,
+  "giver": "goro",
+  "requires": [
+   "m7"
+  ],
+  "start_dialogue": "s5_start",
+  "end_dialogue": "s5_end",
+  "objectives": [
+   {
+    "type": "reach",
+    "target": "brasa:tumulo1",
+    "text": "Visite o túmulo do chefe Hayari",
+    "marker": "brasa:tumulo1",
+    "dialogue": "tumulo1"
+   },
+   {
+    "type": "reach",
+    "target": "brasa:tumulo2",
+    "text": "Visite o túmulo da curandeira",
+    "marker": "brasa:tumulo2",
+    "dialogue": "tumulo2"
+   },
+   {
+    "type": "reach",
+    "target": "brasa:tumulo3",
+    "text": "Visite o túmulo sem nome",
+    "marker": "brasa:tumulo3",
+    "dialogue": "tumulo3"
+   },
+   {
+    "type": "talk",
+    "target": "goro",
+    "text": "Volte ao ferreiro Goro",
+    "marker": "brasa:goro"
+   }
+  ],
+  "rewards": {
+   "xp": 420,
+   "coins": 90,
+   "items": {
+    "pergaminho_habilidade": 1,
+    "pocao_vida_grande": 1
+   }
+  },
+  "next": ""
+ }
 }

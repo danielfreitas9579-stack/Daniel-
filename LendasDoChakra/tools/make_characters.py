@@ -441,6 +441,20 @@ CAST = {
     'varkun': dict(hair='helmet', mask=True, armor=True, weapon='axe', body=1.35, scale=1.9, head=0.85, style='heavy',
                    colors=C(metal='#5d6068', outfit='#2c2b30', outfit2='#ff6a2a', horn='#e8e2d4', pants='#1f1e22',
                             blade='#9aa3b5', skin='#9a8a80', eye='#ff6a2a')),
+    # --- Capítulo 2: Terras de Brasa ---
+    # Isuzu, arqueira sobrevivente do Clã Hayari (aliada)
+    'isuzu': dict(hair='long', headband=True, scarf=True, weapon='bow', style='light',
+                  colors=C(hair='#d8562e', outfit='#3a2a2a', outfit2='#f0a040', scarf='#f0a040', eye='#e0702a', band='#5a2a20')),
+    # Xamã da Cinza: manto, cajado, conjura círculos de fogo e cura aliados
+    'xama_cinza': dict(hair='hood', mask=True, robe=True, weapon='staff', style='light',
+                       colors=C(hood='#3a1a14', outfit='#4a2018', outfit2='#ff7a2a', pants='#2a120e', eye='#ffb04a', wood='#3a2418')),
+    # Sentinela de Brasa: armadura pesada vermelha e lança
+    'sentinela_brasa': dict(hair='helmet', mask=True, armor=True, weapon='spear', body=1.2, scale=1.1, style='heavy',
+                            colors=C(metal='#8a3a2a', outfit='#2a1a1a', outfit2='#ff5a1a', horn='#1a1212', pants='#1f1414')),
+    # chefe do capítulo 2: Ignara, a Viúva das Brasas
+    'ignara': dict(hair='long', mask=True, robe=True, weapon='staff', head=0.95, scale=1.65, style='light',
+                   colors=C(hair='#f4f0e8', outfit='#1e1218', outfit2='#ff6a2a', pants='#140c10', eye='#ffcf4a',
+                            wood='#2a1a1a', skin='#e8cbb8', mask='#2a1218')),
     # figura misteriosa do final do capítulo
     'sairen': dict(hair='hood', mask=True, robe=True, weapon=None, style='light',
                    colors=C(hood='#1a1526', outfit='#221b33', outfit2='#b9a3ff', pants='#15111f', eye='#b9a3ff')),

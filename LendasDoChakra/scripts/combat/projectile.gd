@@ -131,6 +131,11 @@ func _physics_process(delta: float) -> void:
 					return
 				_hit.append(e)
 				e.take_hit(damage, randf() < 0.25, global_position - dir, 4.0)
+				if kind == "arrow":
+					# flecha da aliada: some no primeiro acerto
+					Fx.burst(global_position, Color(1.0, 0.7, 0.4), 8, 3.0, 0.3)
+					queue_free()
+					return
 				Fx.slash_arc((e as Node3D).global_position + Vector3(0, 1.0, 0), atan2(dir.x, dir.z) + PI * 0.5, Color(0.55, 1.0, 0.85), 1.2, 0.2)
 	else:
 		var pl: Node3D = Game.player

@@ -102,6 +102,9 @@ func build() -> void:
 	Props.chest(self, "mestre", Vector3(-34, 0, -12), 0.5, { "coins": 60, "items": { "pocao_chakra": 2 } })
 	# saídas
 	portal(Vector3(0, 0, -46), "bosque", "sul", "Bosque das Sombras", _can_leave)
+	portal(Vector3(0, 0, 45), "brasa", "sul", "Terras de Brasa", _can_go_south)
+	markers["saida_sul"] = Vector3(0, 0, 43)
+	spawns["sul"] = [Vector3(0, 0, 39), 0.0]
 	spawns["inicio"] = [Vector3(-14, 0, 4), -PI * 0.5]
 	spawns["norte"] = [Vector3(0, 0, -40), 0.0]
 	spawns["respawn"] = [Vector3(2, 0, 10), 0.0]
@@ -112,6 +115,12 @@ func build() -> void:
 		"announce": "A Ordem da Cinza invadiu a vila!" }
 	if Game.quests.is_active("m2"):
 		_fires()
+
+func _can_go_south() -> bool:
+	if Game.quests.is_done("m5"):
+		return true
+	Events.request_dialogue.emit("brasa_trancada", func(): pass)
+	return false
 
 func _can_leave() -> bool:
 	if not Game.quests.is_done("m2"):

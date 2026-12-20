@@ -1,124 +1,774 @@
 {
-  "speakers": {
-    "kaito":   { "name": "Kaito",               "color": "#7bc4ff" },
-    "hoshin":  { "name": "Mestre Hoshin",       "color": "#9fe0b0" },
-    "mirei":   { "name": "Mirei",               "color": "#ffb08a" },
-    "ryo":     { "name": "Ryo",                 "color": "#ffd66b" },
-    "aya":     { "name": "Aya",                 "color": "#e0a8ff" },
-    "tomo":    { "name": "Velho Tomo",          "color": "#c9c0a8" },
-    "varkun":  { "name": "Varkun",              "color": "#ff7a45" },
-    "renegado":{ "name": "Ninja Renegado",      "color": "#ff5a7a" },
-    "sairen":  { "name": "???",                 "color": "#b9a3ff" },
-    "narrador":{ "name": "",                    "color": "#cfd6ff" }
+ "speakers": {
+  "kaito": {
+   "name": "Kaito",
+   "color": "#7bc4ff"
   },
-  "lines": {
-    "prologo": [
-      ["narrador", "Entre montanhas cobertas de névoa fica Aokiri, uma vila de guerreiros que guardam um segredo antigo."],
-      ["narrador", "No templo da vila repousa o Núcleo do Chakra, a fonte de energia que mantém a névoa viva e a vila escondida."],
-      ["narrador", "Kaito, um aprendiz de dezesseis anos, ainda não sabe que o seu destino está ligado a ele."]
-    ],
-    "m1_start": [
-      ["hoshin", "Atrasado de novo, Kaito. A névoa acordou antes de você."],
-      ["kaito", "Eu estava treinando sozinho, Mestre! ...Tá bom, eu dormi demais."],
-      ["hoshin", "Hmph. Mostre se o sono valeu a pena. Os bonecos de treino estão ali."],
-      ["hoshin", "Golpeie seis vezes. Depois concentre o chakra na lâmina e solte uma Lâmina de Vento."],
-      ["hoshin", "E aprenda a esquivar. Quem não foge de um golpe não vive o bastante para dar o segundo."]
-    ],
-    "m1_end": [
-      ["hoshin", "Nada mal. Sua lâmina ainda treme, mas o seu chakra... é estranho. Mais claro do que deveria."],
-      ["kaito", "Isso é bom ou ruim?"],
-      ["hoshin", "É raro. Tome: uma técnica nova, a Esfera de Chakra. E estas poções."],
-      ["hoshin", "Algo me diz que você vai precisar delas antes do que imagina."]
-    ],
-    "m2_intro": [
-      ["narrador", "Naquela mesma noite..."],
-      ["aya", "Fogo no portão! São homens de capa cinza!"],
-      ["hoshin", "A Ordem da Cinza... depois de vinte anos. Kaito! Proteja os aldeões. Eu vou ao templo!"],
-      ["kaito", "Deixa comigo!"]
-    ],
-    "m2_despertar": [
-      ["varkun", "Então estes são os guardiões de Aokiri? Um velho cansado e um garoto?"],
-      ["hoshin", "Varkun... devolva o Núcleo do Chakra!"],
-      ["varkun", "O Núcleo pertence à Ordem. E o garoto... interessante. Esses olhos..."],
-      ["kaito", "O que está acontecendo comigo? Meu corpo... está queimando!"],
-      ["narrador", "Uma luz celeste explode ao redor de Kaito. O chão estremece e os invasores recuam."],
-      ["varkun", "Chakra Celeste. Então a lenda era verdade. Nos vemos no Templo, garoto. Se tiver coragem."]
-    ],
-    "m2_end": [
-      ["hoshin", "Eles levaram o Núcleo para o Templo Abandonado, além do Bosque das Sombras."],
-      ["kaito", "Aquela luz, Mestre... o que foi aquilo?"],
-      ["hoshin", "O Pulso Celeste. Um poder que não aparece há gerações. Agora a Ordem vai querer você tanto quanto o Núcleo."],
-      ["hoshin", "E o Ryo foi atrás deles sozinho, aquele teimoso. Atravesse o bosque e encontre-o."],
-      ["hoshin", "Fale com a Mirei antes de ir. E, Kaito... volte vivo."]
-    ],
-    "m3_end": [
-      ["kaito", "Esses bandidos estão espalhados pelo bosque inteiro..."],
-      ["kaito", "Pegadas de sandália... É o Ryo! Os rastros vão para a clareira a leste."]
-    ],
-    "m4_emboscada": [
-      ["ryo", "Kaito?! Cuidado, é uma armadilha!"],
-      ["renegado", "Mais um pirralho de Aokiri. Hoje a Cinza come bem."],
-      ["kaito", "Ryo, fica atrás de mim!"]
-    ],
-    "m4_end": [
-      ["ryo", "Eu achei que dava conta deles sozinho... Valeu, Kaito."],
-      ["kaito", "Você sempre acha isso."],
-      ["ryo", "Peguei isto de um guarda: o Selo do Templo. Sem ele, o portão não abre."],
-      ["ryo", "E aprende este truque, o Passo Relâmpago. Seu chakra é forte demais para ficar parado num lugar só."],
-      ["ryo", "Vou voltar e avisar o mestre. O Varkun está te esperando no templo. Não morre, idiota."]
-    ],
-    "m5_boss_intro": [
-      ["varkun", "Você veio. Corajoso... ou tolo."],
-      ["kaito", "Devolva o Núcleo, Varkun."],
-      ["varkun", "Venha tirar de mim. O Carrasco Cinzento nunca perdeu um duelo!"]
-    ],
-    "varkun_fase2": [
-      ["varkun", "Chega de brincadeira! Sinta as cinzas do meu clã queimado!"]
-    ],
-    "m5_final": [
-      ["varkun", "Impossível... derrotado por um aprendiz..."],
-      ["varkun", "Você não entende, garoto. A Ordem não quer o Núcleo... quer o que ele desperta. Quer você."],
-      ["sairen", "Você falhou, Varkun."],
-      ["narrador", "Uma figura encapuzada surge das sombras e toma o Núcleo das mãos do Carrasco."],
-      ["sairen", "Kaito de Aokiri. Guarde bem esse brilho nos olhos. Em breve ele será meu."],
-      ["kaito", "Espera! Quem é você?!"],
-      ["narrador", "Num redemoinho de cinzas, a figura desaparece. Varkun fecha os olhos em silêncio."],
-      ["kaito", "...Isso não acabou. Nem de longe."]
-    ],
-    "s1_start": [
-      ["mirei", "Kaito! Ainda bem que apareceu. Minhas poções de chakra precisam de Erva Lunar."],
-      ["mirei", "O bosque anda perigoso demais pra mim. Traz quatro ervas? Pago bem, e ainda dou poções."]
-    ],
-    "s1_end": [
-      ["mirei", "Perfeitas! Prateadas como a lua. Aqui está, como prometido."]
-    ],
-    "s2_start": [
-      ["hoshin", "Antes do ataque, um pergaminho do nosso clã desapareceu no bosque."],
-      ["hoshin", "Dizem que está numa clareira escondida, atrás das árvores mais antigas, perto do lago."],
-      ["hoshin", "Se encontrá-lo, traga para mim. Ele pode ensinar algo novo à sua técnica."]
-    ],
-    "s2_end": [
-      ["hoshin", "O Pergaminho Esquecido... Obrigado, Kaito."],
-      ["hoshin", "Leve isto. O conhecimento dele vai fortalecer uma de suas técnicas."]
-    ],
-    "s3_start": [
-      ["tomo", "Rapaz, depois do ataque ninguém mais dorme tranquilo nesta vila."],
-      ["tomo", "Derrote uma dúzia desses vermes cinzentos e eu volto a dormir feliz."]
-    ],
-    "s3_end": [
-      ["tomo", "Doze! Ha! Toma, eram da minha época de guarda. Vão servir melhor a você do que a mim."]
-    ],
-    "hoshin_idle": [["hoshin", "Treine sempre. O chakra obedece a quem tem disciplina."]],
-    "mirei_idle": [["mirei", "Bem-vindo à tenda da Mirei! Poções, armas e amuletos. Dá uma olhada!"]],
-    "aya_idle": [["aya", "Dizem que o lago do bosque reflete as estrelas até de dia. E que tem algo escondido perto dele..."]],
-    "aya_noite": [["aya", "Estou com medo... Por favor, não deixe eles chegarem nas casas!"]],
-    "tomo_idle": [["tomo", "No meu tempo a névoa era tão densa que nem os corvos achavam a vila."]],
-    "ryo_idle": [["ryo", "Da próxima vez quem salva você sou eu. Anota aí."]],
-    "templo_trancado": [["kaito", "O portão do templo está selado. Preciso de algum tipo de selo para abrir."]],
-    "capitulo2": [
-      ["narrador", "CAPÍTULO 2 — A VOZ DA CINZA"],
-      ["narrador", "Siga o rastro da figura encapuzada até as Terras de Brasa, onde o clã de Varkun foi destruído."],
-      ["narrador", "Novos aliados, novos inimigos e a verdade sobre o Chakra Celeste. Em breve."]
-    ]
+  "hoshin": {
+   "name": "Mestre Hoshin",
+   "color": "#9fe0b0"
+  },
+  "mirei": {
+   "name": "Mirei",
+   "color": "#ffb08a"
+  },
+  "ryo": {
+   "name": "Ryo",
+   "color": "#ffd66b"
+  },
+  "aya": {
+   "name": "Aya",
+   "color": "#e0a8ff"
+  },
+  "tomo": {
+   "name": "Velho Tomo",
+   "color": "#c9c0a8"
+  },
+  "varkun": {
+   "name": "Varkun",
+   "color": "#ff7a45"
+  },
+  "renegado": {
+   "name": "Ninja Renegado",
+   "color": "#ff5a7a"
+  },
+  "sairen": {
+   "name": "???",
+   "color": "#b9a3ff"
+  },
+  "narrador": {
+   "name": "",
+   "color": "#cfd6ff"
+  },
+  "isuzu": {
+   "name": "Isuzu",
+   "color": "#ff9a5a"
+  },
+  "goro": {
+   "name": "Ferreiro Goro",
+   "color": "#d8b48a"
+  },
+  "ignara": {
+   "name": "Ignara",
+   "color": "#ffcf4a"
   }
+ },
+ "lines": {
+  "prologo": [
+   [
+    "narrador",
+    "Entre montanhas cobertas de névoa fica Aokiri, uma vila de guerreiros que guardam um segredo antigo."
+   ],
+   [
+    "narrador",
+    "No templo da vila repousa o Núcleo do Chakra, a fonte de energia que mantém a névoa viva e a vila escondida."
+   ],
+   [
+    "narrador",
+    "Kaito, um aprendiz de dezesseis anos, ainda não sabe que o seu destino está ligado a ele."
+   ]
+  ],
+  "m1_start": [
+   [
+    "hoshin",
+    "Atrasado de novo, Kaito. A névoa acordou antes de você."
+   ],
+   [
+    "kaito",
+    "Eu estava treinando sozinho, Mestre! ...Tá bom, eu dormi demais."
+   ],
+   [
+    "hoshin",
+    "Hmph. Mostre se o sono valeu a pena. Os bonecos de treino estão ali."
+   ],
+   [
+    "hoshin",
+    "Golpeie seis vezes. Depois concentre o chakra na lâmina e solte uma Lâmina de Vento."
+   ],
+   [
+    "hoshin",
+    "E aprenda a esquivar. Quem não foge de um golpe não vive o bastante para dar o segundo."
+   ]
+  ],
+  "m1_end": [
+   [
+    "hoshin",
+    "Nada mal. Sua lâmina ainda treme, mas o seu chakra... é estranho. Mais claro do que deveria."
+   ],
+   [
+    "kaito",
+    "Isso é bom ou ruim?"
+   ],
+   [
+    "hoshin",
+    "É raro. Tome: uma técnica nova, a Esfera de Chakra. E estas poções."
+   ],
+   [
+    "hoshin",
+    "Algo me diz que você vai precisar delas antes do que imagina."
+   ]
+  ],
+  "m2_intro": [
+   [
+    "narrador",
+    "Naquela mesma noite..."
+   ],
+   [
+    "aya",
+    "Fogo no portão! São homens de capa cinza!"
+   ],
+   [
+    "hoshin",
+    "A Ordem da Cinza... depois de vinte anos. Kaito! Proteja os aldeões. Eu vou ao templo!"
+   ],
+   [
+    "kaito",
+    "Deixa comigo!"
+   ]
+  ],
+  "m2_despertar": [
+   [
+    "varkun",
+    "Então estes são os guardiões de Aokiri? Um velho cansado e um garoto?"
+   ],
+   [
+    "hoshin",
+    "Varkun... devolva o Núcleo do Chakra!"
+   ],
+   [
+    "varkun",
+    "O Núcleo pertence à Ordem. E o garoto... interessante. Esses olhos..."
+   ],
+   [
+    "kaito",
+    "O que está acontecendo comigo? Meu corpo... está queimando!"
+   ],
+   [
+    "narrador",
+    "Uma luz celeste explode ao redor de Kaito. O chão estremece e os invasores recuam."
+   ],
+   [
+    "varkun",
+    "Chakra Celeste. Então a lenda era verdade. Nos vemos no Templo, garoto. Se tiver coragem."
+   ]
+  ],
+  "m2_end": [
+   [
+    "hoshin",
+    "Eles levaram o Núcleo para o Templo Abandonado, além do Bosque das Sombras."
+   ],
+   [
+    "kaito",
+    "Aquela luz, Mestre... o que foi aquilo?"
+   ],
+   [
+    "hoshin",
+    "O Pulso Celeste. Um poder que não aparece há gerações. Agora a Ordem vai querer você tanto quanto o Núcleo."
+   ],
+   [
+    "hoshin",
+    "E o Ryo foi atrás deles sozinho, aquele teimoso. Atravesse o bosque e encontre-o."
+   ],
+   [
+    "hoshin",
+    "Fale com a Mirei antes de ir. E, Kaito... volte vivo."
+   ]
+  ],
+  "m3_end": [
+   [
+    "kaito",
+    "Esses bandidos estão espalhados pelo bosque inteiro..."
+   ],
+   [
+    "kaito",
+    "Pegadas de sandália... É o Ryo! Os rastros vão para a clareira a leste."
+   ]
+  ],
+  "m4_emboscada": [
+   [
+    "ryo",
+    "Kaito?! Cuidado, é uma armadilha!"
+   ],
+   [
+    "renegado",
+    "Mais um pirralho de Aokiri. Hoje a Cinza come bem."
+   ],
+   [
+    "kaito",
+    "Ryo, fica atrás de mim!"
+   ]
+  ],
+  "m4_end": [
+   [
+    "ryo",
+    "Eu achei que dava conta deles sozinho... Valeu, Kaito."
+   ],
+   [
+    "kaito",
+    "Você sempre acha isso."
+   ],
+   [
+    "ryo",
+    "Peguei isto de um guarda: o Selo do Templo. Sem ele, o portão não abre."
+   ],
+   [
+    "ryo",
+    "E aprende este truque, o Passo Relâmpago. Seu chakra é forte demais para ficar parado num lugar só."
+   ],
+   [
+    "ryo",
+    "Vou voltar e avisar o mestre. O Varkun está te esperando no templo. Não morre, idiota."
+   ]
+  ],
+  "m5_boss_intro": [
+   [
+    "varkun",
+    "Você veio. Corajoso... ou tolo."
+   ],
+   [
+    "kaito",
+    "Devolva o Núcleo, Varkun."
+   ],
+   [
+    "varkun",
+    "Venha tirar de mim. O Carrasco Cinzento nunca perdeu um duelo!"
+   ]
+  ],
+  "varkun_fase2": [
+   [
+    "varkun",
+    "Chega de brincadeira! Sinta as cinzas do meu clã queimado!"
+   ]
+  ],
+  "m5_final": [
+   [
+    "varkun",
+    "Impossível... derrotado por um aprendiz..."
+   ],
+   [
+    "varkun",
+    "Você não entende, garoto. A Ordem não quer o Núcleo... quer o que ele desperta. Quer você."
+   ],
+   [
+    "sairen",
+    "Você falhou, Varkun."
+   ],
+   [
+    "narrador",
+    "Uma figura encapuzada surge das sombras e toma o Núcleo das mãos do Carrasco."
+   ],
+   [
+    "sairen",
+    "Kaito de Aokiri. Guarde bem esse brilho nos olhos. Em breve ele será meu."
+   ],
+   [
+    "kaito",
+    "Espera! Quem é você?!"
+   ],
+   [
+    "narrador",
+    "Num redemoinho de cinzas, a figura desaparece. Varkun fecha os olhos em silêncio."
+   ],
+   [
+    "kaito",
+    "...Isso não acabou. Nem de longe."
+   ]
+  ],
+  "s1_start": [
+   [
+    "mirei",
+    "Kaito! Ainda bem que apareceu. Minhas poções de chakra precisam de Erva Lunar."
+   ],
+   [
+    "mirei",
+    "O bosque anda perigoso demais pra mim. Traz quatro ervas? Pago bem, e ainda dou poções."
+   ]
+  ],
+  "s1_end": [
+   [
+    "mirei",
+    "Perfeitas! Prateadas como a lua. Aqui está, como prometido."
+   ]
+  ],
+  "s2_start": [
+   [
+    "hoshin",
+    "Antes do ataque, um pergaminho do nosso clã desapareceu no bosque."
+   ],
+   [
+    "hoshin",
+    "Dizem que está numa clareira escondida, atrás das árvores mais antigas, perto do lago."
+   ],
+   [
+    "hoshin",
+    "Se encontrá-lo, traga para mim. Ele pode ensinar algo novo à sua técnica."
+   ]
+  ],
+  "s2_end": [
+   [
+    "hoshin",
+    "O Pergaminho Esquecido... Obrigado, Kaito."
+   ],
+   [
+    "hoshin",
+    "Leve isto. O conhecimento dele vai fortalecer uma de suas técnicas."
+   ]
+  ],
+  "s3_start": [
+   [
+    "tomo",
+    "Rapaz, depois do ataque ninguém mais dorme tranquilo nesta vila."
+   ],
+   [
+    "tomo",
+    "Derrote uma dúzia desses vermes cinzentos e eu volto a dormir feliz."
+   ]
+  ],
+  "s3_end": [
+   [
+    "tomo",
+    "Doze! Ha! Toma, eram da minha época de guarda. Vão servir melhor a você do que a mim."
+   ]
+  ],
+  "hoshin_idle": [
+   [
+    "hoshin",
+    "Treine sempre. O chakra obedece a quem tem disciplina."
+   ]
+  ],
+  "mirei_idle": [
+   [
+    "mirei",
+    "Bem-vindo à tenda da Mirei! Poções, armas e amuletos. Dá uma olhada!"
+   ]
+  ],
+  "aya_idle": [
+   [
+    "aya",
+    "Dizem que o lago do bosque reflete as estrelas até de dia. E que tem algo escondido perto dele..."
+   ]
+  ],
+  "aya_noite": [
+   [
+    "aya",
+    "Estou com medo... Por favor, não deixe eles chegarem nas casas!"
+   ]
+  ],
+  "tomo_idle": [
+   [
+    "tomo",
+    "No meu tempo a névoa era tão densa que nem os corvos achavam a vila."
+   ]
+  ],
+  "ryo_idle": [
+   [
+    "ryo",
+    "Da próxima vez quem salva você sou eu. Anota aí."
+   ]
+  ],
+  "templo_trancado": [
+   [
+    "kaito",
+    "O portão do templo está selado. Preciso de algum tipo de selo para abrir."
+   ]
+  ],
+  "capitulo2": [
+   [
+    "narrador",
+    "CAPÍTULO 2 — A VOZ DA CINZA"
+   ],
+   [
+    "narrador",
+    "Siga o rastro da figura encapuzada até as Terras de Brasa, onde o clã de Varkun foi destruído."
+   ],
+   [
+    "narrador",
+    "Novos aliados, novos inimigos e a verdade sobre o Chakra Celeste. Em breve."
+   ]
+  ],
+  "m6_start": [
+   [
+    "hoshin",
+    "Kaito. Aquele redemoinho de cinzas que levou o Núcleo... eu já vi isso uma vez."
+   ],
+   [
+    "kaito",
+    "Onde, mestre?"
+   ],
+   [
+    "hoshin",
+    "Nas Terras de Brasa, ao sul. Na noite em que o Clã Hayari queimou inteiro. Ninguém sobreviveu... foi o que nos disseram."
+   ],
+   [
+    "hoshin",
+    "Siga o rastro. Ryo fica aqui protegendo a vila. E Kaito..."
+   ],
+   [
+    "hoshin",
+    "Se encontrar alguém de capuz com olhos violeta, não lute sozinho. Volte."
+   ],
+   [
+    "kaito",
+    "O senhor sabe quem é, não sabe?"
+   ],
+   [
+    "hoshin",
+    "...Vá. O portão sul está aberto."
+   ]
+  ],
+  "brasa_trancada": [
+   [
+    "narrador",
+    "O portão sul está fechado. Primeiro, termine o que começou no Templo Abandonado."
+   ]
+  ],
+  "m6_aldeia": [
+   [
+    "narrador",
+    "Entre as casas queimadas, uma garota de cabelo cor de brasa aponta um arco para Kaito."
+   ],
+   [
+    "isuzu",
+    "Mais um passo e eu atiro. Você é da Ordem?"
+   ],
+   [
+    "kaito",
+    "Não! Eu sou Kaito, de Aokiri. Estou seguindo quem roubou o Núcleo do Chakra."
+   ],
+   [
+    "isuzu",
+    "Esse brilho nos seus olhos... é chakra celeste. Igual ao das histórias da minha avó."
+   ],
+   [
+    "isuzu",
+    "Sou Isuzu. A última do Clã Hayari. E você chegou na pior hora possível."
+   ]
+  ],
+  "m7_start": [
+   [
+    "isuzu",
+    "Ouviu isso? Tambores. Eles voltaram para terminar o serviço."
+   ],
+   [
+    "isuzu",
+    "Se você é mesmo diferente deles, prove. Me ajude a defender o que restou."
+   ]
+  ],
+  "isuzu_idle": [
+   [
+    "isuzu",
+    "Fique de olho no rio de lava. As pontes de pedra são o único caminho seguro."
+   ]
+  ],
+  "m7_end": [
+   [
+    "isuzu",
+    "Você luta como um louco. Mas um louco que ajuda... serve."
+   ],
+   [
+    "kaito",
+    "A Ordem fez tudo isso? Por quê?"
+   ],
+   [
+    "isuzu",
+    "Por causa do Varkun. Ele era meu tio, Kaito. O guerreiro mais forte do clã."
+   ],
+   [
+    "isuzu",
+    "A Ordem queimou a aldeia para obrigá-lo a servir. Disseram que, se obedecesse, os sobreviventes viveriam. Mentiram."
+   ],
+   [
+    "kaito",
+    "Por isso ele falou das cinzas do clã dele... Eu derrotei o Varkun no templo."
+   ],
+   [
+    "isuzu",
+    "Então ele está livre agora. De um jeito ou de outro."
+   ],
+   [
+    "isuzu",
+    "Tome. A técnica secreta dos Hayari: concentrar o chakra numa flecha. Com o seu chakra celeste, vai virar uma lança."
+   ],
+   [
+    "narrador",
+    "Kaito aprendeu a LANÇA CELESTE! (botão LANÇA ou tecla 4)"
+   ],
+   [
+    "isuzu",
+    "E eu vou com você. Não discuta. Quem incendiou minha casa ainda está nestas terras."
+   ]
+  ],
+  "m8_start": [
+   [
+    "isuzu",
+    "Está vendo os cristais roxos brilhando pelo vale? São selos de Ignara, a Viúva das Brasas."
+   ],
+   [
+    "isuzu",
+    "Ela suga o chakra do vulcão pelos selos até o altar ao norte. Se continuar, vai conseguir acordar o Núcleo roubado."
+   ],
+   [
+    "kaito",
+    "Então a gente quebra os selos."
+   ],
+   [
+    "isuzu",
+    "Três. Leste, oeste e perto do altar. E eles não vão estar desprotegidos."
+   ]
+  ],
+  "selo1": [
+   [
+    "narrador",
+    "Kaito golpeia o cristal com chakra celeste. O selo racha com um estalo violeta."
+   ],
+   [
+    "isuzu",
+    "Um a menos! Cuidado, eles sentiram!"
+   ]
+  ],
+  "selo2": [
+   [
+    "narrador",
+    "O segundo selo explode em faíscas. O chão do vale treme."
+   ],
+   [
+    "isuzu",
+    "Mais um! Ignara deve estar furiosa."
+   ]
+  ],
+  "selo3": [
+   [
+    "narrador",
+    "O último selo se parte. A lava do rio escurece por um instante."
+   ],
+   [
+    "kaito",
+    "Pronto. Sem os selos, o altar não tem mais força."
+   ]
+  ],
+  "m8_end": [
+   [
+    "isuzu",
+    "Sentiu? O vale parou de pulsar. Conseguimos tempo."
+   ],
+   [
+    "isuzu",
+    "Mas Ignara não está sozinha. Há um acampamento da Ordem a sudeste. Lá devem saber para onde levaram o Núcleo."
+   ]
+  ],
+  "m9_start": [
+   [
+    "isuzu",
+    "Entramos quietos e saímos com respostas. Eu cubro você com o arco."
+   ]
+  ],
+  "m9_alarme": [
+   [
+    "renegado",
+    "Intrusos! Acordem todo mundo!"
+   ],
+   [
+    "isuzu",
+    "Lá se vai o plano silencioso..."
+   ]
+  ],
+  "m9_end": [
+   [
+    "kaito",
+    "O mapa... tem rotas para todas as vilas da região. E Aokiri está marcada em vermelho."
+   ],
+   [
+    "isuzu",
+    "Aqui embaixo tem uma assinatura. 'S.' E uma ordem: entregar o garoto de chakra celeste vivo na Cidadela de Vidro Negro."
+   ],
+   [
+    "kaito",
+    "De novo eu. Por que todo mundo quer a mim?"
+   ],
+   [
+    "isuzu",
+    "Ignara deve saber. Ela está no Altar das Brasas, ao norte. Hoje à noite a gente sobe."
+   ]
+  ],
+  "m10_boss_intro": [
+   [
+    "ignara",
+    "Então este é o menino que quebrou meus selos. Tão pequeno para tanto barulho."
+   ],
+   [
+    "isuzu",
+    "Ignara! Você queimou meu clã!"
+   ],
+   [
+    "ignara",
+    "Eu purifiquei o seu clã, criança. O fogo não destrói. Ele apaga o que estava errado para o mundo nascer de novo."
+   ],
+   [
+    "kaito",
+    "Pessoas não são erros para você apagar!"
+   ],
+   [
+    "ignara",
+    "Então venha, Kaito de Aokiri. Mostre se a sua luz aguenta as minhas brasas."
+   ]
+  ],
+  "ignara_fase2": [
+   [
+    "ignara",
+    "Basta! Guardas! Queimem com eles!"
+   ],
+   [
+    "isuzu",
+    "Kaito, os guardas! Eu cuido dos pequenos!"
+   ]
+  ],
+  "m10_final": [
+   [
+    "ignara",
+    "O fogo... está se apagando... em mim?"
+   ],
+   [
+    "kaito",
+    "Acabou, Ignara. Para onde levaram o Núcleo?"
+   ],
+   [
+    "ignara",
+    "Tolo. O Núcleo nunca foi o objetivo. Ele é só uma chave. A porta é você."
+   ],
+   [
+    "ignara",
+    "Pergunte ao seu mestre... por que ele nunca falou de Sairen. A discípula que ele treinou... e abandonou na neve."
+   ],
+   [
+    "kaito",
+    "Sairen... a figura de capuz?"
+   ],
+   [
+    "ignara",
+    "Ela está indo para Aokiri. Corra, garoto. Ou não corra. As cinzas chegam do mesmo jeito."
+   ],
+   [
+    "narrador",
+    "Ignara se desfaz em brasas. O vento leva as cinzas para o norte, na direção de Aokiri."
+   ],
+   [
+    "isuzu",
+    "Kaito... o seu mestre sabia de tudo isso?"
+   ],
+   [
+    "kaito",
+    "Eu vou descobrir. Agora."
+   ]
+  ],
+  "capitulo3": [
+   [
+    "narrador",
+    "CAPÍTULO 3 — O SEGREDO DE HOSHIN"
+   ],
+   [
+    "narrador",
+    "Sairen marcha sobre Aokiri. Hoshin terá de contar a verdade sobre sua antiga discípula e sobre a mãe de Kaito."
+   ],
+   [
+    "narrador",
+    "Novas regiões, um aliado inesperado e a primeira batalha contra Sairen. Em breve."
+   ]
+  ],
+  "goro_idle": [
+   [
+    "goro",
+    "A forja ainda está quente, garoto. Precisa de alguma coisa?"
+   ]
+  ],
+  "s4_start": [
+   [
+    "goro",
+    "Sobrevivi escondido na caverna enquanto a aldeia queimava. Não me orgulho disso."
+   ],
+   [
+    "goro",
+    "Mas ainda sei forjar. Traga quatro Cristais de Brasa e faço uma lâmina digna de quem está lutando por nós."
+   ],
+   [
+    "goro",
+    "Dizem que há uma caverna cheia deles a oeste, atrás do paredão de basalto. Procure a fenda do lado leste."
+   ]
+  ],
+  "s4_end": [
+   [
+    "goro",
+    "Estes são perfeitos! Dê-me um instante..."
+   ],
+   [
+    "narrador",
+    "O martelo de Goro canta na bigorna."
+   ],
+   [
+    "goro",
+    "Pronto. Que ela corte mais rápido que o medo."
+   ]
+  ],
+  "s5_start": [
+   [
+    "goro",
+    "Isuzu não tem coragem de visitar os túmulos do clã. Eu também não tive."
+   ],
+   [
+    "goro",
+    "Faria isso por nós? São três, perto da aldeia. Diga a eles que ainda há Hayari de pé."
+   ]
+  ],
+  "tumulo1": [
+   [
+    "narrador",
+    "'Daichi Hayari, chefe do clã. Morreu de pé, protegendo o portão.'"
+   ],
+   [
+    "kaito",
+    "Sua neta está viva. E é a arqueira mais teimosa que eu já conheci."
+   ]
+  ],
+  "tumulo2": [
+   [
+    "narrador",
+    "'Mei Hayari, curandeira. Salvou mais vidas do que o fogo levou.'"
+   ],
+   [
+    "narrador",
+    "Ao lado da pedra, uma flor vermelha cresce no meio das cinzas."
+   ]
+  ],
+  "tumulo3": [
+   [
+    "narrador",
+    "O túmulo não tem nome. Só um símbolo gravado: uma espiral celeste, igual à que aparece na pele de Kaito quando o chakra desperta."
+   ],
+   [
+    "kaito",
+    "Esse símbolo... por que está aqui?"
+   ]
+  ],
+  "s5_end": [
+   [
+    "goro",
+    "Obrigado, garoto. Agora eles podem descansar."
+   ],
+   [
+    "kaito",
+    "Goro, quem está no túmulo sem nome?"
+   ],
+   [
+    "goro",
+    "Uma viajante de Aokiri que morreu protegendo o clã, anos atrás. Carregava um bebê nos braços. O bebê nunca foi encontrado."
+   ],
+   [
+    "kaito",
+    "...Um bebê de Aokiri?"
+   ],
+   [
+    "goro",
+    "Pergunte ao seu mestre. Ele veio buscar o corpo, naquela época."
+   ]
+  ]
+ }
 }

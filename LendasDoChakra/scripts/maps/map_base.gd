@@ -6,6 +6,7 @@ extends Node3D
 
 signal portal_entered(to_map: String, spawn: String)
 
+var region_tint := Color(0, 0, 0, 0)   # cor do clima da região; alfa = intensidade
 var map_id := ""
 var title := ""
 var music_day := "music_vila"
@@ -176,6 +177,17 @@ func _apply_time(force: bool) -> void:
 	_sky_mat.ground_horizon_color = _sky_mat.sky_horizon_color
 	_sky_mat.ground_bottom_color = Color(0.05, 0.05, 0.1).lerp(Color(0.3, 0.35, 0.4), k)
 	e.fog_light_color = _sky_mat.sky_horizon_color.lerp(Color(0.5, 0.55, 0.7), 0.4)
+	# regiões com clima próprio (ex.: céu avermelhado das Terras de Brasa)
+	if region_tint.a > 0.0:
+		var rt := Color(region_tint.r, region_tint.g, region_tint.b)
+		var w := region_tint.a
+		sun.light_color = sun.light_color.lerp(rt.lightened(0.3), w * 0.6)
+		e.ambient_light_color = e.ambient_light_color.lerp(rt.darkened(0.2), w)
+		_sky_mat.sky_top_color = _sky_mat.sky_top_color.lerp(rt.darkened(0.65), w)
+		_sky_mat.sky_horizon_color = _sky_mat.sky_horizon_color.lerp(rt, w)
+		_sky_mat.ground_horizon_color = _sky_mat.sky_horizon_color
+		_sky_mat.ground_bottom_color = _sky_mat.ground_bottom_color.lerp(rt.darkened(0.7), w)
+		e.fog_light_color = e.fog_light_color.lerp(rt.darkened(0.3), w)
 	if force or night != _was_night:
 		_was_night = night
 		for l in night_lights:
@@ -514,8 +526,9 @@ func objective_pos() -> Variant:
 func _leads_to(to_map: String, target_map: String) -> bool:
 	if to_map == target_map:
 		return true
-	# vila -> bosque -> templo
-	return map_id == "vila" and to_map == "bosque" and target_map == "templo"
+	# rotas: bosque e templo ficam ao norte da vila; as Terras de Brasa, ao sul
+	const NEXT := { "vila": { "templo": "bosque" }, "bosque": { "brasa": "vila" }, "templo": { "vila": "bosque", "brasa": "bosque" }, "brasa": { "bosque": "vila", "templo": "vila" } }
+	return str(NEXT.get(map_id, {}).get(target_map, "")) == to_map
 
 func _on_objective_changed() -> void:
 	var p: Variant = objective_pos()

@@ -19,7 +19,7 @@ var state := S.NORMAL
 var model: CharModel
 var rig: CameraRig
 var facing := Vector3(0, 0, 1)
-var cooldowns := { "skill1": 0.0, "skill2": 0.0, "special": 0.0, "dodge": 0.0, "secret": 0.0 }
+var cooldowns := { "skill1": 0.0, "skill2": 0.0, "skill3": 0.0, "special": 0.0, "dodge": 0.0, "secret": 0.0 }
 var invuln := 0.0
 var _t := 0.0                 # tempo no estado atual
 var _combo := 0
@@ -171,6 +171,8 @@ func _state_free(delta: float, wish: Vector3, mag: float, blocked: bool) -> void
 		_try_skill("lamina_vento", "skill1")
 	elif Controls.consume("skill2"):
 		_try_skill("esfera_chakra", "skill2")
+	elif Controls.consume("skill3"):
+		_try_skill("lanca_celeste", "skill3")
 	elif Controls.consume("special"):
 		_special_hold = 0.0
 	# segurar o especial com chakra cheio = técnica secreta
@@ -414,6 +416,42 @@ func _fire_skill(id: String) -> void:
 			Projectile.spawn(get_parent(), "orb", origin, facing, dmg, self, _auto_target(20.0))
 		"pulso_celeste":
 			_pulse_waves(dmg)
+		"lanca_celeste":
+			_celestial_lance(dmg, origin)
+
+## Lança Celeste: feixe que perfura tudo em linha reta (16 m) e explode no fim.
+func _celestial_lance(dmg: float, origin: Vector3) -> void:
+	var length := 16.0
+	var end := origin + facing * length
+	# para na primeira parede
+	var q := PhysicsRayQueryParameters3D.create(origin, end, 1)
+	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+	if not hit.is_empty():
+		end = hit.position
+		length = origin.distance_to(end)
+	Audio.sfx("orb", 0.05, -2.0)
+	Audio.sfx("wind", 0.1, -6.0)
+	Fx.beam(origin, end, Color(0.55, 0.85, 1.0), 0.7, 0.45)
+	Fx.beam(origin, end, Color(0.95, 0.98, 1.0), 0.25, 0.3)
+	Fx.burst(origin, Color(0.6, 0.9, 1.0), 16, 4.0, 0.3)
+	Fx.explosion(end, 1.8, Color(0.5, 0.85, 1.0))
+	if rig:
+		rig.shake(0.6)
+	var any := false
+	for e in get_tree().get_nodes_in_group("damageable"):
+		if not is_instance_valid(e) or not e.has_method("take_hit"):
+			continue
+		var to: Vector3 = (e as Node3D).global_position + Vector3(0, 1.0, 0) - origin
+		var along := to.dot(facing)
+		var side := (to - facing * along)
+		side.y = 0
+		if along > -0.5 and along < length + 1.0 and side.length() < 1.4:
+			any = true
+			e.take_hit(dmg, randf() < 0.3, global_position, 5.0)
+		elif (e as Node3D).global_position.distance_to(end) < 2.2:
+			e.take_hit(dmg * 0.6, false, end, 5.0)
+	if any:
+		_hitstop(0.06)
 
 ## Pulso Celeste: pilar de luz + três ondas que lançam os inimigos para o alto.
 func _pulse_waves(dmg: float) -> void:

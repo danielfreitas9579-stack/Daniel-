@@ -18,7 +18,7 @@ var _autosave_t := 0.0
 var load_source := ""
 var _pending_after: Dictionary = {}   # cena -> o que fazer quando ela terminar
 
-const SKILLS := ["lamina_vento", "esfera_chakra", "passo_relampago", "pulso_celeste", "ceu_partido"]
+const SKILLS := ["lamina_vento", "esfera_chakra", "passo_relampago", "pulso_celeste", "lanca_celeste", "ceu_partido"]
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -40,7 +40,7 @@ func new_profile() -> Dictionary:
 		"level": int(st.get("level", 1)), "xp": int(st.get("xp", 0)), "coins": int(st.get("coins", 100)),
 		"points": 0,
 		"attrs": { "forca": 0, "defesa": 0, "vida": 0, "chakra": 0, "velocidade": 0 },
-		"skills": { "lamina_vento": 1, "esfera_chakra": 0, "passo_relampago": 0, "pulso_celeste": 0, "ceu_partido": 0 },
+		"skills": { "lamina_vento": 1, "esfera_chakra": 0, "passo_relampago": 0, "pulso_celeste": 0, "lanca_celeste": 0, "ceu_partido": 0 },
 		"inventory": [{ "id": "pocao_vida", "qty": 2 }],
 		"equipment": { "weapon": "katana_treino", "armor": "", "accessory": "" },
 		"quests": { "active": {}, "done": [] },
@@ -147,8 +147,13 @@ func _sanitize(raw: Dictionary) -> Dictionary:
 	return p
 
 func _ensure_main_quest() -> void:
-	for id in ["m1", "m2", "m3", "m4", "m5"]:
-		if not quests.is_done(id):
+	# saves antigos: garante que a próxima missão principal esteja ativa
+	for id in Db.quests.keys():
+		if Db.quests[id].get("type", "") != "main" or quests.is_done(id):
+			continue
+		if quests.is_active(id):
+			return
+		if quests.requirements_met(id):
 			quests.start(id)
 			return
 
@@ -522,9 +527,9 @@ func _finish_quest(id: String) -> void:
 		var nxt := str(q.get("next", ""))
 		if nxt != "" and quests.start(nxt):
 			_begin_quest(nxt)
-		if id == "m5":
-			profile.chapter = 2
-			Events.chapter_completed.emit(1)
+		if q.has("chapter_end"):
+			profile.chapter = int(q.chapter_end) + 1
+			Events.chapter_completed.emit(int(q.chapter_end))
 		Events.quests_changed.emit()
 		Events.objective_changed.emit()
 		save_game("missão concluída")

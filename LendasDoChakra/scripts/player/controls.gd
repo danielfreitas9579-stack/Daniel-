@@ -2,10 +2,10 @@
 ## Os botões virtuais e o teclado escrevem aqui; o jogador só lê daqui.
 extends Node
 
-const ACTIONS := ["attack", "dodge", "jump", "skill1", "skill2", "special", "block", "interact", "pause", "menu"]
+const ACTIONS := ["attack", "dodge", "jump", "skill1", "skill2", "skill3", "special", "block", "interact", "pause", "menu"]
 const KEYS := {
 	"move_up": [KEY_W, KEY_UP], "move_down": [KEY_S, KEY_DOWN], "move_left": [KEY_A, KEY_LEFT], "move_right": [KEY_D, KEY_RIGHT],
-	"attack": [KEY_J], "dodge": [KEY_SHIFT, KEY_K], "jump": [KEY_SPACE], "skill1": [KEY_1, KEY_U], "skill2": [KEY_2, KEY_I],
+	"attack": [KEY_J], "dodge": [KEY_SHIFT, KEY_K], "jump": [KEY_SPACE], "skill1": [KEY_1, KEY_U], "skill2": [KEY_2, KEY_I], "skill3": [KEY_4, KEY_Y],
 	"special": [KEY_3, KEY_O], "block": [KEY_L, KEY_Q], "interact": [KEY_E, KEY_F], "pause": [KEY_ESCAPE, KEY_P], "menu": [KEY_TAB, KEY_C],
 	"walk": [KEY_ALT],
 }

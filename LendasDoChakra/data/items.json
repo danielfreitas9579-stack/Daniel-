@@ -1,24 +1,229 @@
 {
-  "pocao_vida":        { "name": "Poção de Vida", "type": "consumable", "rarity": "comum", "price": 30, "heal_hp": 70, "desc": "Recupera 70 de vida." },
-  "pocao_vida_grande": { "name": "Poção de Vida Grande", "type": "consumable", "rarity": "rara", "price": 80, "heal_hp_pct": 0.6, "desc": "Recupera 60% da vida máxima." },
-  "pocao_chakra":      { "name": "Poção de Chakra", "type": "consumable", "rarity": "comum", "price": 30, "heal_chakra": 50, "desc": "Recupera 50 de chakra." },
-  "pergaminho_habilidade": { "name": "Pergaminho de Habilidade", "type": "scroll", "rarity": "rara", "price": 0, "desc": "Melhora uma habilidade em 1 nível sem custo de moedas." },
-
-  "katana_treino":   { "name": "Katana de Treino", "type": "weapon", "rarity": "comum", "price": 40, "atk": 4, "desc": "Lâmina simples da vila." },
-  "katana_aco_azul": { "name": "Lâmina de Aço Azul", "type": "weapon", "rarity": "rara", "price": 320, "atk": 10, "crit": 0.03, "desc": "Forjada em Aokiri. Golpes críticos mais frequentes." },
-  "presa_do_vento":  { "name": "Presa do Vento", "type": "weapon", "rarity": "epica", "price": 0, "atk": 17, "chakra": 20, "effects": { "skill_dmg": 0.1 }, "desc": "Lâmina antiga do templo. +10% de dano das habilidades." },
-  "lamina_aurora":   { "name": "Lâmina da Aurora", "type": "weapon", "rarity": "lendaria", "price": 0, "atk": 26, "crit": 0.06, "effects": { "lifesteal": 0.04 }, "desc": "Brilha com chakra celeste. Recupera vida a cada golpe." },
-
-  "colete_aprendiz":   { "name": "Colete de Aprendiz", "type": "armor", "rarity": "comum", "price": 60, "def": 3, "hp": 10, "desc": "Proteção leve de treino." },
-  "manto_nevoa":       { "name": "Manto da Névoa", "type": "armor", "rarity": "rara", "price": 190, "def": 7, "hp": 30, "desc": "Tecido leve e resistente." },
-  "armadura_guardiao": { "name": "Armadura do Guardião", "type": "armor", "rarity": "epica", "price": 0, "def": 14, "hp": 60, "desc": "Usada pelos guardiões do templo." },
-
-  "amuleto_jade":      { "name": "Amuleto de Jade", "type": "accessory", "rarity": "rara", "price": 220, "chakra": 30, "effects": { "chakra_regen": 1.5 }, "desc": "+30 de chakra e regeneração mais rápida." },
-  "amuleto_despertar": { "name": "Amuleto do Despertar", "type": "accessory", "rarity": "epica", "price": 0, "hp": 40, "effects": { "skill_dmg": 0.12 }, "desc": "Lembrança da primeira vitória. +12% de dano das habilidades." },
-  "fita_veloz":        { "name": "Fita Veloz", "type": "accessory", "rarity": "comum", "price": 90, "effects": { "speed": 0.06 }, "desc": "+6% de velocidade de movimento." },
-
-  "erva_lunar":        { "name": "Erva Lunar", "type": "quest", "rarity": "comum", "price": 0, "desc": "Planta prateada do Bosque das Sombras." },
-  "pergaminho_antigo": { "name": "Pergaminho Esquecido", "type": "quest", "rarity": "rara", "price": 0, "desc": "Um pergaminho do antigo clã de Aokiri." },
-  "chave_templo":      { "name": "Selo do Templo", "type": "quest", "rarity": "rara", "price": 0, "desc": "Abre o portão do Templo Abandonado." },
-  "fragmento_cinza":   { "name": "Fragmento de Cinza", "type": "material", "rarity": "rara", "price": 40, "desc": "Resto de chakra corrompido. Pode ser vendido." }
+ "pocao_vida": {
+  "name": "Poção de Vida",
+  "type": "consumable",
+  "rarity": "comum",
+  "price": 30,
+  "heal_hp": 70,
+  "desc": "Recupera 70 de vida."
+ },
+ "pocao_vida_grande": {
+  "name": "Poção de Vida Grande",
+  "type": "consumable",
+  "rarity": "rara",
+  "price": 80,
+  "heal_hp_pct": 0.6,
+  "desc": "Recupera 60% da vida máxima."
+ },
+ "pocao_chakra": {
+  "name": "Poção de Chakra",
+  "type": "consumable",
+  "rarity": "comum",
+  "price": 30,
+  "heal_chakra": 50,
+  "desc": "Recupera 50 de chakra."
+ },
+ "pergaminho_habilidade": {
+  "name": "Pergaminho de Habilidade",
+  "type": "scroll",
+  "rarity": "rara",
+  "price": 0,
+  "desc": "Melhora uma habilidade em 1 nível sem custo de moedas."
+ },
+ "katana_treino": {
+  "name": "Katana de Treino",
+  "type": "weapon",
+  "rarity": "comum",
+  "price": 40,
+  "atk": 4,
+  "desc": "Lâmina simples da vila."
+ },
+ "katana_aco_azul": {
+  "name": "Lâmina de Aço Azul",
+  "type": "weapon",
+  "rarity": "rara",
+  "price": 320,
+  "atk": 10,
+  "crit": 0.03,
+  "desc": "Forjada em Aokiri. Golpes críticos mais frequentes."
+ },
+ "presa_do_vento": {
+  "name": "Presa do Vento",
+  "type": "weapon",
+  "rarity": "epica",
+  "price": 0,
+  "atk": 17,
+  "chakra": 20,
+  "effects": {
+   "skill_dmg": 0.1
+  },
+  "desc": "Lâmina antiga do templo. +10% de dano das habilidades."
+ },
+ "lamina_aurora": {
+  "name": "Lâmina da Aurora",
+  "type": "weapon",
+  "rarity": "lendaria",
+  "price": 0,
+  "atk": 26,
+  "crit": 0.06,
+  "effects": {
+   "lifesteal": 0.04
+  },
+  "desc": "Brilha com chakra celeste. Recupera vida a cada golpe."
+ },
+ "colete_aprendiz": {
+  "name": "Colete de Aprendiz",
+  "type": "armor",
+  "rarity": "comum",
+  "price": 60,
+  "def": 3,
+  "hp": 10,
+  "desc": "Proteção leve de treino."
+ },
+ "manto_nevoa": {
+  "name": "Manto da Névoa",
+  "type": "armor",
+  "rarity": "rara",
+  "price": 190,
+  "def": 7,
+  "hp": 30,
+  "desc": "Tecido leve e resistente."
+ },
+ "armadura_guardiao": {
+  "name": "Armadura do Guardião",
+  "type": "armor",
+  "rarity": "epica",
+  "price": 0,
+  "def": 14,
+  "hp": 60,
+  "desc": "Usada pelos guardiões do templo."
+ },
+ "amuleto_jade": {
+  "name": "Amuleto de Jade",
+  "type": "accessory",
+  "rarity": "rara",
+  "price": 220,
+  "chakra": 30,
+  "effects": {
+   "chakra_regen": 1.5
+  },
+  "desc": "+30 de chakra e regeneração mais rápida."
+ },
+ "amuleto_despertar": {
+  "name": "Amuleto do Despertar",
+  "type": "accessory",
+  "rarity": "epica",
+  "price": 0,
+  "hp": 40,
+  "effects": {
+   "skill_dmg": 0.12
+  },
+  "desc": "Lembrança da primeira vitória. +12% de dano das habilidades."
+ },
+ "fita_veloz": {
+  "name": "Fita Veloz",
+  "type": "accessory",
+  "rarity": "comum",
+  "price": 90,
+  "effects": {
+   "speed": 0.06
+  },
+  "desc": "+6% de velocidade de movimento."
+ },
+ "erva_lunar": {
+  "name": "Erva Lunar",
+  "type": "quest",
+  "rarity": "comum",
+  "price": 0,
+  "desc": "Planta prateada do Bosque das Sombras."
+ },
+ "pergaminho_antigo": {
+  "name": "Pergaminho Esquecido",
+  "type": "quest",
+  "rarity": "rara",
+  "price": 0,
+  "desc": "Um pergaminho do antigo clã de Aokiri."
+ },
+ "chave_templo": {
+  "name": "Selo do Templo",
+  "type": "quest",
+  "rarity": "rara",
+  "price": 0,
+  "desc": "Abre o portão do Templo Abandonado."
+ },
+ "fragmento_cinza": {
+  "name": "Fragmento de Cinza",
+  "type": "material",
+  "rarity": "rara",
+  "price": 40,
+  "desc": "Resto de chakra corrompido. Pode ser vendido."
+ },
+ "lamina_rubra": {
+  "name": "Lâmina Rubra",
+  "type": "weapon",
+  "rarity": "epica",
+  "price": 0,
+  "atk": 21,
+  "crit": 0.04,
+  "effects": {
+   "skill_dmg": 0.06
+  },
+  "desc": "Forjada no calor das Terras de Brasa. Escondida na Caverna dos Cristais."
+ },
+ "couraca_brasa": {
+  "name": "Couraça de Brasa",
+  "type": "armor",
+  "rarity": "rara",
+  "price": 0,
+  "def": 10,
+  "hp": 45,
+  "desc": "Placas da Sentinela de Brasa, ainda mornas."
+ },
+ "manto_brasa": {
+  "name": "Manto da Viúva",
+  "type": "armor",
+  "rarity": "lendaria",
+  "price": 0,
+  "def": 18,
+  "hp": 90,
+  "effects": {
+   "chakra_regen": 1.0
+  },
+  "desc": "Manto de Ignara. Resiste ao fogo e acelera a recuperação de chakra."
+ },
+ "fita_hayari": {
+  "name": "Fita do Clã Hayari",
+  "type": "accessory",
+  "rarity": "epica",
+  "price": 0,
+  "hp": 20,
+  "effects": {
+   "speed": 0.06,
+   "skill_dmg": 0.08
+  },
+  "desc": "Presente de Isuzu. +6% de velocidade e +8% de dano das habilidades."
+ },
+ "martelo_goro": {
+  "name": "Espada Forjada por Goro",
+  "type": "weapon",
+  "rarity": "rara",
+  "price": 0,
+  "atk": 15,
+  "crit": 0.02,
+  "desc": "Feita com Cristais de Brasa pelo velho ferreiro."
+ },
+ "cristal_brasa": {
+  "name": "Cristal de Brasa",
+  "type": "material",
+  "rarity": "rara",
+  "price": 35,
+  "desc": "Cristal quente das Terras de Brasa. O ferreiro Goro precisa deles."
+ },
+ "mapa_ordem": {
+  "name": "Mapa da Ordem",
+  "type": "quest",
+  "rarity": "rara",
+  "price": 0,
+  "desc": "Mapa da Ordem da Cinza com rotas marcadas em vermelho."
+ }
 }

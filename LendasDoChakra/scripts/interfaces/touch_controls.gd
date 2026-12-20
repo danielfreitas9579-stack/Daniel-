@@ -30,13 +30,14 @@ func _layout() -> void:
 	var s := Settings.controls_scale
 	var vs := get_viewport_rect().size
 	var a := Vector2(vs.x - 150 * s, vs.y - 150 * s)
-	var arc := 138.0 * s
+	var arc := 150.0 * s
 	_buttons = [
 		{ "id": "attack", "label": "ATACAR", "pos": a, "r": 70.0 * s },
-		{ "id": "dodge", "label": "ESQUIVA", "pos": a + Vector2.from_angle(deg_to_rad(180)) * arc, "r": 44.0 * s, "cd": "dodge" },
-		{ "id": "skill1", "label": "VENTO", "pos": a + Vector2.from_angle(deg_to_rad(222)) * arc, "r": 44.0 * s, "skill": "lamina_vento", "cd": "skill1" },
-		{ "id": "skill2", "label": "ESFERA", "pos": a + Vector2.from_angle(deg_to_rad(262)) * arc, "r": 44.0 * s, "skill": "esfera_chakra", "cd": "skill2" },
-		{ "id": "special", "label": "PULSO", "pos": a + Vector2.from_angle(deg_to_rad(302)) * arc, "r": 46.0 * s, "skill": "pulso_celeste", "cd": "special" },
+		{ "id": "dodge", "label": "ESQUIVA", "pos": a + Vector2.from_angle(deg_to_rad(175)) * arc, "r": 43.0 * s, "cd": "dodge" },
+		{ "id": "skill1", "label": "VENTO", "pos": a + Vector2.from_angle(deg_to_rad(210)) * arc, "r": 43.0 * s, "skill": "lamina_vento", "cd": "skill1" },
+		{ "id": "skill2", "label": "ESFERA", "pos": a + Vector2.from_angle(deg_to_rad(245)) * arc, "r": 43.0 * s, "skill": "esfera_chakra", "cd": "skill2" },
+		{ "id": "skill3", "label": "LANÇA", "pos": a + Vector2.from_angle(deg_to_rad(280)) * arc, "r": 43.0 * s, "skill": "lanca_celeste", "cd": "skill3" },
+		{ "id": "special", "label": "PULSO", "pos": a + Vector2.from_angle(deg_to_rad(315)) * arc, "r": 45.0 * s, "skill": "pulso_celeste", "cd": "special" },
 		{ "id": "jump", "label": "PULO", "pos": Vector2(vs.x - 400 * s, vs.y - 70 * s), "r": 40.0 * s },
 		{ "id": "block", "label": "DEFESA", "pos": Vector2(vs.x - 410 * s, vs.y - 175 * s), "r": 40.0 * s },
 		{ "id": "interact", "label": "FALAR", "pos": Vector2(vs.x - 150 * s, vs.y - 400 * s), "r": 46.0 * s },
@@ -182,6 +183,7 @@ func _cd_max(slot: String) -> float:
 	match slot:
 		"skill1": return float(Db.abilities.lamina_vento.cooldown)
 		"skill2": return float(Db.abilities.esfera_chakra.cooldown)
+		"skill3": return float(Db.abilities.lanca_celeste.cooldown)
 		"special": return float(Db.abilities.pulso_celeste.cooldown)
 		"dodge": return float(Db.abilities.passo_relampago.cooldown)
 	return 0.0

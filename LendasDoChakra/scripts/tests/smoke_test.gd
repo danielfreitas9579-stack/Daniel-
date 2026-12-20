@@ -47,6 +47,125 @@ func talk(id: String) -> void:
 			n.interact()
 	await skip_dialogue()
 
+func kill_tag(t: String) -> int:
+	var n := 0
+	for e in get_tree().get_nodes_in_group("enemies"):
+		if e.tag == t and not e.dead:
+			n += 1
+			kill(e)
+	return n
+
+func goto_marker(m: String) -> void:
+	main.player.global_position = main.map.markers[m] + Vector3(0, 0.3, 0)
+	await frames(10)
+	await skip_dialogue()
+	await frames(10)
+
+func chapter2() -> void:
+	print("== 8b. Capítulo 2 — Terras de Brasa")
+	await skip_dialogue()
+	check(Game.quests.is_active("m6"), "missão 6 começou depois do capítulo 1")
+	await main.change_map("vila", "norte")
+	await frames(20)
+	await skip_dialogue()
+	check(main.map.portals.any(func(p): return p.to == "brasa"), "vila tem portal para as Terras de Brasa")
+	await main.change_map("brasa", "sul")
+	await frames(30)
+	await skip_dialogue()
+	check(main.map.map_id == "brasa", "Terras de Brasa carregadas")
+	main.player.invuln = 999.0
+	# lava queima
+	main.player.invuln = 0.0
+	var hp0: float = Game.hp
+	main.player.global_position = Vector3(-40, 0.3, 0)
+	await get_tree().create_timer(1.2).timeout
+	check(Game.hp < hp0, "lava causa dano fora das pontes")
+	Game.hp = Game.d.max_hp
+	main.player.invuln = 999.0
+	await goto_marker("aldeia")
+	check(Game.quests.is_done("m6") and Game.quests.is_active("m7"), "missão 6 concluída, missão 7 ativa")
+	await frames(10)
+	check(kill_tag("cerco") >= 4, "cerco à aldeia surgiu")
+	await frames(10)
+	await skip_dialogue()
+	await talk("isuzu")
+	await frames(10)
+	await skip_dialogue()
+	check(Game.quests.is_done("m7") and Game.skill_level("lanca_celeste") == 1, "missão 7 concluída e Lança Celeste aprendida")
+	check(main.ally != null and is_instance_valid(main.ally), "Isuzu acompanha o jogador")
+	# Lança Celeste
+	main.player.cooldowns.skill3 = 0.0
+	Game.chakra = Game.d.max_chakra
+	var dummy: Enemy = main.map.spawn_enemy("ladrao", 1, main.player.global_position + main.player.facing * 6.0)
+	await frames(3)
+	var dh: float = dummy.hp
+	Controls.press("skill3")
+	await get_tree().create_timer(0.6).timeout
+	Controls.release("skill3")
+	check(dummy.hp < dh or dummy.dead, "Lança Celeste causa dano em linha")
+	kill(dummy)
+	# xamã conjura sem erros
+	var xama: Enemy = main.map.spawn_enemy("xama_cinza", 6, main.player.global_position + Vector3(7, 0, 0))
+	await get_tree().create_timer(4.0).timeout
+	check(is_instance_valid(xama) and not xama.dead, "Xamã da Cinza age sem erros")
+	kill(xama)
+	await frames(10)
+	print("== 8c. os três selos")
+	check(Game.quests.is_active("m8"), "missão 8 ativa")
+	await skip_dialogue()
+	await goto_marker("selo1")
+	check(kill_tag("selo1") >= 3, "guardas do selo 1")
+	await frames(10)
+	await skip_dialogue()
+	await goto_marker("selo2")
+	check(kill_tag("selo2") >= 3, "guardas do selo 2")
+	await frames(10)
+	await skip_dialogue()
+	await goto_marker("selo3")
+	await skip_dialogue()
+	check(Game.quests.is_done("m8") and Game.has_flag("selo3_quebrado"), "três selos quebrados")
+	print("== 8d. acampamento")
+	await goto_marker("acampamento")
+	check(kill_tag("acampamento") >= 7, "acampamento acordou (7 inimigos)")
+	await frames(10)
+	Game.give_item("mapa_ordem", 1)
+	Events.inventory_changed.emit()
+	await frames(10)
+	await skip_dialogue()
+	check(Game.quests.is_done("m9") and Game.quests.is_active("m10"), "missão 9 concluída, missão 10 ativa")
+	print("== 8e. chefe Ignara")
+	await main.change_map("brasa", "sul")
+	await frames(30)
+	await skip_dialogue()
+	var ig: Enemy = main.map.boss
+	check(ig != null, "Ignara está no altar")
+	await goto_marker("altar")
+	await frames(5)
+	check(ig._active, "Ignara ativa após o diálogo")
+	await get_tree().create_timer(5.0).timeout
+	while ig.hp > ig.max_hp * 0.45:
+		ig.take_hit(ig.max_hp * 0.1, false, main.player.global_position)
+		await frames(2)
+	await skip_dialogue()
+	check(ig.phase == 2, "Ignara entrou na fase 2")
+	await get_tree().create_timer(5.0).timeout
+	var adds := 0
+	for e in get_tree().get_nodes_in_group("enemies"):
+		if e != ig and not e.dead and e.type_id in ["sentinela_brasa", "xama_cinza"]:
+			adds += 1
+	check(adds >= 2, "Ignara invocou guardas na fase 2")
+	ig.take_hit(9999999, true, main.player.global_position)
+	await get_tree().create_timer(2.5, true, false, true).timeout
+	await skip_dialogue()
+	await frames(20)
+	await skip_dialogue()
+	await get_tree().create_timer(1.0, true, false, true).timeout
+	check(Game.quests.is_done("m10") and int(Game.profile.chapter) == 3, "Capítulo 2 concluído")
+	check(Game.inv.count("manto_brasa") > 0, "recompensa de Ignara recebida")
+	check(main.overlay != null, "tela de fim do capítulo 2 aberta")
+	main._close_overlay()
+	main.player.invuln = 0.0
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	print("== 1. scripts")
@@ -206,6 +325,7 @@ func _ready() -> void:
 	check(Game.inv.count("lamina_aurora") > 0 or Game.inv.equipment.weapon == "lamina_aurora", "recompensa do chefe recebida")
 	check(main.overlay != null, "tela de fim de capítulo aberta")
 	main._close_overlay()
+	await chapter2()
 	print("== 9. salvamento")
 	var lv: int = Game.profile.level
 	var coins: int = Game.profile.coins

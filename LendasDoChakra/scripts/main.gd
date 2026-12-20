@@ -6,6 +6,7 @@ const MAPS := {
 	"vila": "res://scripts/maps/vila.gd",
 	"bosque": "res://scripts/maps/bosque.gd",
 	"templo": "res://scripts/maps/templo.gd",
+	"brasa": "res://scripts/maps/brasa.gd",
 }
 
 var map: MapBase
@@ -23,6 +24,7 @@ var _menu_cam: Camera3D
 var _menu_t := 0.0
 var _changing := false
 var _cut_actor: Node3D
+var ally: Ally
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS   # menus e transições funcionam com o jogo pausado
@@ -53,7 +55,8 @@ func _ready() -> void:
 	Events.request_cutscene.connect(_on_cutscene)
 	Events.player_died.connect(_on_player_died)
 	Events.open_shop.connect(func(_id): _open_overlay(Screens.shop(_close_overlay)))
-	Events.chapter_completed.connect(func(_c): _chapter_end.call_deferred())
+	Events.chapter_completed.connect(func(c): _chapter_end.call_deferred(c))
+	Events.quests_changed.connect(_sync_ally)
 	_show_main_menu()
 
 # ------------------------------------------------------------------ menu principal
@@ -181,6 +184,8 @@ func _load_map(id: String, spawn: String) -> void:
 	rig.snap()
 	Events.map_entered.emit(id)
 	Game.discover(id, map.title)
+	ally = null           # a aliada antiga saiu junto com o mapa anterior
+	_sync_ally()
 
 func change_map(to_map: String, spawn: String) -> void:
 	if _changing:
@@ -195,6 +200,24 @@ func change_map(to_map: String, spawn: String) -> void:
 	_changing = false
 	hud.show_banner(map.title, "", UiKit.CYAN, 1.6)
 	_fade_in()
+
+## Isuzu acompanha o jogador depois da missão "A Última Hayari".
+func _sync_ally() -> void:
+	if not Game.playing or map == null or player == null:
+		return
+	var want := Game.has_flag("isuzu_aliada")
+	if want and (ally == null or not is_instance_valid(ally)):
+		var at := player.global_position - player.facing * 2.0
+		for n in get_tree().get_nodes_in_group("npcs"):
+			if n.npc_id == "isuzu":
+				at = n.global_position
+				n.queue_free()
+		ally = Ally.new().setup("isuzu", "isuzu")
+		map.add_child(ally)
+		ally.global_position = at + Vector3(0, 0.3, 0)
+	elif not want and ally and is_instance_valid(ally):
+		ally.queue_free()
+		ally = null
 
 func _fade_out(dur := 0.35) -> void:
 	fade.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -274,10 +297,10 @@ func _retry() -> void:
 	Game.save_game("renascer")
 	_fade_in()
 
-func _chapter_end() -> void:
+func _chapter_end(chapter: int) -> void:
 	await get_tree().create_timer(0.6, true, false, true).timeout
 	Audio.music("music_menu")
-	_open_overlay(Screens.chapter_end(func():
+	_open_overlay(Screens.chapter_end(chapter, func():
 		_close_overlay()
 		map._play_music()))
 
@@ -307,6 +330,13 @@ func _on_cutscene(id: String) -> void:
 			Fx.burst(pp + Vector3(0, 1, 0), Color(0.6, 0.9, 1.0), 50, 5.0, 1.2, 1.5, 2.0)
 			player.model.play("special", 0.1, 0.7, true)
 			rig.cinematic(pp + player.facing * 3.0 + Vector3(0, 1.4, 0), pp + Vector3(0, 1.2, 0), 1.0)
+		"m10_final":
+			_flash(Color(1.0, 0.55, 0.2, 0.7))
+			Audio.sfx("explosion")
+			var fx_pos := pp + player.facing * 7.0
+			Fx.pillar(fx_pos, Color(1.0, 0.55, 0.2), 16.0, 1.6, 2.0)
+			Fx.burst(fx_pos + Vector3(0, 1.5, 0), Color(1.0, 0.6, 0.3), 70, 6.0, 2.5, 1.4, 4.0)
+			rig.cinematic(pp - player.facing * 3.0 + Vector3(2.0, 2.2, 0), fx_pos + Vector3(0, 2.0, 0), 2.0)
 		"m5_final":
 			var f := player.facing
 			_cut_actor = CharModel.new()

@@ -257,32 +257,6 @@ func _start_special() -> void:
 	Fx.burst(global_position + Vector3(0, 2.0, 0), Color(1.0, 0.4, 0.15), 30, 3.0, 1.0, 1.4, 3.0)
 	_boss_cinematic("SENTENÇA DAS CINZAS", "Varkun libera o poder do Núcleo roubado", Color(1.0, 0.4, 0.15), 1.4)
 
-func _boss_cinematic(title: String, sub: String, color: Color, dur: float) -> void:
-	var mode := Settings.attack_cinematics
-	var pl := _player()
-	if mode == 0 or pl == null or pl.cinematic_running:
-		return
-	pl.cinematic_running = true
-	pl.invuln = maxf(pl.invuln, 0.3)
-	Events.attack_cinematic.emit(title, sub, color, dur if mode == 2 else 0.7)
-	if mode == 1:
-		Engine.time_scale = 0.5
-		await get_tree().create_timer(0.35, true, false, true).timeout
-		Engine.time_scale = 1.0
-		pl.cinematic_running = false
-		return
-	Engine.time_scale = 0.35
-	if pl.rig:
-		var f := _facing if _facing.length() > 0.1 else Vector3.FORWARD
-		var side := f.cross(Vector3.UP).normalized()
-		pl.rig.cinematic(global_position + f * 5.0 + side * 2.5 + Vector3(0, 1.6, 0), global_position + Vector3(0, 2.6, 0), dur * 0.5)
-	await get_tree().create_timer(dur, true, false, true).timeout
-	Engine.time_scale = 1.0
-	if pl and is_instance_valid(pl):
-		if pl.rig:
-			pl.rig.end_cinematic()
-		pl.cinematic_running = false
-
 func _fire_special(pl: Player) -> void:
 	model.play("attack3", 0.05, 0.8, true)
 	Audio.sfx("explosion")

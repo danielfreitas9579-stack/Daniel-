@@ -228,23 +228,29 @@ static func game_over(on_retry: Callable) -> Control:
 	return f[0]
 
 # ------------------------------------------------------------------ fim de capítulo
-static func chapter_end(on_close: Callable) -> Control:
+const CHAPTERS := {
+	1: { "name": "O DESPERTAR", "reward": "Recompensa: Lâmina da Aurora (lendária) + Amuleto do Despertar + 550 moedas" },
+	2: { "name": "A VOZ DA CINZA", "reward": "Recompensa: Manto da Viúva (lendário) + Pergaminho de Habilidade + 920 moedas" },
+}
+
+static func chapter_end(chapter: int, on_close: Callable) -> Control:
+	var info: Dictionary = CHAPTERS.get(chapter, { "name": "", "reward": "" })
 	var f := _frame(900, UiKit.GOLD)
 	var v: VBoxContainer = f[1]
-	var t := UiKit.title("CAPÍTULO 1 CONCLUÍDO", 46, UiKit.GOLD)
+	var t := UiKit.title("CAPÍTULO %d CONCLUÍDO" % chapter, 46, UiKit.GOLD)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(t)
-	var s := UiKit.label("O DESPERTAR", 28, UiKit.VIOLET, UiKit.font_bold)
+	var s := UiKit.label(str(info.name), 28, UiKit.VIOLET, UiKit.font_bold)
 	s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(s)
 	var st: Dictionary = Game.profile.stats
 	var mins := int(float(st.playtime) / 60.0)
 	v.add_child(UiKit.label("Nível %d  ·  %d inimigos derrotados  ·  %d regiões descobertas  ·  %d min de jogo" % [int(Game.profile.level), int(st.kills), (st.discovered as Array).size(), mins], 22, UiKit.TEXT))
-	v.add_child(UiKit.label("Recompensa: Lâmina Aurora (lendária) + 250 moedas + 900 XP", 22, UiKit.GOLD))
+	v.add_child(UiKit.label(str(info.reward), 22, UiKit.GOLD))
 	var sep := HSeparator.new()
 	v.add_child(sep)
-	v.add_child(UiKit.label("PRÉVIA — CAPÍTULO 2", 24, UiKit.CYAN, UiKit.font_title))
-	for l in Db.lines.get("capitulo2", []):
+	v.add_child(UiKit.label("PRÉVIA — CAPÍTULO %d" % (chapter + 1), 24, UiKit.CYAN, UiKit.font_title))
+	for l in Db.lines.get("capitulo%d" % (chapter + 1), []):
 		var lb := UiKit.label(str(l[1]), 21, Color(0.82, 0.86, 1.0))
 		lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		lb.custom_minimum_size = Vector2(840, 0)

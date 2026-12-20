@@ -3,7 +3,8 @@
 ##  warrior — Guerreiro da Cinza: combo de 2 golpes e às vezes se defende
 ##  archer  — Arqueiro Sombrio: mantém distância, mira e atira flechas
 ##  ninja   — Ninja Renegado: circula o jogador, avança rápido e esquiva golpes
-##  elite   — Guardião de Elite: lento, resistente, golpe pesado e impacto em área
+##  elite   — Guardião de Elite / Sentinela de Brasa: lento, resistente, golpe pesado e impacto em área
+##  caster  — Xamã da Cinza: mantém distância, conjura erupções de fogo sob o jogador e cura aliados
 class_name Enemy
 extends CharacterBody3D
 
@@ -37,9 +38,12 @@ var _name_lbl: Label3D
 var _super_armor := false
 var _knock := Vector3.ZERO
 var _facing := Vector3.FORWARD
+var _cast_at := Vector3.ZERO
 
 static func create(t: String, lvl: int, map: String, enemy_tag := "") -> Enemy:
-	var e: Enemy = load("res://scripts/enemies/enemy.gd").new() if t != "varkun" else load("res://scripts/enemies/boss_varkun.gd").new()
+	# chefes têm script próprio (campo "script" em data/enemies.json)
+	var scr := str(Db.enemies.get(t, {}).get("script", "res://scripts/enemies/enemy.gd"))
+	var e: Enemy = load(scr).new()
 	e.type_id = t
 	e.level = lvl
 	e.map_id = map
@@ -59,7 +63,7 @@ func _ready() -> void:
 	def = float(data.get("def", 0))
 	speed = float(data.get("speed", 4.0))
 	_super_armor = data.get("behavior", "") in ["elite", "boss"]
-	var scale_k := 1.9 if type_id == "varkun" else (1.15 if type_id == "guardiao" else 1.0)
+	var scale_k := float(data.get("scale", 1.0))
 	radius = 0.4 * scale_k
 	var col := CollisionShape3D.new()
 	var cap := CapsuleShape3D.new()
@@ -78,7 +82,7 @@ func _ready() -> void:
 	_strafe_dir = 1.0 if randf() < 0.5 else -1.0
 
 func _build_bar(k: float) -> void:
-	if type_id == "varkun":
+	if data.get("behavior", "") == "boss":
 		return
 	_hp_bar = MeshInstance3D.new()
 	var q := QuadMesh.new()
@@ -190,7 +194,7 @@ func _brain(delta: float, pl: Player, to_pl: Vector3, dist: float, pl_ok: bool) 
 				_go(S.RETURN)
 				return
 			match beh:
-				"archer":
+				"archer", "caster":
 					if dist < 5.0:
 						_go(S.RETREAT)
 					elif dist > rng:
@@ -235,6 +239,12 @@ func _brain(delta: float, pl: Player, to_pl: Vector3, dist: float, pl_ok: bool) 
 				model.flash(0.5)
 				if beh == "archer":
 					model.play("cast", 0.08, 0.8, true)
+				elif beh == "caster":
+					model.play("cast", 0.08, 0.7, true)
+					_combo += 1
+					_cast_at = pl.global_position if pl else global_position
+					if not (_combo % 3 == 0 and _wounded_ally() != null):
+						Fx.warning(_cast_at, 2.4, wind, Color(1.0, 0.45, 0.1))
 				elif beh == "elite" and dist < 4.5 and randf() < 0.4:
 					_combo = 99  # golpe em área
 					Fx.warning(global_position, 3.6, wind, Color(1.0, 0.35, 0.1))
@@ -280,6 +290,7 @@ func _brain(delta: float, pl: Player, to_pl: Vector3, dist: float, pl_ok: bool) 
 func _windup_time(beh: String) -> float:
 	match beh:
 		"archer": return 0.75
+		"caster": return 1.0
 		"elite": return 1.0 if _combo == 99 else 0.7
 		"thief": return 0.3
 		"ninja": return 0.25
@@ -294,6 +305,22 @@ func _do_attack(beh: String, pl: Player, to_pl: Vector3, dist: float) -> void:
 			Audio.sfx("arrow")
 			var aim := pl.global_position + pl.velocity * 0.35 + Vector3(0, 1.0, 0)
 			Projectile.spawn(get_parent(), "arrow", global_position + Vector3(0, 1.3, 0), aim - (global_position + Vector3(0, 1.3, 0)), atk, self)
+		"caster":
+			var ally := _wounded_ally() if _combo % 3 == 0 else null
+			if ally:
+				model.play("special", 0.05, 1.0, true)
+				ally.hp = minf(ally.max_hp, ally.hp + ally.max_hp * 0.25)
+				if ally._hp_mat:
+					ally._hp_mat.set_shader_parameter("fill", clampf(ally.hp / ally.max_hp, 0, 1))
+				Fx.burst(ally.global_position + Vector3(0, 1.0, 0), Color(1.0, 0.7, 0.3), 24, 2.5, 0.8, 1.2, 2.0)
+				Fx.number(ally.global_position + Vector3(0, 2.4, 0), "CURADO", Color(1.0, 0.75, 0.3))
+			else:
+				model.play("attack2", 0.05, 1.0, true)
+				Audio.sfx("explosion", 0.1, -8.0)
+				Fx.explosion(_cast_at + Vector3(0, 0.3, 0), 1.6, Color(1.0, 0.45, 0.1))
+				Fx.pillar(_cast_at, Color(1.0, 0.5, 0.15), 5.0, 0.9, 0.45)
+				if pl.global_position.distance_to(_cast_at) < 2.5:
+					pl.take_damage(atk * 1.3, _cast_at, 5.0, true)
 		"elite":
 			if _combo == 99:
 				Audio.sfx("slam")
@@ -386,6 +413,40 @@ func take_hit(dmg: float, crit: bool, from_pos: Vector3, knock := 1.5) -> void:
 		_knock = away * knock * 0.6
 	if state == S.IDLE or state == S.RETURN:
 		_go(S.CHASE)
+
+## Aliado ferido por perto (o xamã cura).
+func _wounded_ally() -> Enemy:
+	for e in get_tree().get_nodes_in_group("enemies"):
+		if e != self and is_instance_valid(e) and not e.dead and e.hp < e.max_hp * 0.6 and e.global_position.distance_to(global_position) < 9.0:
+			return e
+	return null
+
+## Cena curta de ataque especial de chefe (câmera lenta + título), respeitando a configuração.
+func _boss_cinematic(title: String, sub: String, color: Color, dur: float) -> void:
+	var mode := Settings.attack_cinematics
+	var pl := _player()
+	if mode == 0 or pl == null or pl.cinematic_running:
+		return
+	pl.cinematic_running = true
+	pl.invuln = maxf(pl.invuln, 0.3)
+	Events.attack_cinematic.emit(title, sub, color, dur if mode == 2 else 0.7)
+	if mode == 1:
+		Engine.time_scale = 0.5
+		await get_tree().create_timer(0.35, true, false, true).timeout
+		Engine.time_scale = 1.0
+		pl.cinematic_running = false
+		return
+	Engine.time_scale = 0.35
+	if pl.rig:
+		var f := _facing if _facing.length() > 0.1 else Vector3.FORWARD
+		var side := f.cross(Vector3.UP).normalized()
+		pl.rig.cinematic(global_position + f * 5.0 + side * 2.5 + Vector3(0, 1.6, 0), global_position + Vector3(0, 2.6, 0), dur * 0.5)
+	await get_tree().create_timer(dur, true, false, true).timeout
+	Engine.time_scale = 1.0
+	if pl and is_instance_valid(pl):
+		if pl.rig:
+			pl.rig.end_cinematic()
+		pl.cinematic_running = false
 
 func _on_damaged() -> void:
 	pass

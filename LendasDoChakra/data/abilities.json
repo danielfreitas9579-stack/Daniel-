@@ -51,6 +51,19 @@
     "upgrade_cost": 260,
     "unlocked_by": "m2"
   },
+  "lanca_celeste": {
+    "name": "Lança Celeste",
+    "rarity": "epica",
+    "slot": "skill3",
+    "desc": "Concentra o chakra num feixe que perfura todos os inimigos em linha reta e explode no final. Aprendida com Isuzu.",
+    "cost": 28,
+    "cooldown": 7.0,
+    "power": 4.0,
+    "power_per_level": 0.5,
+    "max_level": 5,
+    "upgrade_cost": 240,
+    "unlocked_by": "m7"
+  },
   "ceu_partido": {
     "name": "Lâmina do Céu Partido",
     "rarity": "lendaria",

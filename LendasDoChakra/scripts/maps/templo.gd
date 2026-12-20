@@ -8,6 +8,7 @@ func _init() -> void:
 	title = "Templo Abandonado"
 	music_day = "music_templo"
 	music_night = "music_templo"
+	ambience = "templo"
 	indoor = true
 	size = Vector2(56, 120)
 

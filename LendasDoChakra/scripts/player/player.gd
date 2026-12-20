@@ -35,6 +35,7 @@ var _interact_target: Node = null
 var _aura: MeshInstance3D
 var _special_hold := -1.0     # >=0 enquanto o botão especial está segurado
 var cinematic_running := false
+var _step_t := 0.0
 
 func _ready() -> void:
 	add_to_group("player")
@@ -56,6 +57,7 @@ func _ready() -> void:
 	Game.player = self
 	Events.player_died.connect(_on_died)
 	Events.awakened.connect(_apply_form.bind(true))
+	Events.level_up.connect(func(_lv, _n): Audio.bark("kaito_levelup", 1.0, true))
 	_apply_form(false)
 
 ## Forma Desperta: brilho celeste no contorno e rastro leve de chakra (evolução visual).
@@ -131,6 +133,13 @@ func _physics_process(delta: float) -> void:
 		Fx.dust(global_position, 10)
 		Audio.sfx("land")
 	_was_on_floor = is_on_floor()
+	# passos (na neve o som é outro)
+	var hs := Vector2(velocity.x, velocity.z).length()
+	if is_on_floor() and hs > 1.5 and state == S.NORMAL:
+		_step_t -= delta * hs
+		if _step_t <= 0.0:
+			_step_t = 2.6
+			Audio.sfx("step_snow" if Game.current_map == "neve" else "step", 0.12, -14.0)
 	if global_position.y < -30.0:
 		global_position = get_parent().call("spawn_point", "salvo") if get_parent().has_method("spawn_point") else Vector3.ZERO
 		velocity = Vector3.ZERO
@@ -197,6 +206,8 @@ func _state_free(delta: float, wish: Vector3, mag: float, blocked: bool) -> void
 		_special_hold += delta
 		var can_secret: bool = Game.skill_level("ceu_partido") > 0 and Game.chakra >= float(Game.d.max_chakra) - 0.5 and cooldowns.get("secret", 0.0) <= 0.0
 		_aura.visible = can_secret
+		if can_secret and _special_hold > 0.0 and _special_hold - delta <= 0.0:
+			Audio.sfx("charge", 0.0, -4.0)
 		if can_secret and _special_hold >= 0.55:
 			_special_hold = -1.0
 			_try_secret()
@@ -215,6 +226,7 @@ func _set_state(s: S) -> void:
 func _start_attack(i: int) -> void:
 	_combo = i
 	_combo_queued = false
+	Audio.bark(["kaito_atk1", "kaito_atk2", "kaito_atk3"][i % 3], 0.3 if i < 2 else 0.6)
 	_hit_done = false
 	_set_state(S.ATTACK)
 	var step: Dictionary = COMBO[i]
@@ -386,6 +398,7 @@ func _try_skill(id: String, slot: String) -> void:
 		facing = dir.normalized()
 	_aura.visible = true
 	model.play("special" if id == "pulso_celeste" else "cast", 0.06, 1.4, true)
+	Audio.bark("kaito_" + id, 1.0, true)
 	Events.skill_used.emit(id)
 	if id == "pulso_celeste":
 		_attack_cinematic("PULSO CELESTE", "Técnica rara de Kaito", Color(0.45, 0.8, 1.0), 1.1)
@@ -434,6 +447,7 @@ func _fire_skill(id: String) -> void:
 		"pulso_celeste":
 			_pulse_waves(dmg)
 		"lanca_celeste":
+			Audio.sfx("lance")
 			_celestial_lance(dmg, origin)
 
 ## Lança Celeste: feixe que perfura tudo em linha reta (16 m) e explode no fim.
@@ -510,7 +524,8 @@ func _try_secret() -> void:
 	_aura.visible = true
 	model.play("attack3", 0.05, 0.9, true)
 	Events.skill_used.emit("ceu_partido")
-	Audio.sfx("pulse", 0.0, -2.0)
+	Audio.sfx("secret")
+	Audio.bark("kaito_ceu_partido", 1.0, true)
 	_attack_cinematic("LÂMINA DO CÉU PARTIDO", "Técnica secreta", Color(1.0, 0.85, 0.45), 1.6)
 
 func _fire_secret(dmg: float) -> void:
@@ -593,6 +608,7 @@ func take_damage(raw: float, from_pos: Vector3, knock := 3.0, unblockable := fal
 		velocity += -to_att.normalized() * knock
 		_aura.visible = false
 		Audio.sfx("hurt")
+		Audio.bark("kaito_hurt", 0.35)
 	invuln = 0.3
 	model.flash()
 	var dealt := Game.damage_player(raw)
@@ -616,6 +632,7 @@ func revive() -> void:
 
 func victory() -> void:
 	model.play("victory", 0.1, 1.0, true)
+	Audio.bark("kaito_vitoria", 1.0, true)
 
 # ------------------------------------------------------------------ interação
 func _check_interact() -> void:

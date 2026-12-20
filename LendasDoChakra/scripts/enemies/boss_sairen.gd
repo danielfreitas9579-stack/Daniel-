@@ -33,6 +33,7 @@ func activate() -> void:
 	_active = true
 	Audio.sfx("roar", 0.2, -6.0)
 	Audio.music("music_chefe")
+	Audio.bark("sairen_inicio", 1.0, true)
 	Game.in_combat_lock += 1
 	_bar()
 	_go(S.RECOVER)
@@ -121,6 +122,7 @@ func _choose(dist: float) -> void:
 			model.play("special", 0.1, 0.6, true)
 			Audio.sfx("roar", 0.1, -4.0)
 			Fx.burst(global_position + Vector3(0, 2.0, 0), Color(0.6, 0.4, 1.0), 40, 3.0, 1.2, 1.5, 3.0)
+			Audio.bark("sairen_especial", 1.0, true)
 			_boss_cinematic("ECLIPSE DE CINZAS", "Sairen apaga a luz do céu", Color(0.7, 0.5, 1.0), 1.4)
 
 func _release(pl: Player, to_pl: Vector3) -> void:
@@ -230,7 +232,8 @@ func _summon_clones() -> void:
 	if not map or not map.has_method("spawn_enemy"):
 		return
 	Events.toast.emit("Sairen se divide em sombras!", "red")
-	Audio.sfx("blink")
+	Audio.bark("sairen_sombras", 1.0, true)
+	Audio.sfx("shadow")
 	for i in 2:
 		var a := randf() * TAU
 		var p := global_position + Vector3(cos(a) * 3.5, 0, sin(a) * 3.5)
@@ -323,6 +326,7 @@ func _escape() -> void:
 	Fx.pillar(global_position, Color(0.55, 0.4, 1.0), 18.0, 1.6, 1.0)
 	Audio.music("music_neve")
 	Events.toast.emit("Sairen recuou para as sombras!", "gold")
+	Audio.bark("sairen_fuga", 1.0, true)
 	if pl and is_instance_valid(pl):
 		pl.victory()
 	Events.boss_defeated.emit("sairen")

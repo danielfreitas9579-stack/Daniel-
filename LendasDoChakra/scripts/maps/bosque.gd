@@ -6,6 +6,7 @@ func _init() -> void:
 	title = "Bosque das Sombras"
 	music_day = "music_bosque"
 	music_night = "music_noite"
+	ambience = "bosque"
 	size = Vector2(130, 130)
 
 func build() -> void:

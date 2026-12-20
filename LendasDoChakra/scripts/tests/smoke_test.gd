@@ -274,6 +274,49 @@ func chapter3() -> void:
 	main._close_overlay()
 	main.player.invuln = 0.0
 
+func audio_checks() -> void:
+	print("== 2b. áudio")
+	check(Audio.current_music() == "vila" and (Audio._music_a.playing or Audio._music_b.playing), "música da vila tocando (%s)" % Audio.current_music())
+	check(Audio._amb == "vila" or Audio._amb == "noite", "som ambiente da vila (%s)" % Audio._amb)
+	var missing: Array = []
+	var re := RegEx.create_from_string("Audio\\.sfx\\(\"([a-z0-9_]+)\"")
+	var stack := ["res://scripts"]
+	while not stack.is_empty():
+		var d: String = stack.pop_back()
+		for sub in DirAccess.get_directories_at(d):
+			stack.append(d + "/" + sub)
+		for fn in DirAccess.get_files_at(d):
+			if fn.ends_with(".gd"):
+				var txt := FileAccess.get_file_as_string(d + "/" + fn)
+				for m in re.search_all(txt):
+					var p := "res://assets/audio/sfx_%s.ogg" % m.get_string(1)
+					if not ResourceLoader.exists(p) and not missing.has(p):
+						missing.append(p)
+	check(missing.is_empty(), "todo efeito sonoro usado existe %s" % str(missing))
+	for m in ["menu", "vila", "noite", "bosque", "templo", "brasa", "neve", "combate", "chefe"]:
+		check(ResourceLoader.exists(Audio._music_path(m)), "música " + m)
+	var vmiss := 0
+	var vcount := 0
+	for did in Db.voices.get("lines", {}).keys():
+		for i in Db.voices.lines[did]:
+			vcount += 1
+			if not ResourceLoader.exists("res://assets/audio/voice/%s_%d.ogg" % [did, int(i)]):
+				vmiss += 1
+	check(vcount > 200 and vmiss == 0, "falas gravadas: %d (faltando %d)" % [vcount, vmiss])
+	var nolines := 0
+	for did in Db.lines.keys():
+		if not Db.voices.get("lines", {}).has(did):
+			nolines += 1
+	check(nolines == 0, "todo diálogo tem voz (%d sem)" % nolines)
+	var bmiss := 0
+	for b in Db.voices.get("barks", []):
+		if not ResourceLoader.exists("res://assets/audio/voice/bark_%s.ogg" % b):
+			bmiss += 1
+	check(bmiss == 0 and (Db.voices.get("barks", []) as Array).size() >= 20, "gritos de combate gravados")
+	Audio.voice_line("m1_start", 0)
+	check(Audio._voice_p.stream != null and Audio._voice_p.playing, "fala do diálogo toca")
+	Audio.stop_voice()
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	print("== 1. scripts")
@@ -289,6 +332,7 @@ func _ready() -> void:
 	get_tree().root.add_child(main)
 	await frames(10)
 	check(main.menu_screen != null, "menu principal aparece")
+	check(Audio.current_music() == "menu", "música do menu tocando")
 	await main._start(true)
 	await frames(30)
 	await skip_dialogue()
@@ -297,6 +341,7 @@ func _ready() -> void:
 	check(Game.playing and Game.profile.level == 1 and Game.profile.coins == 100 and Game.profile.xp == 0, "perfil inicial nível 1, 0 XP, 100 moedas")
 	check(main.map != null and main.map.map_id == "vila", "vila carregada")
 	check(Game.quests.is_active("m1"), "missão 1 ativa")
+	await audio_checks()
 	print("== 3. treino (missão 1)")
 	var dummies := get_tree().get_nodes_in_group("damageable")
 	check(dummies.size() >= 3, "bonecos de treino existem")

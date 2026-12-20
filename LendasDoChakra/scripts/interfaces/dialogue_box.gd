@@ -5,6 +5,7 @@ extends Control
 
 var _queue: Array = []           # [{lines, done}]
 var _lines: Array = []
+var _id := ""
 var _i := 0
 var _done := Callable()
 var _shown := 0.0
@@ -53,7 +54,7 @@ func show_dialogue(id: String, on_done: Callable = Callable()) -> void:
 		if on_done.is_valid():
 			on_done.call()
 		return
-	_queue.append({ "lines": lines, "done": on_done })
+	_queue.append({ "id": id, "lines": lines, "done": on_done })
 	if not _open:
 		_next_request()
 
@@ -63,6 +64,7 @@ func _next_request() -> void:
 		return
 	var r: Dictionary = _queue.pop_front()
 	_lines = r.lines
+	_id = str(r.get("id", ""))
 	_done = r.done
 	_i = 0
 	if not _open:
@@ -85,6 +87,7 @@ func _show_line() -> void:
 	text_lbl.add_theme_color_override("font_color", Color(0.85, 0.88, 1.0) if nm == "" else UiKit.TEXT)
 	_shown = 0.0
 	text_lbl.visible_characters = 0
+	Audio.voice_line(_id, _i)
 
 func _process(delta: float) -> void:
 	if not _open:
@@ -126,5 +129,6 @@ func _close() -> void:
 		return
 	_open = false
 	visible = false
+	Audio.stop_voice()
 	Game.ui_blocked = maxi(0, Game.ui_blocked - 1)
 	Controls.clear()

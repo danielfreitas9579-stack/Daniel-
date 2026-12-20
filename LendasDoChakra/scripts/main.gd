@@ -80,6 +80,7 @@ func _show_main_menu() -> void:
 	add_child(_menu_cam)
 	_menu_cam.current = true
 	Audio.music("music_menu")
+	Audio.ambience("")
 	menu_screen = Screens.main_menu(_continue, _new_game_ask, func(): _open_overlay(Screens.settings(_close_overlay)), func(): _open_overlay(Screens.credits(_close_overlay)))
 	ui.add_child(menu_screen)
 	ui.move_child(menu_screen, 0)
@@ -300,6 +301,7 @@ func _retry() -> void:
 
 func _chapter_end(chapter: int) -> void:
 	await get_tree().create_timer(0.6, true, false, true).timeout
+	Audio.sfx("chapter")
 	Audio.music("music_menu")
 	_open_overlay(Screens.chapter_end(chapter, func():
 		_close_overlay()

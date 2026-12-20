@@ -6,6 +6,7 @@ func _init() -> void:
 	title = "Vila de Aokiri"
 	music_day = "music_vila"
 	music_night = "music_noite"
+	ambience = "vila"
 	size = Vector2(96, 96)
 
 func build() -> void:

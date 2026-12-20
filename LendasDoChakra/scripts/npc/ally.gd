@@ -113,4 +113,6 @@ func _shoot(target: Node3D) -> void:
 	p.from_player = true           # a flecha dela fere os inimigos
 	if _bark_cd <= 0.0 and randf() < 0.3:
 		_bark_cd = 25.0
-		Fx.number(global_position + Vector3(0, 2.5, 0), ["Deixa comigo!", "Na mira!", "Pelo Clã Hayari!"].pick_random(), Color(1.0, 0.75, 0.45))
+		var k := randi() % 3
+		Fx.number(global_position + Vector3(0, 2.5, 0), ["Te cubro, Kaito!", "Na mira!", "Fica atrás de mim!"][k], Color(1.0, 0.75, 0.45))
+		Audio.bark("isuzu_tiro%d" % (k + 1), 1.0)

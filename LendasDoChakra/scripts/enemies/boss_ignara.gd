@@ -31,6 +31,7 @@ func activate() -> void:
 	_active = true
 	Audio.sfx("roar", 0.0, -2.0)
 	Audio.music("music_chefe")
+	Audio.bark("ignara_inicio", 1.0, true)
 	Game.in_combat_lock += 1
 	_bar()
 	_go(S.RECOVER)
@@ -109,13 +110,14 @@ func _choose(pl: Player) -> void:
 			_spokes_yaw = randf() * TAU
 			_spoke_warnings()
 			Fx.burst(global_position + Vector3(0, 2.4, 0), Color(1.0, 0.45, 0.1), 40, 3.0, 1.2, 1.5, 3.0)
+			Audio.bark("ignara_especial", 1.0, true)
 			_boss_cinematic("VÉU DAS MIL BRASAS", "Ignara incendeia o céu — fique entre os raios!", Color(1.0, 0.5, 0.15), 1.4)
 
 func _release(pl: Player) -> void:
 	match _pattern:
 		P.VOLLEY:
 			model.play("attack2", 0.05, 1.1, true)
-			Audio.sfx("orb", 0.1, -4.0)
+			Audio.sfx("fire", 0.1, -3.0)
 			var n := 5 if phase == 2 else 3
 			var origin := global_position + Vector3(0, 2.4, 0)
 			var aim := (pl.global_position + Vector3(0, 1.0, 0)) - origin
@@ -280,7 +282,7 @@ func _die() -> void:
 	super._die()
 	await get_tree().create_timer(1.2, true, false, true).timeout
 	Engine.time_scale = 1.0
-	Audio.music("music_templo")
+	Audio.music("music_brasa")
 	Events.toast.emit("Ignara foi derrotada!", "gold")
 	if pl and is_instance_valid(pl):
 		pl.victory()

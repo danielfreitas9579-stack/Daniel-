@@ -1,0 +1,422 @@
+{
+ "lines": {
+  "prologo": [
+   0,
+   1,
+   2
+  ],
+  "m1_start": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "m1_end": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "m2_intro": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "m2_despertar": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "m2_end": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "m3_end": [
+   0,
+   1
+  ],
+  "m4_emboscada": [
+   0,
+   1,
+   2
+  ],
+  "m4_end": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "m5_boss_intro": [
+   0,
+   1,
+   2
+  ],
+  "varkun_fase2": [
+   0
+  ],
+  "m5_final": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "s1_start": [
+   0,
+   1
+  ],
+  "s1_end": [
+   0
+  ],
+  "s2_start": [
+   0,
+   1,
+   2
+  ],
+  "s2_end": [
+   0,
+   1
+  ],
+  "s3_start": [
+   0,
+   1
+  ],
+  "s3_end": [
+   0
+  ],
+  "hoshin_idle": [
+   0
+  ],
+  "mirei_idle": [
+   0
+  ],
+  "aya_idle": [
+   0
+  ],
+  "aya_noite": [
+   0
+  ],
+  "tomo_idle": [
+   0
+  ],
+  "ryo_idle": [
+   0
+  ],
+  "templo_trancado": [
+   0
+  ],
+  "capitulo2": [
+   0,
+   1,
+   2
+  ],
+  "m6_start": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "brasa_trancada": [
+   0
+  ],
+  "m6_aldeia": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "m7_start": [
+   0,
+   1
+  ],
+  "isuzu_idle": [
+   0
+  ],
+  "m7_end": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "m8_start": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "selo1": [
+   0,
+   1
+  ],
+  "selo2": [
+   0,
+   1
+  ],
+  "selo3": [
+   0,
+   1
+  ],
+  "m8_end": [
+   0,
+   1
+  ],
+  "m9_start": [
+   0
+  ],
+  "m9_alarme": [
+   0,
+   1
+  ],
+  "m9_end": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "m10_boss_intro": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "ignara_fase2": [
+   0,
+   1
+  ],
+  "m10_final": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "capitulo3": [
+   0,
+   1,
+   2
+  ],
+  "goro_idle": [
+   0
+  ],
+  "s4_start": [
+   0,
+   1,
+   2
+  ],
+  "s4_end": [
+   0,
+   1,
+   2
+  ],
+  "s5_start": [
+   0,
+   1
+  ],
+  "tumulo1": [
+   0,
+   1
+  ],
+  "tumulo2": [
+   0,
+   1
+  ],
+  "tumulo3": [
+   0,
+   1
+  ],
+  "s5_end": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "neve_trancada": [
+   0
+  ],
+  "m11_start": [
+   0,
+   1,
+   2
+  ],
+  "m11_verdade": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "m11_end": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "m12_start": [
+   0,
+   1
+  ],
+  "m12_mosteiro": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "m13_start": [
+   0,
+   1
+  ],
+  "m13_end": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "m14_start": [
+   0,
+   1
+  ],
+  "memoria1": [
+   0,
+   1,
+   2
+  ],
+  "memoria2": [
+   0,
+   1,
+   2
+  ],
+  "memoria3": [
+   0,
+   1,
+   2
+  ],
+  "m14_end": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "m15_start": [
+   0,
+   1
+  ],
+  "m15_boss_intro": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "sairen_fase2": [
+   0,
+   1
+  ],
+  "m15_final": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "capitulo4": [
+   0,
+   1,
+   2
+  ],
+  "varkun_idle": [
+   0
+  ],
+  "sen_idle": [
+   0
+  ],
+  "s6_start": [
+   0,
+   1,
+   2
+  ],
+  "s6_end": [
+   0
+  ],
+  "s7_start": [
+   0,
+   1
+  ],
+  "s7_lago": [
+   0,
+   1
+  ],
+  "s7_end": [
+   0,
+   1
+  ]
+ },
+ "barks": [
+  "kaito_lamina_vento",
+  "kaito_esfera_chakra",
+  "kaito_passo_relampago",
+  "kaito_pulso_celeste",
+  "kaito_lanca_celeste",
+  "kaito_ceu_partido",
+  "kaito_atk1",
+  "kaito_atk2",
+  "kaito_atk3",
+  "kaito_hurt",
+  "kaito_levelup",
+  "kaito_vitoria",
+  "kaito_cura",
+  "isuzu_tiro1",
+  "isuzu_tiro2",
+  "isuzu_tiro3",
+  "varkun_especial",
+  "varkun_inicio",
+  "varkun_fase2",
+  "ignara_especial",
+  "ignara_inicio",
+  "sairen_especial",
+  "sairen_inicio",
+  "sairen_sombras",
+  "sairen_fuga"
+ ]
+}

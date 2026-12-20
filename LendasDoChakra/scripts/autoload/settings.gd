@@ -5,6 +5,7 @@ const PATH := "user://settings.cfg"
 var master := 0.9
 var music := 0.7
 var sfx := 0.9
+var voice := 1.0          # volume das falas (0 = sem vozes)
 var quality := 1            # 0 baixa, 1 média, 2 alta
 var controls_scale := 1.0   # 0.7 a 1.4
 var camera_sensitivity := 1.0
@@ -16,6 +17,7 @@ func _ready() -> void:
 		master = clampf(float(cf.get_value("audio", "master", master)), 0.0, 1.0)
 		music = clampf(float(cf.get_value("audio", "music", music)), 0.0, 1.0)
 		sfx = clampf(float(cf.get_value("audio", "sfx", sfx)), 0.0, 1.0)
+		voice = clampf(float(cf.get_value("audio", "voice", voice)), 0.0, 1.0)
 		quality = clampi(int(cf.get_value("video", "quality", quality)), 0, 2)
 		controls_scale = clampf(float(cf.get_value("controls", "scale", controls_scale)), 0.7, 1.4)
 		camera_sensitivity = clampf(float(cf.get_value("controls", "camera", camera_sensitivity)), 0.3, 2.5)
@@ -28,6 +30,7 @@ func save() -> void:
 	cf.set_value("audio", "master", master)
 	cf.set_value("audio", "music", music)
 	cf.set_value("audio", "sfx", sfx)
+	cf.set_value("audio", "voice", voice)
 	cf.set_value("video", "quality", quality)
 	cf.set_value("video", "attack_cinematics", attack_cinematics)
 	cf.set_value("controls", "scale", controls_scale)

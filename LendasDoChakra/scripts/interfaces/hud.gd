@@ -52,6 +52,8 @@ func _ready() -> void:
 	Events.area_discovered.connect(func(n): show_banner(n, "Nova região descoberta", UiKit.CYAN))
 	Events.interact_hint.connect(_on_hint)
 	Events.attack_cinematic.connect(_on_attack_cinematic)
+	# técnicas comuns: linhas de velocidade rápidas e suaves
+	Events.skill_used.connect(func(id): if id != "pulso_celeste" and id != "ceu_partido": speed_burst(Color(0.5, 0.85, 1.0), 0.4, 0.45))
 	_refresh()
 	_refresh_objective()
 
@@ -192,7 +194,19 @@ func _build_center() -> void:
 	hint_lbl.visible = false
 	add_child(hint_lbl)
 
+var speed_lines: ColorRect
+var _sl_mat: ShaderMaterial
+
 func _build_cinematic() -> void:
+	# linhas de velocidade (golpes especiais)
+	speed_lines = ColorRect.new()
+	speed_lines.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	speed_lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sl_mat = ShaderMaterial.new()
+	_sl_mat.shader = load("res://assets/shaders/speed_lines.gdshader")
+	speed_lines.material = _sl_mat
+	speed_lines.visible = false
+	add_child(speed_lines)
 	cine_flash = ColorRect.new()
 	cine_flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	cine_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -315,12 +329,27 @@ func _on_level_up(lv: int, levels: int) -> void:
 	Audio.sfx("levelup")
 	show_banner("NÍVEL %d!" % lv, "+%d pontos de atributo  ·  vida e chakra restaurados" % (levels * int(Db.config.get("points_per_level", 5))), UiKit.GOLD, 2.6)
 	_flash(Color(1.0, 0.85, 0.4, 0.45), 0.5)
+	speed_burst(Color(1.0, 0.85, 0.4), 0.9, 0.7)
 	var pl := Game.player
 	if pl and is_instance_valid(pl):
 		# animação de evolução: coluna de luz e anel dourado ao redor do personagem
 		Fx.burst(pl.global_position + Vector3(0, 1.0, 0), Color(1.0, 0.85, 0.4), 40, 4.0, 1.0, 1.4, 3.0)
 		Fx.shockwave(pl.global_position, 4.0, Color(1.0, 0.85, 0.4), 0.6)
 		Fx.explosion(pl.global_position + Vector3(0, 1.0, 0), 1.2, Color(1.0, 0.8, 0.35))
+
+## Linhas de velocidade por alguns instantes (cenas de ataque, técnica secreta, subir de nível).
+func speed_burst(color: Color, dur: float, strength := 0.85) -> void:
+	if Settings.quality == 0 and strength < 0.9:
+		strength *= 0.6
+	var vs := get_viewport_rect().size
+	_sl_mat.set_shader_parameter("aspect", vs.x / maxf(1.0, vs.y))
+	_sl_mat.set_shader_parameter("line_color", Color(color.lightened(0.5), 0.9))
+	speed_lines.visible = true
+	var tw := create_tween().set_ignore_time_scale(true)
+	tw.tween_method(func(v): _sl_mat.set_shader_parameter("strength", v), 0.0, strength, 0.08)
+	tw.tween_interval(maxf(0.05, dur - 0.35))
+	tw.tween_method(func(v): _sl_mat.set_shader_parameter("strength", v), strength, 0.0, 0.27)
+	tw.tween_callback(func(): speed_lines.visible = false)
 
 func _flash(c: Color, dur: float) -> void:
 	cine_flash.color = c
@@ -337,6 +366,7 @@ func _on_attack_cinematic(t: String, sub: String, color: Color, dur: float) -> v
 	var vs := get_viewport_rect().size
 	_flash(Color(color.r, color.g, color.b, 0.55), 0.35)
 	letterbox(true, 0.18)
+	speed_burst(color, dur)
 	cine_title.text = t
 	cine_sub.text = sub
 	cine_title.add_theme_color_override("font_color", color.lightened(0.35))

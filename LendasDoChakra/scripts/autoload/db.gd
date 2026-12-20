@@ -7,6 +7,7 @@ var enemies: Dictionary = {}
 var abilities: Dictionary = {}
 var quests: Dictionary = {}
 var speakers: Dictionary = {}
+var voices: Dictionary = {}           # falas gravadas que existem (data/voices.json)
 var lines: Dictionary = {}
 
 const RARITY_COLORS := {
@@ -24,6 +25,7 @@ func _ready() -> void:
 	var d := _load("res://data/dialogues.json")
 	speakers = d.get("speakers", {})
 	lines = d.get("lines", {})
+	voices = _load("res://data/voices.json")
 
 func _load(path: String) -> Dictionary:
 	var f := FileAccess.open(path, FileAccess.READ)

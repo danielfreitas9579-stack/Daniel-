@@ -12,6 +12,7 @@ var map_id := ""
 var title := ""
 var music_day := "music_vila"
 var music_night := "music_noite"
+var ambience := ""                  # som de fundo da região (assets/audio/amb_<id>.ogg)
 var indoor := false
 var size := Vector2(80, 80)
 var markers: Dictionary = {}        # "treino" -> Vector3 (posição dos objetivos)
@@ -202,6 +203,7 @@ func _play_music() -> void:
 	if Game.in_combat_lock > 0:
 		return
 	Audio.music(music_night if Game.is_night() and not indoor else music_day)
+	Audio.ambience("noite" if Game.is_night() and not indoor and ambience in ["vila", "bosque"] else ambience)
 
 # ------------------------------------------------------------------ kit de construção
 func _collider(shape: Shape3D, xf: Transform3D, prop := false) -> void:

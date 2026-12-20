@@ -17,6 +17,7 @@ func _init() -> void:
 	title = "Terras de Brasa"
 	music_day = "music_brasa"
 	music_night = "music_brasa"
+	ambience = "brasa"
 	size = Vector2(150, 150)
 	region_tint = Color(0.95, 0.42, 0.25, 0.6)
 

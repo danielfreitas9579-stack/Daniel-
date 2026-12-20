@@ -12,6 +12,7 @@ func _init() -> void:
 	title = "Picos de Shirayuki"
 	music_day = "music_neve"
 	music_night = "music_neve"
+	ambience = "neve"
 	size = Vector2(150, 150)
 	region_tint = Color(0.5, 0.66, 0.95, 0.55)
 	light_scale = 0.62

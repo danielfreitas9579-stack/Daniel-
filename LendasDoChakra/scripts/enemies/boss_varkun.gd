@@ -31,6 +31,7 @@ func activate() -> void:
 	_active = true
 	Audio.sfx("roar")
 	Audio.music("music_chefe")
+	Audio.bark("varkun_inicio", 1.0, true)
 	Game.in_combat_lock += 1
 	_bar()
 	_go(S.RECOVER)
@@ -255,6 +256,7 @@ func _start_special() -> void:
 	Audio.sfx("roar")
 	Fx.warning(global_position, 7.5, _wind(), Color(1.0, 0.2, 0.1))
 	Fx.burst(global_position + Vector3(0, 2.0, 0), Color(1.0, 0.4, 0.15), 30, 3.0, 1.0, 1.4, 3.0)
+	Audio.bark("varkun_especial", 1.0, true)
 	_boss_cinematic("SENTENÇA DAS CINZAS", "Varkun libera o poder do Núcleo roubado", Color(1.0, 0.4, 0.15), 1.4)
 
 func _fire_special(pl: Player) -> void:
@@ -291,6 +293,7 @@ func _on_damaged() -> void:
 	_bar()
 
 func _enter_phase2() -> void:
+	Audio.bark("varkun_fase2", 1.0, true)
 	speed *= 1.2
 	atk *= 1.15
 	_special_cd = 3.0

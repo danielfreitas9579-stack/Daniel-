@@ -133,6 +133,7 @@ static func settings(on_close: Callable) -> Control:
 	slider.call("Volume geral", Settings.master, 0.0, 1.0, func(x): Settings.master = x; Audio.apply_volumes())
 	slider.call("Música", Settings.music, 0.0, 1.0, func(x): Settings.music = x; Audio.apply_volumes())
 	slider.call("Efeitos sonoros", Settings.sfx, 0.0, 1.0, func(x): Settings.sfx = x; Audio.apply_volumes())
+	slider.call("Vozes", Settings.voice, 0.0, 1.0, func(x): Settings.voice = x; Audio.apply_volumes())
 	choice.call("Gráficos", ["Baixa", "Média", "Alta"], Settings.quality, func(i): Settings.quality = i)
 	choice.call("Cenas de ataque", ["Desligadas", "Curtas", "Completas"], Settings.attack_cinematics, func(i): Settings.attack_cinematics = i)
 	slider.call("Tamanho dos botões", Settings.controls_scale, 0.7, 1.4, func(x): Settings.controls_scale = x)
@@ -271,6 +272,7 @@ static func credits(on_close: Callable) -> Control:
 		"Programação, modelos 3D, efeitos, música e sons: criados por código para este projeto",
 		"Motor: Godot Engine 4 (licença MIT) — godotengine.org",
 		"Fontes: Rajdhani e Russo One (SIL Open Font License)",
+		"Vozes: Piper TTS (licença MIT) com o modelo pt-BR \"edresson\" de Edresson Casanova, licença CC BY 4.0 — github.com/Edresson/TTS-Portuguese-Corpus",
 		"Personagens, história e mundo são originais.",
 	]:
 		var lb := UiKit.label(l, 22)

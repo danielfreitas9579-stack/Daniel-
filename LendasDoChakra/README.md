@@ -1,10 +1,11 @@
 # Lendas do Chakra — O Despertar
 
 RPG de ação 3D com visual de anime, para Android, em Godot 4.5 com GDScript. Funciona offline, em modo de um jogador e com a tela na horizontal.
-Esta versão traz dois capítulos completos:
+Esta versão traz três capítulos completos:
 
 - **Capítulo 1 — O Despertar:** Vila de Aokiri, Bosque das Sombras e Templo Abandonado, com o chefe **Varkun**.
 - **Capítulo 2 — A Voz da Cinza:** Terras de Brasa, com a aliada **Isuzu**, a técnica **Lança Celeste** e a chefe **Ignara**.
+- **Capítulo 3 — O Segredo de Hoshin:** a verdade sobre a mãe de Kaito, os Picos de Shirayuki, o retorno de **Varkun** como aliado, a evolução **Forma Desperta** e a primeira batalha contra **Sairen**.
 
 Ao todo são 10 missões principais e 5 secundárias.
 
@@ -43,7 +44,7 @@ Os números do jogo (dano, preços, XP, missões) ficam nos arquivos de `data/`.
 ### Testes automáticos (no computador)
 
 ```bash
-# joga os Capítulos 1 e 2 inteiros sem tela e confere 100 pontos
+# joga os Capítulos 1, 2 e 3 inteiros sem tela e confere 130 pontos
 # (XP, atributos, loja, missões, chefe e save corrompido ou adulterado)
 godot --headless res://scenes/tests/smoke.tscn          # deve terminar com "SMOKE OK"
 

@@ -155,6 +155,7 @@ compose('music_noite', 80, 16, 57, IN, [0, 1, 3, 2], 0.35, 'soft', lead='flute',
 compose('music_bosque', 84, 16, 57, IN, [0, 2, 3, 1], 0.4, 'soft', lead='flute', seed=9)
 compose('music_templo', 70, 16, 55, IN, [0, 1, 0, 3], 0.25, None, lead='pluck', seed=13)
 compose('music_brasa', 96, 16, 50, IN, [0, 3, 1, 0], 0.45, 'taiko', lead='flute', intensity=0.85, seed=25)
+compose('music_neve', 66, 16, 62, MAJ, [0, 3, 2, 4], 0.3, None, lead='flute', lead_oct=12, intensity=0.75, seed=31)
 compose('music_combate', 132, 16, 57, IN, [0, 3, 1, 4], 0.7, 'taiko', lead='pluck', intensity=1.1, seed=17)
 compose('music_chefe', 148, 16, 52, IN, [0, 1, 3, 1], 0.75, 'boss', lead='pluck', lead_oct=12, intensity=1.2, seed=21)
 

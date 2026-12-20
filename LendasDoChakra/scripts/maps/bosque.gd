@@ -18,6 +18,8 @@ func build() -> void:
 	path(Vector3(0, 0, 10), Vector3(40, 0, -10), 3.0, dirt)
 	path(Vector3(40, 0, -10), Vector3(58, 0, -40), 3.0, dirt)
 	path(Vector3(0, 0, 10), Vector3(-30, 0, -20), 3.0, dirt)
+	path(Vector3(-30, 0, -20), Vector3(-62, 0, -10), 3.0, Color(0.6, 0.62, 0.68))   # trilha oeste (Capítulo 3)
+	markers["trilha_oeste"] = Vector3(-58, 0, -10)
 	markers["centro"] = Vector3(0, 0, 0)
 	markers["clareira_ryo"] = Vector3(40, 0, -10)
 	markers["portao_templo"] = Vector3(58, 0, -42)
@@ -31,6 +33,7 @@ func build() -> void:
 		clear.append([Vector3(0, 0, 10).lerp(Vector3(40, 0, -10), t), 3.5])
 		clear.append([Vector3(40, 0, -10).lerp(Vector3(58, 0, -40), t), 3.5])
 		clear.append([Vector3(0, 0, 10).lerp(Vector3(-30, 0, -20), t), 3.5])
+		clear.append([Vector3(-30, 0, -20).lerp(Vector3(-64, 0, -10), t), 3.5])
 	var n: int = [90, 150, 210][Settings.quality]
 	var pts := scatter(Vector3.ZERO, 64.0, n, 3.2, clear)
 	var pines: Array = []
@@ -93,10 +96,18 @@ func build() -> void:
 		"points": [Vector3(34, 0, -4), Vector3(46, 0, -4), Vector3(46, 0, -16), Vector3(34, 0, -16)],
 		"announce": "Emboscada! Ninjas renegados cercam a clareira!" }
 	portal(Vector3(0, 0, 63), "vila", "norte", "Vila de Aokiri")
+	portal(Vector3(-63, 0, -10), "neve", "sul", "Picos de Shirayuki", _can_go_west)
+	spawns["oeste"] = [Vector3(-58, 0, -10), -PI * 0.5]
 	portal(Vector3(60, 0, -46), "templo", "entrada", "Templo Abandonado", _can_enter_temple)
 	spawns["sul"] = [Vector3(0, 0, 58), 0.0]
 	spawns["templo"] = [Vector3(56, 0, -38), PI * 0.8]
 	spawns["respawn"] = [Vector3(0, 0, 56), 0.0]
+
+func _can_go_west() -> bool:
+	if Game.quests.is_done("m11"):
+		return true
+	Events.request_dialogue.emit("neve_trancada", func(): pass)
+	return false
 
 func _can_enter_temple() -> bool:
 	if Game.quests.is_done("m4") or Game.quests.is_active("m5"):

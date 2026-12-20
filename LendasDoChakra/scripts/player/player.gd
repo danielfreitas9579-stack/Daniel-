@@ -55,6 +55,23 @@ func _ready() -> void:
 	_make_aura()
 	Game.player = self
 	Events.player_died.connect(_on_died)
+	Events.awakened.connect(_apply_form.bind(true))
+	_apply_form(false)
+
+## Forma Desperta: brilho celeste no contorno e rastro leve de chakra (evolução visual).
+var _form_trail: CPUParticles3D
+func _apply_form(announce: bool) -> void:
+	if not Game.has_flag("forma_desperta") or _form_trail:
+		return
+	model.set_emission_tint(Color(0.45, 0.9, 1.0))
+	_form_trail = Fx.trail(self, Color(0.5, 0.9, 1.0), 0.6)
+	_form_trail.amount = [6, 10, 16][Settings.quality]
+	_form_trail.position.y = 1.0
+	if announce:
+		Fx.explosion(global_position + Vector3(0, 1.0, 0), 3.0, Color(0.5, 0.9, 1.0))
+		Fx.pillar(global_position, Color(0.55, 0.9, 1.0), 16.0, 1.4, 1.2)
+		Audio.sfx("pulse")
+		Events.toast.emit("FORMA DESPERTA! Técnicas +15% de dano, mais chakra e recuperação mais rápida.", "gold")
 
 func _make_aura() -> void:
 	_aura = MeshInstance3D.new()

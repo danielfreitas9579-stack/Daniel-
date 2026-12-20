@@ -113,6 +113,10 @@ func build() -> void:
 	quest_spawns["ataque_vila"] = { "types": ["ladrao", "guerreiro_cinza", "ladrao"], "level": 2,
 		"points": [Vector3(0, 0, 32), Vector3(-6, 0, 24), Vector3(6, 0, 22), Vector3(-4, 0, 12), Vector3(5, 0, 14), Vector3(0, 0, 28)],
 		"announce": "A Ordem da Cinza invadiu a vila!" }
+	# Sombras de Sairen (Capítulo 3)
+	quest_spawns["sombras_vila"] = { "types": ["sombra_cinza", "espectro_gelo", "sombra_cinza", "espectro_gelo", "sombra_cinza"], "level": 9, "tag": "sombras",
+		"points": [Vector3(-10, 0, 6), Vector3(-24, 0, 6), Vector3(-16, 0, 14), Vector3(-22, 0, -4), Vector3(-8, 0, -2)],
+		"announce": "As Sombras de Sairen invadiram Aokiri!" }
 	if Game.quests.is_active("m2"):
 		_fires()
 

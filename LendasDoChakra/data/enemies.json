@@ -231,5 +231,135 @@
         "chance": 1.0
       }
     ]
+  },
+  "espectro_gelo": {
+    "name": "Espectro de Gelo",
+    "model": "espectro_gelo",
+    "behavior": "ninja",
+    "hp": 150,
+    "atk": 30,
+    "def": 8,
+    "speed": 5.8,
+    "xp": 95,
+    "coins": [
+      14,
+      24
+    ],
+    "attack_range": 1.8,
+    "attack_cd": 1.1,
+    "aggro": 17.0,
+    "drops": [
+      {
+        "item": "pocao_chakra",
+        "chance": 0.25
+      },
+      {
+        "item": "cristal_gelo",
+        "chance": 0.25
+      }
+    ]
+  },
+  "golem_gelo": {
+    "name": "Golem de Gelo",
+    "model": "golem_gelo",
+    "behavior": "elite",
+    "scale": 1.35,
+    "hp": 520,
+    "atk": 42,
+    "def": 20,
+    "speed": 2.6,
+    "xp": 210,
+    "coins": [
+      30,
+      50
+    ],
+    "attack_range": 3.0,
+    "attack_cd": 2.3,
+    "aggro": 13.0,
+    "drops": [
+      {
+        "item": "pocao_vida_grande",
+        "chance": 0.4
+      },
+      {
+        "item": "cristal_gelo",
+        "chance": 0.5
+      }
+    ]
+  },
+  "sombra_cinza": {
+    "name": "Sombra de Cinza",
+    "model": "sombra_cinza",
+    "behavior": "warrior",
+    "hp": 190,
+    "atk": 34,
+    "def": 12,
+    "speed": 4.4,
+    "xp": 120,
+    "coins": [
+      16,
+      28
+    ],
+    "attack_range": 2.0,
+    "attack_cd": 1.3,
+    "aggro": 16.0,
+    "drops": [
+      {
+        "item": "pocao_vida_grande",
+        "chance": 0.2
+      },
+      {
+        "item": "fragmento_cinza",
+        "chance": 0.4
+      }
+    ]
+  },
+  "arqueiro_gelo": {
+    "name": "Arqueiro da Nevasca",
+    "model": "espectro_gelo",
+    "behavior": "archer",
+    "hp": 120,
+    "atk": 28,
+    "def": 6,
+    "speed": 4.0,
+    "xp": 90,
+    "coins": [
+      12,
+      22
+    ],
+    "attack_range": 14.0,
+    "attack_cd": 2.0,
+    "aggro": 19.0,
+    "drops": [
+      {
+        "item": "pocao_chakra",
+        "chance": 0.3
+      }
+    ]
+  },
+  "sairen": {
+    "name": "Sairen",
+    "model": "sairen",
+    "behavior": "boss",
+    "script": "res://scripts/enemies/boss_sairen.gd",
+    "scale": 1.15,
+    "hp": 4200,
+    "atk": 46,
+    "def": 18,
+    "speed": 5.2,
+    "xp": 2400,
+    "coins": [
+      650,
+      650
+    ],
+    "attack_range": 2.4,
+    "attack_cd": 1.4,
+    "aggro": 50.0,
+    "drops": [
+      {
+        "item": "lamina_eclipse",
+        "chance": 1.0
+      }
+    ]
   }
 }

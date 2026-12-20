@@ -240,6 +240,9 @@ func has_flag(f: String) -> bool:
 
 func set_flag(f: String, v: bool = true) -> void:
 	profile.flags[f] = v
+	if f == "forma_desperta":
+		recalc()
+		Events.awakened.emit()
 
 ## Recompensa por descobrir uma região (uma única vez).
 func discover(area_id: String, title: String) -> void:
@@ -483,7 +486,7 @@ func npc_interaction(npc_id: String) -> Dictionary:
 		if o.get("type", "") == "talk" and str(o.get("target", "")) == npc_id:
 			var objs: Array = quests.data(id).objectives
 			var is_last: bool = int(quests.state.active[id].stage) == objs.size() - 1
-			var dlg := str(quests.data(id).get("end_dialogue", "")) if is_last else ""
+			var dlg := str(o.get("dialogue", quests.data(id).get("end_dialogue", "") if is_last else ""))
 			return { "dialogue": dlg, "after": func():
 				if o.get("consume", false):
 					var prev: Dictionary = objs[int(quests.state.active[id].stage) - 1]

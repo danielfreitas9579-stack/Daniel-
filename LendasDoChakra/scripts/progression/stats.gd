@@ -74,6 +74,11 @@ static func derive(p: Dictionary, equip_bonus: Dictionary) -> Dictionary:
 	d.crit = Db.stat("crit_base") + float(equip_bonus.get("crit", 0.0))
 	d.skill_dmg = 1.0 + float(eff.get("skill_dmg", 0.0))
 	d.lifesteal = float(eff.get("lifesteal", 0.0))
+	# Forma Desperta (Capítulo 3): evolução do chakra celeste de Kaito
+	if bool(p.get("flags", {}).get("forma_desperta", false)):
+		d.skill_dmg += 0.15
+		d.chakra_regen += 1.5
+		d.max_chakra += 30
 	return d
 
 ## Confere a regra principal num perfil carregado: atributos + pontos = (nível-1) × pontos por nível.

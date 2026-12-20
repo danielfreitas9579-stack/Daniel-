@@ -6,7 +6,8 @@ extends Node3D
 
 signal portal_entered(to_map: String, spawn: String)
 
-var region_tint := Color(0, 0, 0, 0)   # cor do clima da região; alfa = intensidade
+var region_tint := Color(0, 0, 0, 0)
+var light_scale := 1.0      # regiões claras (neve) usam menos luz para não estourar o branco   # cor do clima da região; alfa = intensidade
 var map_id := ""
 var title := ""
 var music_day := "music_vila"
@@ -188,6 +189,8 @@ func _apply_time(force: bool) -> void:
 		_sky_mat.ground_horizon_color = _sky_mat.sky_horizon_color
 		_sky_mat.ground_bottom_color = _sky_mat.ground_bottom_color.lerp(rt.darkened(0.7), w)
 		e.fog_light_color = e.fog_light_color.lerp(rt.darkened(0.3), w)
+	sun.light_energy *= light_scale
+	e.ambient_light_energy *= lerpf(1.0, light_scale, 0.6)
 	if force or night != _was_night:
 		_was_night = night
 		for l in night_lights:
@@ -527,13 +530,18 @@ func _leads_to(to_map: String, target_map: String) -> bool:
 	if to_map == target_map:
 		return true
 	# rotas: bosque e templo ficam ao norte da vila; as Terras de Brasa, ao sul
-	const NEXT := { "vila": { "templo": "bosque" }, "bosque": { "brasa": "vila" }, "templo": { "vila": "bosque", "brasa": "bosque" }, "brasa": { "bosque": "vila", "templo": "vila" } }
+	const NEXT := { "vila": { "templo": "bosque", "neve": "bosque" }, "bosque": { "brasa": "vila" },
+		"templo": { "vila": "bosque", "brasa": "bosque", "neve": "bosque" }, "brasa": { "bosque": "vila", "templo": "vila", "neve": "vila" },
+		"neve": { "vila": "bosque", "brasa": "bosque", "templo": "bosque" } }
 	return str(NEXT.get(map_id, {}).get(target_map, "")) == to_map
 
 func _on_objective_changed() -> void:
 	var p: Variant = objective_pos()
 	if _beacon:
-		_beacon.visible = p != null
+		# na luta contra chefe o farol só atrapalharia a visão
+		var o := Game.tracked_objective()
+		var boss_fight: bool = not o.is_empty() and o.objective.get("type", "") == "boss"
+		_beacon.visible = p != null and not boss_fight
 		if p != null:
 			_beacon.position = (p as Vector3) + Vector3(0, 15.0, 0)
 	_check_quest_spawns()

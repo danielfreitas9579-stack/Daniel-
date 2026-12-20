@@ -7,6 +7,7 @@ const MAPS := {
 	"bosque": "res://scripts/maps/bosque.gd",
 	"templo": "res://scripts/maps/templo.gd",
 	"brasa": "res://scripts/maps/brasa.gd",
+	"neve": "res://scripts/maps/neve.gd",
 }
 
 var map: MapBase
@@ -337,6 +338,14 @@ func _on_cutscene(id: String) -> void:
 			Fx.pillar(fx_pos, Color(1.0, 0.55, 0.2), 16.0, 1.6, 2.0)
 			Fx.burst(fx_pos + Vector3(0, 1.5, 0), Color(1.0, 0.6, 0.3), 70, 6.0, 2.5, 1.4, 4.0)
 			rig.cinematic(pp - player.facing * 3.0 + Vector3(2.0, 2.2, 0), fx_pos + Vector3(0, 2.0, 0), 2.0)
+		"m15_final":
+			_flash(Color(0.6, 0.45, 1.0, 0.7))
+			Audio.sfx("explosion")
+			var sp := pp + player.facing * 6.0
+			Fx.pillar(sp, Color(0.6, 0.45, 1.0), 18.0, 1.6, 2.2)
+			Fx.burst(sp + Vector3(0, 1.5, 0), Color(0.65, 0.5, 1.0), 70, 5.0, 2.5, 1.4, 3.0)
+			Fx.burst(sp + Vector3(0, 0.5, 0), Color(0.6, 0.9, 1.0), 30, 2.0, 2.0, 1.0, 1.0)
+			rig.cinematic(pp - player.facing * 3.0 + Vector3(-2.0, 2.4, 0), sp + Vector3(0, 1.6, 0), 2.2)
 		"m5_final":
 			var f := player.facing
 			_cut_actor = CharModel.new()

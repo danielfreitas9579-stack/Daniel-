@@ -225,5 +225,68 @@
   "rarity": "rara",
   "price": 0,
   "desc": "Mapa da Ordem da Cinza com rotas marcadas em vermelho."
+ },
+ "cristal_gelo": {
+  "name": "Cristal de Gelo",
+  "type": "material",
+  "rarity": "rara",
+  "price": 45,
+  "desc": "Gelo que nunca derrete, dos Picos de Shirayuki."
+ },
+ "fragmento_memoria": {
+  "name": "Fragmento de Memória",
+  "type": "quest",
+  "rarity": "epica",
+  "price": 0,
+  "desc": "Um caco de gelo que guarda lembranças de quem morreu na neve."
+ },
+ "lamina_eclipse": {
+  "name": "Lâmina do Eclipse",
+  "type": "weapon",
+  "rarity": "lendaria",
+  "price": 0,
+  "atk": 34,
+  "crit": 0.07,
+  "effects": {
+   "skill_dmg": 0.12,
+   "lifesteal": 0.03
+  },
+  "desc": "Arrancada de Sairen na batalha do santuário. Brilha em violeta e celeste."
+ },
+ "manto_shirayuki": {
+  "name": "Manto de Shirayuki",
+  "type": "armor",
+  "rarity": "epica",
+  "price": 0,
+  "def": 16,
+  "hp": 80,
+  "effects": {
+   "speed": 0.04
+  },
+  "desc": "Tecido dos monges da montanha. Quente, leve e resistente."
+ },
+ "colar_aoi": {
+  "name": "Colar de Aoi",
+  "type": "accessory",
+  "rarity": "lendaria",
+  "price": 0,
+  "hp": 60,
+  "chakra": 40,
+  "effects": {
+   "chakra_regen": 2.0,
+   "skill_dmg": 0.1
+  },
+  "desc": "O colar da mãe de Kaito. O chakra celeste dele responde a ele."
+ },
+ "talisma_gelo": {
+  "name": "Talismã de Gelo",
+  "type": "accessory",
+  "rarity": "rara",
+  "price": 260,
+  "def": 4,
+  "effects": {
+   "chakra_regen": 1.0
+  },
+  "desc": "Talismã dos monges. +4 de defesa e chakra mais rápido."
  }
 }

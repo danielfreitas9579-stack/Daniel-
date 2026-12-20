@@ -535,7 +535,7 @@
    },
    "flag": "capitulo2_completo"
   },
-  "next": ""
+  "next": "m11"
  },
  "s4": {
   "title": "Cristais para a Forja",
@@ -617,6 +617,301 @@
    "items": {
     "pergaminho_habilidade": 1,
     "pocao_vida_grande": 1
+   }
+  },
+  "next": ""
+ },
+ "m11": {
+  "title": "O Segredo de Hoshin",
+  "type": "main",
+  "chapter": 3,
+  "giver": "hoshin",
+  "requires": [
+   "m10"
+  ],
+  "auto_start": true,
+  "night": true,
+  "start_dialogue": "m11_start",
+  "end_dialogue": "m11_end",
+  "objectives": [
+   {
+    "type": "talk",
+    "target": "hoshin",
+    "text": "Volte a Aokiri e confronte Mestre Hoshin",
+    "marker": "vila:hoshin",
+    "dialogue": "m11_verdade"
+   },
+   {
+    "type": "kill",
+    "target": "any",
+    "map": "vila",
+    "tag": "sombras",
+    "count": 5,
+    "text": "As Sombras de Sairen invadiram a vila! Derrote-as",
+    "marker": "vila:hoshin",
+    "spawn": "sombras_vila"
+   },
+   {
+    "type": "talk",
+    "target": "hoshin",
+    "text": "Fale com Mestre Hoshin",
+    "marker": "vila:hoshin"
+   }
+  ],
+  "rewards": {
+   "xp": 1000,
+   "coins": 200,
+   "items": {
+    "pocao_vida_grande": 2
+   }
+  },
+  "next": "m12"
+ },
+ "m12": {
+  "title": "Rumo a Shirayuki",
+  "type": "main",
+  "chapter": 3,
+  "giver": "hoshin",
+  "requires": [
+   "m11"
+  ],
+  "auto_start": true,
+  "start_dialogue": "m12_start",
+  "objectives": [
+   {
+    "type": "reach_map",
+    "target": "neve",
+    "text": "Siga pela trilha oeste do Bosque até os Picos de Shirayuki",
+    "marker": "bosque:trilha_oeste"
+   },
+   {
+    "type": "reach",
+    "target": "neve:mosteiro",
+    "text": "Chegue ao Mosteiro da Neve Eterna",
+    "marker": "neve:mosteiro",
+    "dialogue": "m12_mosteiro"
+   }
+  ],
+  "rewards": {
+   "xp": 750,
+   "coins": 150,
+   "items": {
+    "pocao_chakra": 2
+   }
+  },
+  "next": "m13"
+ },
+ "m13": {
+  "title": "O Carrasco Arrependido",
+  "type": "main",
+  "chapter": 3,
+  "giver": "varkun",
+  "requires": [
+   "m12"
+  ],
+  "auto_start": true,
+  "start_dialogue": "m13_start",
+  "end_dialogue": "m13_end",
+  "objectives": [
+   {
+    "type": "kill",
+    "target": "any",
+    "map": "neve",
+    "tag": "patrulha",
+    "count": 5,
+    "text": "Detenha a patrulha de Sairen na Ponte de Gelo",
+    "marker": "neve:ponte",
+    "spawn": "patrulha_ponte"
+   },
+   {
+    "type": "talk",
+    "target": "varkun",
+    "text": "Volte ao mosteiro e fale com Varkun",
+    "marker": "neve:varkun"
+   }
+  ],
+  "rewards": {
+   "xp": 950,
+   "coins": 220,
+   "items": {
+    "pocao_vida_grande": 2
+   }
+  },
+  "next": "m14"
+ },
+ "m14": {
+  "title": "Fragmentos de Memória",
+  "type": "main",
+  "chapter": 3,
+  "giver": "sen",
+  "requires": [
+   "m13"
+  ],
+  "auto_start": true,
+  "start_dialogue": "m14_start",
+  "end_dialogue": "m14_end",
+  "objectives": [
+   {
+    "type": "reach",
+    "target": "neve:memoria1",
+    "text": "Toque a primeira memória presa no gelo (oeste)",
+    "marker": "neve:memoria1",
+    "dialogue": "memoria1"
+   },
+   {
+    "type": "reach",
+    "target": "neve:memoria2",
+    "text": "Toque a segunda memória (nordeste)",
+    "marker": "neve:memoria2",
+    "dialogue": "memoria2"
+   },
+   {
+    "type": "kill",
+    "target": "golem_gelo",
+    "map": "neve",
+    "tag": "guarda_memoria",
+    "count": 1,
+    "text": "Derrote o Golem que guarda a última memória (caverna sudoeste)",
+    "marker": "neve:memoria3",
+    "spawn": "guarda_memoria"
+   },
+   {
+    "type": "reach",
+    "target": "neve:memoria3",
+    "text": "Toque a última memória",
+    "marker": "neve:memoria3",
+    "dialogue": "memoria3"
+   },
+   {
+    "type": "talk",
+    "target": "sen",
+    "text": "Conte ao monge Sen o que você viu",
+    "marker": "neve:sen"
+   }
+  ],
+  "rewards": {
+   "xp": 1200,
+   "coins": 260,
+   "items": {
+    "colar_aoi": 1
+   },
+   "flag": "forma_desperta"
+  },
+  "next": "m15"
+ },
+ "m15": {
+  "title": "Eclipse sobre a Neve",
+  "type": "main",
+  "chapter": 3,
+  "giver": "sen",
+  "requires": [
+   "m14"
+  ],
+  "auto_start": true,
+  "night": true,
+  "start_dialogue": "m15_start",
+  "end_cutscene": "m15_final",
+  "chapter_end": 3,
+  "objectives": [
+   {
+    "type": "reach",
+    "target": "neve:santuario",
+    "text": "Suba ao Santuário Congelado (norte)",
+    "marker": "neve:santuario",
+    "dialogue": "m15_boss_intro"
+   },
+   {
+    "type": "boss",
+    "target": "sairen",
+    "text": "Enfrente Sairen",
+    "marker": "neve:santuario"
+   }
+  ],
+  "rewards": {
+   "xp": 2200,
+   "coins": 700,
+   "items": {
+    "pergaminho_habilidade": 1
+   },
+   "flag": "capitulo3_completo"
+  },
+  "next": ""
+ },
+ "s6": {
+  "title": "Gelo Eterno",
+  "type": "side",
+  "chapter": 3,
+  "giver": "sen",
+  "requires": [
+   "m13"
+  ],
+  "start_dialogue": "s6_start",
+  "end_dialogue": "s6_end",
+  "objectives": [
+   {
+    "type": "collect",
+    "target": "cristal_gelo",
+    "count": 4,
+    "text": "Colete 4 Cristais de Gelo (a caverna a sudoeste tem vários)",
+    "marker": "neve:caverna_gelo"
+   },
+   {
+    "type": "talk",
+    "target": "sen",
+    "text": "Leve os cristais ao monge Sen",
+    "marker": "neve:sen",
+    "consume": true
+   }
+  ],
+  "rewards": {
+   "xp": 520,
+   "coins": 130,
+   "items": {
+    "talisma_gelo": 1
+   }
+  },
+  "next": ""
+ },
+ "s7": {
+  "title": "O Lago Silencioso",
+  "type": "side",
+  "chapter": 3,
+  "giver": "varkun",
+  "requires": [
+   "m13"
+  ],
+  "start_dialogue": "s7_start",
+  "end_dialogue": "s7_end",
+  "objectives": [
+   {
+    "type": "reach",
+    "target": "neve:lago",
+    "text": "Investigue o Lago Silencioso (leste)",
+    "marker": "neve:lago",
+    "dialogue": "s7_lago"
+   },
+   {
+    "type": "kill",
+    "target": "any",
+    "map": "neve",
+    "tag": "lago",
+    "count": 4,
+    "text": "Derrote os espectros do lago",
+    "marker": "neve:lago",
+    "spawn": "lago"
+   },
+   {
+    "type": "talk",
+    "target": "varkun",
+    "text": "Volte a Varkun",
+    "marker": "neve:varkun"
+   }
+  ],
+  "rewards": {
+   "xp": 600,
+   "coins": 160,
+   "items": {
+    "manto_shirayuki": 1
    }
   },
   "next": ""

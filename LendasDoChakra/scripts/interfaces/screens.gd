@@ -231,6 +231,7 @@ static func game_over(on_retry: Callable) -> Control:
 const CHAPTERS := {
 	1: { "name": "O DESPERTAR", "reward": "Recompensa: Lâmina da Aurora (lendária) + Amuleto do Despertar + 550 moedas" },
 	2: { "name": "A VOZ DA CINZA", "reward": "Recompensa: Manto da Viúva (lendário) + Pergaminho de Habilidade + 920 moedas" },
+	3: { "name": "O SEGREDO DE HOSHIN", "reward": "Recompensa: Lâmina do Eclipse (lendária) + Forma Desperta + 1350 moedas" },
 }
 
 static func chapter_end(chapter: int, on_close: Callable) -> Control:

@@ -51,6 +51,22 @@
   "ignara": {
    "name": "Ignara",
    "color": "#ffcf4a"
+  },
+  "sairen_r": {
+   "name": "Sairen",
+   "color": "#b9a3ff"
+  },
+  "sen": {
+   "name": "Monge Sen",
+   "color": "#bfe6ff"
+  },
+  "aoi": {
+   "name": "Voz de Aoi",
+   "color": "#a8f0ff"
+  },
+  "varkun_m": {
+   "name": "Varkun",
+   "color": "#d9a07a"
   }
  },
  "lines": {
@@ -768,6 +784,392 @@
    [
     "goro",
     "Pergunte ao seu mestre. Ele veio buscar o corpo, naquela época."
+   ]
+  ],
+  "neve_trancada": [
+   [
+    "kaito",
+    "Uma trilha para as montanhas geladas... Ainda não. Primeiro preciso de respostas do Mestre Hoshin."
+   ]
+  ],
+  "m11_start": [
+   [
+    "isuzu",
+    "As cinzas estão voando para o norte. Para Aokiri."
+   ],
+   [
+    "kaito",
+    "Então é para lá que eu vou. E dessa vez o mestre vai me contar tudo."
+   ],
+   [
+    "isuzu",
+    "Eu vou com você. A Ordem me deve um clã inteiro."
+   ]
+  ],
+  "m11_verdade": [
+   [
+    "kaito",
+    "Mestre. Quem é Sairen? E não me diga \"vá\" de novo."
+   ],
+   [
+    "hoshin",
+    "...Sente-se, Kaito. Você merece a verdade inteira."
+   ],
+   [
+    "hoshin",
+    "Há dezesseis anos eu tinha uma discípula. A mais talentosa que já treinei. Sairen."
+   ],
+   [
+    "hoshin",
+    "E havia outra pessoa. Aoi, uma viajante de Aokiri. Ela carregava um chakra que ninguém conseguia explicar: o Chakra Celeste."
+   ],
+   [
+    "kaito",
+    "Aoi... esse nome estava no túmulo sem nome. O Goro disse que..."
+   ],
+   [
+    "hoshin",
+    "Era sua mãe, Kaito. A Ordem da Cinza caçava Aoi pelo poder dela. Sairen e eu fomos protegê-la nos Picos de Shirayuki."
+   ],
+   [
+    "hoshin",
+    "Houve uma avalanche. Eu tinha tempo de salvar só uma pessoa. Peguei o bebê que Aoi segurava... e deixei Sairen na neve."
+   ],
+   [
+    "hoshin",
+    "Eu achei que ela tinha morrido. A Ordem a encontrou antes de mim."
+   ],
+   [
+    "kaito",
+    "O bebê... era eu."
+   ],
+   [
+    "hoshin",
+    "Era. O Núcleo do Chakra não é um tesouro, Kaito. É o selo que guarda o poder que sua mãe deixou em você."
+   ],
+   [
+    "narrador",
+    "Um sino toca na praça. Gritos. Sombras se movem entre as casas."
+   ],
+   [
+    "hoshin",
+    "Elas chegaram. Sairen mandou suas sombras na frente. Lute, Kaito. Depois terminamos esta conversa."
+   ]
+  ],
+  "m11_end": [
+   [
+    "hoshin",
+    "Você lutou como ela lutava. Sua mãe."
+   ],
+   [
+    "kaito",
+    "Por que esconder isso de mim por dezesseis anos?"
+   ],
+   [
+    "hoshin",
+    "Porque eu tinha medo. De você me odiar. E de você ir atrás de Sairen antes de estar pronto."
+   ],
+   [
+    "hoshin",
+    "Sairen está nos Picos de Shirayuki, onde tudo começou. Há um mosteiro lá. Alguém espera por você."
+   ],
+   [
+    "kaito",
+    "Quem?"
+   ],
+   [
+    "hoshin",
+    "Alguém que eu também achei que estava morto."
+   ]
+  ],
+  "m12_start": [
+   [
+    "hoshin",
+    "Siga pela trilha oeste do Bosque. O frio de Shirayuki mata devagar: leve poções."
+   ],
+   [
+    "isuzu",
+    "Montanhas, neve, uma vilã que some na sombra... Ótimo. Eu odeio frio."
+   ]
+  ],
+  "m12_mosteiro": [
+   [
+    "narrador",
+    "No pátio do mosteiro, ao lado da fogueira, um homem enorme afia um machado partido ao meio."
+   ],
+   [
+    "kaito",
+    "...Varkun?! Você estava morto! Eu vi o templo desabar!"
+   ],
+   [
+    "varkun_m",
+    "Eu também achei que estava. Os monges me tiraram dos escombros."
+   ],
+   [
+    "isuzu",
+    "Tio... eles disseram que você queimou o nosso clã por vontade própria."
+   ],
+   [
+    "varkun_m",
+    "Eu queimei o que a Ordem mandou. Para que deixassem você viva, Isuzu. Isso não me torna inocente."
+   ],
+   [
+    "sen",
+    "Basta. Ódio aquece pouco nesta montanha. Eu sou Sen, guardião deste mosteiro."
+   ],
+   [
+    "sen",
+    "Sairen passou por aqui ontem à noite. Ela procura o Santuário Congelado, onde Aoi caiu."
+   ]
+  ],
+  "m13_start": [
+   [
+    "varkun_m",
+    "A patrulha de Sairen controla a Ponte de Gelo. Sozinho eu não consigo mais. Este machado só tem metade do que tinha."
+   ],
+   [
+    "varkun_m",
+    "Abra caminho, garoto. Eu fico protegendo os monges."
+   ]
+  ],
+  "m13_end": [
+   [
+    "varkun_m",
+    "A ponte está livre. Você ficou mais forte desde o templo."
+   ],
+   [
+    "kaito",
+    "Por que você ajudou a Ordem, Varkun? De verdade."
+   ],
+   [
+    "varkun_m",
+    "Sairen me ofereceu um trato: o meu clã em troca do meu machado. Ela mentiu. Queimaram o clã do mesmo jeito."
+   ],
+   [
+    "varkun_m",
+    "Mas uma coisa ela disse que não era mentira: \"Hoshin escolheu um bebê em vez de mim.\" Ela não quer o mundo, garoto. Ela quer que alguém pague."
+   ],
+   [
+    "isuzu",
+    "...Obrigada por me manter viva, tio. Isso não apaga nada. Mas obrigada."
+   ]
+  ],
+  "m14_start": [
+   [
+    "sen",
+    "O gelo desta montanha guarda lembranças de quem morreu nele. Três memórias de Aoi ainda brilham."
+   ],
+   [
+    "sen",
+    "Toque-as, Kaito. O chakra dela vai reconhecer o seu."
+   ]
+  ],
+  "memoria1": [
+   [
+    "narrador",
+    "O gelo brilha. Uma lembrança se acende: uma mulher de cabelo azul ri, ensinando uma menina de olhos violeta a moldar chakra."
+   ],
+   [
+    "aoi",
+    "Mais devagar, Sairen. O chakra não obedece raiva. Ele obedece cuidado."
+   ],
+   [
+    "kaito",
+    "Sairen... ela era só uma criança aqui."
+   ]
+  ],
+  "memoria2": [
+   [
+    "narrador",
+    "Outra lembrança. Noite. A Ordem da Cinza cerca uma cabana na neve."
+   ],
+   [
+    "aoi",
+    "Hoshin, se acontecer alguma coisa... o selo fica com meu filho. Nunca deixe a Ordem abrir o Núcleo."
+   ],
+   [
+    "kaito",
+    "Ela sabia. Ela sabia que ia acontecer."
+   ]
+  ],
+  "memoria3": [
+   [
+    "narrador",
+    "A última memória. A avalanche. Hoshin corre com um bebê nos braços. Sairen, presa na neve, estende a mão."
+   ],
+   [
+    "aoi",
+    "Kaito... se você está vendo isto, você está pronto. O meu chakra sempre foi seu."
+   ],
+   [
+    "narrador",
+    "Uma luz celeste sobe do gelo e envolve Kaito. O colar de Aoi aparece em suas mãos."
+   ]
+  ],
+  "m14_end": [
+   [
+    "sen",
+    "Seu chakra mudou. Está mais claro... e mais calmo."
+   ],
+   [
+    "kaito",
+    "Eu vi a minha mãe. E vi Sairen estendendo a mão para alguém que não voltou."
+   ],
+   [
+    "sen",
+    "Então você entende a sua inimiga. Isso é mais perigoso do que odiá-la... e mais forte."
+   ],
+   [
+    "sen",
+    "A Forma Desperta despertou em você. Sairen está no Santuário Congelado. Ela sente você chegando."
+   ]
+  ],
+  "m15_start": [
+   [
+    "varkun_m",
+    "Eu e Isuzu seguramos as sombras na escadaria. O santuário é seu."
+   ],
+   [
+    "isuzu",
+    "Volte inteiro, Kaito. Não tenho paciência para enterrar mais ninguém."
+   ]
+  ],
+  "m15_boss_intro": [
+   [
+    "sairen_r",
+    "Então você é o bebê. O motivo de eu ter ficado na neve."
+   ],
+   [
+    "kaito",
+    "Eu sei o que aconteceu. Eu vi nas memórias. Você não merecia aquilo."
+   ],
+   [
+    "sairen_r",
+    "Não ouse ter pena de mim. Hoshin teve dezesseis anos para lembrar de mim. E escolheu esquecer."
+   ],
+   [
+    "sairen_r",
+    "Com o Núcleo e o seu chakra, eu abro o portão do céu. E quem me deixou cair vai cair também."
+   ],
+   [
+    "kaito",
+    "Então eu vou ter que te parar. Mesmo entendendo você."
+   ]
+  ],
+  "sairen_fase2": [
+   [
+    "sairen_r",
+    "Esse chakra... é o dela! Como ousa usar a luz dela contra mim?!"
+   ],
+   [
+    "kaito",
+    "Ela não era só minha mãe, Sairen. Era sua mestra também."
+   ]
+  ],
+  "m15_final": [
+   [
+    "sairen_r",
+    "Hah... você é mais forte do que eu imaginava. A Aoi também era."
+   ],
+   [
+    "kaito",
+    "Acabou, Sairen. Devolva o Núcleo."
+   ],
+   [
+    "sairen_r",
+    "Acabou? O Núcleo já está nas mãos do Líder da Ordem. Eu só vim conhecer a chave."
+   ],
+   [
+    "sairen_r",
+    "E Kaito... o Líder não quer abrir o portão para salvar ninguém. Pergunte a si mesmo por que eu estou te contando isso."
+   ],
+   [
+    "narrador",
+    "Sairen se desfaz em sombra violeta. No gelo, onde ela estava, fica uma lâmina partida brilhando em violeta e celeste."
+   ],
+   [
+    "varkun_m",
+    "Ela fugiu. Mas fugiu com medo. Eu nunca tinha visto isso."
+   ],
+   [
+    "kaito",
+    "Não era medo, Varkun. Era dúvida."
+   ]
+  ],
+  "capitulo4": [
+   [
+    "narrador",
+    "CAPÍTULO 4 — O LÍDER DA ORDEM"
+   ],
+   [
+    "narrador",
+    "Quem comanda a Ordem da Cinza? O que acontece se o portão do céu se abrir? E de que lado Sairen vai ficar?"
+   ],
+   [
+    "narrador",
+    "Novas regiões, novos aliados e a verdade sobre o Núcleo. Em breve."
+   ]
+  ],
+  "varkun_idle": [
+   [
+    "varkun_m",
+    "O frio daqui não queima como as brasas. Mas me lembra que eu ainda estou vivo."
+   ]
+  ],
+  "sen_idle": [
+   [
+    "sen",
+    "Tenho poções e equipamentos de monge. Pode olhar, viajante."
+   ]
+  ],
+  "s6_start": [
+   [
+    "sen",
+    "Os cristais de gelo eterno guardam chakra puro. Traga quatro e eu faço um talismã para você."
+   ],
+   [
+    "kaito",
+    "Onde eu encontro?"
+   ],
+   [
+    "sen",
+    "A caverna a sudoeste está cheia deles. E cheia de outras coisas também. Cuidado."
+   ]
+  ],
+  "s6_end": [
+   [
+    "sen",
+    "Belos cristais. Aqui está: o Talismã de Gelo. Ele acalma o chakra em combate."
+   ]
+  ],
+  "s7_start": [
+   [
+    "varkun_m",
+    "Os monges não pescam mais no Lago Silencioso. Algo sobe do gelo à noite."
+   ],
+   [
+    "varkun_m",
+    "Vá ver. Eu iria, mas... ainda não consigo andar tão longe."
+   ]
+  ],
+  "s7_lago": [
+   [
+    "narrador",
+    "O gelo do lago estala. Formas pálidas emergem, com os olhos acesos de chakra roubado."
+   ],
+   [
+    "kaito",
+    "Espectros... criados pela Ordem com o chakra de quem morreu aqui."
+   ]
+  ],
+  "s7_end": [
+   [
+    "varkun_m",
+    "Espectros feitos de mortos. A Ordem não respeita nem o descanso de quem se foi."
+   ],
+   [
+    "varkun_m",
+    "Tome. Os monges me deram este manto quando me acharam. Você precisa mais dele do que eu."
    ]
   ]
  }

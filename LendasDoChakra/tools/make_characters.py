@@ -455,6 +455,19 @@ CAST = {
     'ignara': dict(hair='long', mask=True, robe=True, weapon='staff', head=0.95, scale=1.65, style='light',
                    colors=C(hair='#f4f0e8', outfit='#1e1218', outfit2='#ff6a2a', pants='#140c10', eye='#ffcf4a',
                             wood='#2a1a1a', skin='#e8cbb8', mask='#2a1218')),
+    # --- Capítulo 3: Picos de Shirayuki ---
+    # Espectro de Gelo: ninja pálido, máscara e lâminas de gelo
+    'espectro_gelo': dict(hair='spiky', mask=True, scarf=True, weapon='daggers', style='light',
+                          colors=C(hair='#cfe6ff', outfit='#2a3a5a', outfit2='#8fd8ff', scarf='#8fd8ff', eye='#bff0ff', skin='#d8e6f4')),
+    # Golem de Gelo: enorme, blindado, golpes lentos
+    'golem_gelo': dict(hair='helmet', mask=True, armor=True, weapon='axe', body=1.4, scale=1.35, head=0.85, style='heavy',
+                       colors=C(metal='#9cc8e8', outfit='#3a5a78', outfit2='#d8f4ff', horn='#e8f8ff', pants='#2a4058', blade='#e8f8ff', eye='#7ee8ff')),
+    # Sombra de Cinza: soldado de elite de Sairen
+    'sombra_cinza': dict(hair='hood', mask=True, weapon='katana', style='light',
+                         colors=C(hood='#181420', outfit='#221c2e', outfit2='#9a7aff', pants='#14101c', eye='#b9a3ff')),
+    # Monge Sen, guardião do mosteiro
+    'monge': dict(hair='bun', robe=True, weapon='staff', head=0.95, style='light',
+                  colors=C(hair='#2a2a30', outfit='#d8c8a8', outfit2='#8a3a2a', pants='#5a4a3a', skin='#e8c6a6')),
     # figura misteriosa do final do capítulo
     'sairen': dict(hair='hood', mask=True, robe=True, weapon=None, style='light',
                    colors=C(hood='#1a1526', outfit='#221b33', outfit2='#b9a3ff', pants='#15111f', eye='#b9a3ff')),

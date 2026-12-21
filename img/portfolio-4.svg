@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" font-family="Arial, Helvetica, sans-serif">
+  <rect width="600" height="600" fill="#1e1b4b"/>
+  <rect x="180" y="30" width="240" height="540" rx="28" fill="#6366f1"/>
+  <rect x="200" y="50" width="200" height="4" rx="2" fill="#fff" opacity=".7"/>
+  <text x="300" y="130" fill="#e0e7ff" font-size="14" letter-spacing="4" text-anchor="middle">SUA BARBEARIA</text>
+  <text x="300" y="210" fill="#fff" font-size="40" font-weight="700" text-anchor="middle">AGENDA</text>
+  <text x="300" y="255" fill="#fff" font-size="40" font-weight="700" text-anchor="middle">ABERTA</text>
+  <g font-size="17" fill="#fff" text-anchor="middle">
+    <rect x="210" y="300" width="180" height="40" rx="10" fill="#4338ca"/><text x="300" y="326">SEG a SEX · 9h–20h</text>
+    <rect x="210" y="352" width="180" height="40" rx="10" fill="#4338ca"/><text x="300" y="378">SÁBADO · 8h–18h</text>
+  </g>
+  <rect x="225" y="460" width="150" height="46" rx="23" fill="#fff"/>
+  <text x="300" y="489" fill="#312e81" font-size="16" font-weight="700" text-anchor="middle">RESERVE ↑</text>
+</svg>

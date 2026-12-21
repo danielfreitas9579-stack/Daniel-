@@ -1,0 +1,205 @@
+/* =========================================================
+   NEXO DESIGN — Estilos do site
+   Dica: para mudar as cores do site inteiro, altere só as
+   variáveis abaixo (seção "CORES DA MARCA").
+   ========================================================= */
+
+/* ---------- CORES DA MARCA ---------- */
+:root {
+  --preto-azulado: #0b1020;   /* fundo principal */
+  --preto-azulado-2: #121a2f; /* fundo das seções escuras e cards */
+  --borda: #222c47;           /* linhas e bordas */
+  --indigo: #6366f1;          /* cor de destaque */
+  --indigo-escuro: #4f46e5;   /* destaque ao passar o mouse */
+  --branco: #ffffff;
+  --cinza: #a3acc2;           /* textos secundários */
+
+  --fonte-titulo: "Space Grotesk", system-ui, sans-serif;
+  --fonte-texto: "Inter", system-ui, sans-serif;
+  --raio: 14px;               /* arredondamento dos cantos */
+}
+
+/* ---------- BASE ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  font-family: var(--fonte-texto);
+  background: var(--preto-azulado);
+  color: var(--branco);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3 { font-family: var(--fonte-titulo); line-height: 1.15; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin-bottom: 1rem; }
+h3 { font-size: 1.2rem; margin-bottom: .5rem; }
+
+.container { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+.tag {
+  display: inline-block;
+  color: var(--indigo);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  margin-bottom: .8rem;
+}
+
+.highlight { color: var(--indigo); }
+
+/* ---------- BOTÕES ---------- */
+.btn {
+  display: inline-block;
+  background: var(--indigo);
+  color: var(--branco);
+  padding: .9rem 1.6rem;
+  border-radius: 999px;
+  border: 2px solid var(--indigo);
+  font-weight: 600;
+  text-align: center;
+  transition: background .2s, transform .2s;
+}
+.btn:hover { background: var(--indigo-escuro); border-color: var(--indigo-escuro); transform: translateY(-2px); }
+.btn--outline { background: transparent; border-color: var(--borda); }
+.btn--outline:hover { background: var(--preto-azulado-2); border-color: var(--indigo); }
+.btn--small { padding: .5rem 1.1rem; font-size: .9rem; }
+.btn--big { padding: 1.1rem 2.4rem; font-size: 1.1rem; }
+
+/* ---------- CABEÇALHO ---------- */
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  background: rgba(11, 16, 32, .85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--borda);
+}
+.header__inner { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+
+.logo { display: flex; align-items: center; gap: .6rem; font-family: var(--fonte-titulo); font-size: 1.15rem; letter-spacing: .05em; }
+.logo strong { color: var(--indigo); }
+
+.nav { display: flex; align-items: center; gap: 2rem; }
+.nav a:not(.btn) { color: var(--cinza); font-size: .95rem; transition: color .2s; }
+.nav a:not(.btn):hover { color: var(--branco); }
+
+/* Botão "hambúrguer" (só aparece no celular) */
+.menu-toggle { display: none; background: none; border: 0; cursor: pointer; padding: .5rem; }
+.menu-toggle span { display: block; width: 24px; height: 2px; background: var(--branco); margin: 5px 0; transition: .3s; }
+
+/* ---------- HERO (página inicial) ---------- */
+.hero { padding: 140px 0 80px; background: radial-gradient(circle at 80% 20%, rgba(99, 102, 241, .18), transparent 50%); }
+.hero__inner { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; }
+.lead { color: var(--cinza); font-size: 1.1rem; margin: 1.5rem 0 2rem; max-width: 520px; }
+.hero__buttons { display: flex; flex-wrap: wrap; gap: 1rem; }
+.hero__image img { margin-inline: auto; max-height: 520px; }
+
+/* ---------- SEÇÕES ---------- */
+.section { padding: 100px 0; }
+.section--dark { background: var(--preto-azulado-2); }
+.section__head { text-align: center; max-width: 620px; margin: 0 auto 3.5rem; }
+.section__head p:last-child { color: var(--cinza); }
+
+/* A Marca */
+.about { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem; }
+.about p { color: var(--cinza); margin-bottom: 1rem; }
+.about strong { color: var(--branco); }
+.values { list-style: none; margin-top: 2rem; display: grid; gap: .8rem; }
+.values li { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; border: 1px solid var(--borda); border-radius: var(--raio); }
+.values span { color: var(--indigo); font-family: var(--fonte-titulo); font-weight: 700; }
+
+/* Artes (cards) */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.card { background: var(--preto-azulado); border: 1px solid var(--borda); border-radius: var(--raio); padding: 2rem; transition: border-color .2s, transform .2s; }
+.card:hover { border-color: var(--indigo); transform: translateY(-4px); }
+.card p { color: var(--cinza); font-size: .95rem; }
+.card__icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: rgba(99, 102, 241, .15); color: var(--indigo); font-size: 1.3rem; margin-bottom: 1.2rem; }
+
+/* Portfólio: 2 trabalhos na 1ª linha e 3 na 2ª */
+.portfolio { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.5rem; }
+.portfolio__item { grid-column: span 2; border-radius: var(--raio); overflow: hidden; border: 1px solid var(--borda); background: var(--preto-azulado-2); transition: border-color .2s, transform .2s; }
+.portfolio__item--big { grid-column: span 3; }
+.portfolio__item:hover { border-color: var(--indigo); transform: translateY(-4px); }
+.portfolio__item img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.portfolio__item figcaption { padding: 1rem 1.2rem; display: flex; flex-direction: column; }
+.portfolio__item figcaption span { color: var(--cinza); font-size: .85rem; }
+
+/* Preços */
+.prices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; align-items: stretch; }
+.price { position: relative; display: flex; flex-direction: column; background: var(--preto-azulado); border: 1px solid var(--borda); border-radius: var(--raio); padding: 2rem 1.6rem; }
+.price--featured { border-color: var(--indigo); box-shadow: 0 0 0 1px var(--indigo), 0 20px 50px rgba(99, 102, 241, .2); }
+.price__badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--indigo); font-size: .75rem; font-weight: 600; padding: .3rem .9rem; border-radius: 999px; white-space: nowrap; }
+.price__value { font-family: var(--fonte-titulo); font-size: 2rem; font-weight: 700; margin: .5rem 0 1.5rem; }
+.price__value small { display: block; font-family: var(--fonte-texto); font-size: .8rem; font-weight: 400; color: var(--cinza); }
+.price ul { list-style: none; margin-bottom: 2rem; flex: 1; }
+.price li { color: var(--cinza); padding: .45rem 0; border-bottom: 1px solid var(--borda); font-size: .95rem; }
+.price li::before { content: "✓ "; color: var(--indigo); font-weight: 700; }
+
+/* Contato */
+.contact { text-align: center; background: radial-gradient(circle at 50% 100%, rgba(99, 102, 241, .25), transparent 60%); }
+.contact__inner { max-width: 680px; }
+.contact p { color: var(--cinza); margin-bottom: 2rem; }
+
+/* Rodapé */
+.footer { border-top: 1px solid var(--borda); padding: 2rem 0; color: var(--cinza); font-size: .9rem; }
+.footer__inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.footer strong { color: var(--indigo); }
+
+/* Botão flutuante do WhatsApp */
+.whatsapp-float {
+  position: fixed; right: 20px; bottom: 20px; z-index: 99;
+  width: 58px; height: 58px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #25d366; color: var(--branco);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .35);
+  transition: transform .2s;
+}
+.whatsapp-float:hover { transform: scale(1.08); }
+
+/* =========================================================
+   CELULAR E TABLET (telas menores)
+   ========================================================= */
+@media (max-width: 960px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .portfolio { grid-template-columns: repeat(2, 1fr); }
+  .portfolio__item, .portfolio__item--big { grid-column: auto; }
+  .prices { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 760px) {
+  .section { padding: 70px 0; }
+
+  /* Menu do celular */
+  .menu-toggle { display: block; }
+  .nav {
+    position: absolute; top: 70px; left: 0; right: 0;
+    flex-direction: column; gap: 1.2rem;
+    padding: 2rem 1.25rem;
+    background: var(--preto-azulado);
+    border-bottom: 1px solid var(--borda);
+    transform: translateY(-120%);
+    opacity: 0; pointer-events: none;
+    transition: transform .3s, opacity .3s;
+  }
+  .nav.is-open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .hero { padding-top: 110px; }
+  .hero__inner, .about { grid-template-columns: 1fr; }
+  .hero__image { order: -1; }
+  .hero__image img { max-height: 340px; }
+
+  .cards, .portfolio, .prices { grid-template-columns: 1fr; }
+  .whatsapp-float { width: 52px; height: 52px; right: 14px; bottom: 14px; }
+  .prices { gap: 2rem; }
+  .footer__inner { flex-direction: column; text-align: center; }
+}

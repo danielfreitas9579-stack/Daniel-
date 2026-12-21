@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" font-family="Arial, Helvetica, sans-serif">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient></defs>
+  <rect width="800" height="800" fill="url(#g)"/>
+  <circle cx="620" cy="200" r="220" fill="#6366f1" opacity=".18"/>
+  <circle cx="620" cy="200" r="140" fill="#6366f1" opacity=".25"/>
+  <text x="80" y="140" fill="#a5b4fc" font-size="22" letter-spacing="8">SUA BARBEARIA</text>
+  <text x="80" y="300" fill="#fff" font-size="110" font-weight="700">PROMO</text>
+  <text x="80" y="410" fill="#6366f1" font-size="110" font-weight="700">DE TERÇA</text>
+  <rect x="80" y="460" width="160" height="6" fill="#fff"/>
+  <text x="80" y="540" fill="#e0e7ff" font-size="32">Corte + barba com preço especial</text>
+  <rect x="80" y="610" width="280" height="80" rx="40" fill="#6366f1"/>
+  <text x="220" y="662" fill="#fff" font-size="28" font-weight="700" text-anchor="middle">AGENDE AGORA</text>
+  <text x="720" y="760" fill="#a3acc2" font-size="16" text-anchor="end">arte demonstrativa</text>
+</svg>

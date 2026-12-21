@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" font-family="Arial, Helvetica, sans-serif">
+  <rect width="600" height="600" fill="#e5e7eb"/>
+  <g transform="rotate(-8 300 230)">
+    <rect x="110" y="120" width="380" height="220" rx="14" fill="#0b1020"/>
+    <circle cx="200" cy="230" r="50" fill="none" stroke="#6366f1" stroke-width="4"/>
+    <text x="200" y="240" fill="#fff" font-size="26" font-weight="700" text-anchor="middle">SB</text>
+    <text x="280" y="220" fill="#fff" font-size="24" font-weight="700">SUA BARBEARIA</text>
+    <text x="280" y="250" fill="#a5b4fc" font-size="14" letter-spacing="3">BARBER SHOP</text>
+  </g>
+  <g transform="rotate(5 300 420)">
+    <rect x="110" y="320" width="380" height="220" rx="14" fill="#fff" stroke="#d1d5db"/>
+    <rect x="110" y="320" width="12" height="220" fill="#6366f1"/>
+    <text x="160" y="390" fill="#0b1020" font-size="22" font-weight="700">Seu Nome</text>
+    <text x="160" y="415" fill="#6366f1" font-size="14">Barbeiro</text>
+    <g fill="#4b5563" font-size="14"><text x="160" y="460">(00) 00000-0000</text><text x="160" y="485">@suabarbearia</text><text x="160" y="510">Rua Exemplo, 000</text></g>
+  </g>
+</svg>

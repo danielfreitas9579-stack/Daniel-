@@ -5,7 +5,7 @@
 /* ---------- CONFIGURAÇÃO DO WHATSAPP ----------
    Troque pelo SEU número: código do país (55) + DDD + número,
    só números, sem espaços ou traços. Exemplo: 5511987654321 */
-const WHATSAPP_NUMERO = "5500000000000";
+const WHATSAPP_NUMERO = "5527997944659";
 const WHATSAPP_MENSAGEM_PADRAO = "Olá! Vim pelo site da NEXO DESIGN e quero um orçamento.";
 
 /* Coloca o link do WhatsApp em todos os botões com a classe "js-whatsapp".

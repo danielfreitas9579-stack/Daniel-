@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif">
+  <defs><radialGradient id="r" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#7028FF"/><stop offset="1" stop-color="#1a0a3d"/></radialGradient></defs>
+  <rect width="800" height="600" fill="url(#r)"/>
+  <g fill="#fff" opacity=".05" font-size="160" font-weight="900"><text x="-20" y="160">SMASH</text><text x="200" y="560">SMASH</text></g>
+  <text x="400" y="110" fill="#fff" font-size="64" font-weight="900" text-anchor="middle" stroke="#090909" stroke-width="3" paint-order="stroke">SMASH DA CASA</text>
+  <g transform="translate(400 330)">
+    <path d="M-170 -10 a170 120 0 0 1 340 0 z" fill="#f2a541"/>
+    <g fill="#fff6d5"><ellipse cx="-80" cy="-70" rx="7" ry="4"/><ellipse cx="-20" cy="-95" rx="7" ry="4"/><ellipse cx="50" cy="-80" rx="7" ry="4"/><ellipse cx="100" cy="-50" rx="7" ry="4"/><ellipse cx="-120" cy="-35" rx="7" ry="4"/><ellipse cx="10" cy="-50" rx="7" ry="4"/></g>
+    <path d="M-185 0 q20 22 40 0 q20 22 40 0 q20 22 40 0 q20 22 40 0 q20 22 40 0 q20 22 40 0 q20 22 40 0 q20 22 40 0 q20 22 40 0 v12 h-370 z" fill="#5fbf3a"/>
+    <rect x="-180" y="12" width="360" height="22" fill="#ffc832"/>
+    <rect x="-175" y="30" width="350" height="44" rx="20" fill="#5a2f1c"/>
+    <rect x="-160" y="72" width="320" height="16" fill="#d93a3a"/>
+    <path d="M-165 88 h330 a30 30 0 0 1 -30 50 h-270 a30 30 0 0 1 -30 -50z" fill="#e89a3a"/>
+  </g>
+  <rect x="300" y="505" width="200" height="54" rx="27" fill="#fff"/>
+  <text x="400" y="539" fill="#7028FF" font-size="20" font-weight="800" text-anchor="middle">PEÇA AGORA</text>
+  <circle cx="650" cy="190" r="58" fill="#090909"/><text x="650" y="185" fill="#A78BFA" font-size="16" font-weight="700" text-anchor="middle">COMBO</text><text x="650" y="210" fill="#fff" font-size="18" font-weight="700" text-anchor="middle">+ FRITAS</text>
+</svg>

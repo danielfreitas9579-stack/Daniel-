@@ -13,6 +13,7 @@ Daniel-/
 ├── js/
 │   └── main.js       → o comportamento (menu do celular e link do WhatsApp)
 └── img/              → imagens (logo, favicon e artes demonstrativas)
+    └── projetos/     → as 6 artes conceituais do portfólio
 ```
 
 Pense em uma casa:
@@ -26,17 +27,25 @@ Pense em uma casa:
 |---|---|---|
 | Página inicial | `#inicio` | Título, frase de apresentação e botões |
 | A Marca | `#marca` | Apresentação da NEXO DESIGN |
-| Artes | `#artes` | Tipos de arte para barbearias |
-| Portfólio | `#portfolio` | 5 trabalhos demonstrativos |
-| Serviços | `#servicos` | Pacotes e preços iniciais |
+| Portfólio | `#portfolio` | 6 projetos conceituais com filtros por categoria |
+| Serviços | `#artes` | Serviços oferecidos |
+| Como funciona | `#etapas` | As 5 etapas de trabalho e o botão de orçamento |
+| Preços | `#servicos` | Pacotes e preços iniciais |
 | Contato | `#contato` | Botão do WhatsApp |
+
+### Como adicionar um projeto ao portfólio
+
+1. Coloque a imagem na pasta `img/projetos/` (de preferência no formato 4:3, como 1200×900).
+2. No `index.html`, copie um bloco `<article class="project" ...>` inteiro e troque a imagem, o título e a descrição.
+3. Em `data-category`, use uma destas categorias: `barbearias`, `restaurantes`, `lojas`, `beleza`, `identidade-visual` ou `web-design`.
+4. Se for um trabalho **real** de cliente (com autorização), apague o selo "Projeto conceitual" daquele cartão.
 
 ## O que você precisa trocar
 
 1. **Seu número de WhatsApp:** em `js/main.js`, linha `const WHATSAPP_NUMERO = "5500000000000";`.
    Use 55 + DDD + número, só os números. Exemplo: `5511987654321`.
 2. **Preços:** em `index.html`, procure por `R$` e ajuste os valores.
-3. **Cores (opcional):** em `css/style.css`, no bloco `CORES DA MARCA` no topo.
+3. **Cores (opcional):** em `css/style.css`, no bloco `CORES DA MARCA` no topo (preto #090909, roxo #7028FF e roxo claro #A78BFA).
 4. **Imagens:** quando tiver trabalhos reais, coloque as imagens na pasta `img/`
    com o mesmo nome (`portfolio-1.png`, por exemplo) e troque o nome no `index.html`.
 

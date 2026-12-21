@@ -32,9 +32,10 @@
 
       <nav class="nav">
         <a href="#marca">A Marca</a>
-        <a href="#artes">Artes</a>
         <a href="#portfolio">Portfólio</a>
-        <a href="#servicos">Serviços</a>
+        <a href="#artes">Serviços</a>
+        <a href="#etapas">Como funciona</a>
+        <a href="#servicos">Preços</a>
         <a href="#contato" class="btn btn--small">Contato</a>
       </nav>
     </div>
@@ -65,7 +66,7 @@
 
     <!-- ===================== 6. APRESENTAÇÃO DA MARCA ===================== -->
     <section class="section" id="marca">
-      <div class="container about">
+      <div class="container about reveal">
         <div>
           <p class="tag">A Marca</p>
           <h2>O que é a NEXO DESIGN</h2>
@@ -76,100 +77,197 @@
             ao cliente certo por meio de um visual profissional, moderno e consistente.
           </p>
           <p>
-            Somos uma agência focada em um único nicho: <strong>barbearias</strong>. Isso nos permite
-            entender a linguagem, o público e o que realmente funciona para o seu negócio.
+            Nossa especialidade são as <strong>barbearias</strong>, e também criamos para restaurantes,
+            lojas e negócios de beleza. Entendemos a linguagem e o público de cada segmento.
           </p>
           <ul class="values">
             <li><span>01</span> Design limpo e profissional</li>
             <li><span>02</span> Entrega rápida e organizada</li>
-            <li><span>03</span> Foco total em barbearias</li>
+            <li><span>03</span> Especialistas em barbearias</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- ===================== 2. ARTES PARA BARBEARIAS ===================== -->
-    <section class="section section--dark" id="artes">
+    <!-- ===================== PORTFÓLIO (6 projetos conceituais) ===================== -->
+    <section class="section section--dark" id="portfolio">
       <div class="container">
-        <div class="section__head">
-          <p class="tag">Artes para barbearias</p>
-          <h2>Tudo o que sua barbearia precisa</h2>
-          <p>Artes criadas para chamar atenção no Instagram, no WhatsApp e na fachada.</p>
+        <div class="section__head reveal">
+          <p class="tag">Portfólio</p>
+          <h2>Projetos conceituais</h2>
+          <p>Trabalhos criados pela NEXO DESIGN para mostrar nosso estilo em diferentes segmentos.</p>
+        </div>
+
+        <!-- Botões de filtro por categoria -->
+        <div class="filters reveal" role="group" aria-label="Filtrar projetos por categoria">
+          <button class="filter is-active" data-filter="todos">Todos</button>
+          <button class="filter" data-filter="barbearias">Barbearias</button>
+          <button class="filter" data-filter="restaurantes">Restaurantes</button>
+          <button class="filter" data-filter="lojas">Lojas</button>
+          <button class="filter" data-filter="beleza">Beleza</button>
+          <button class="filter" data-filter="identidade-visual">Identidade Visual</button>
+          <button class="filter" data-filter="web-design">Web Design</button>
+        </div>
+
+        <!-- Galeria em cartões -->
+        <div class="projects">
+          <article class="project reveal" data-category="barbearias">
+            <div class="project__img">
+              <img src="img/projetos/barbearia.svg" alt="Barbearia Conceito: Post de agenda e campanha para Instagram, com foco em cortes modernos." width="800" height="600">
+            </div>
+            <div class="project__body">
+              <div class="project__meta"><span class="project__cat">Barbearias</span><span class="project__badge">Projeto conceitual</span></div>
+              <h3>Barbearia Conceito</h3>
+              <p>Post de agenda e campanha para Instagram, com foco em cortes modernos.</p>
+            </div>
+          </article>
+          <article class="project reveal" data-category="restaurantes">
+            <div class="project__img">
+              <img src="img/projetos/restaurante.svg" alt="Hamburgueria Conceito: Post de cardápio com produto em destaque e chamada para pedido." width="800" height="600">
+            </div>
+            <div class="project__body">
+              <div class="project__meta"><span class="project__cat">Restaurantes</span><span class="project__badge">Projeto conceitual</span></div>
+              <h3>Hamburgueria Conceito</h3>
+              <p>Post de cardápio com produto em destaque e chamada para pedido.</p>
+            </div>
+          </article>
+          <article class="project reveal" data-category="lojas">
+            <div class="project__img">
+              <img src="img/projetos/loja.svg" alt="Loja de Moda Conceito: Campanha de promoção para lançamento de coleção." width="800" height="600">
+            </div>
+            <div class="project__body">
+              <div class="project__meta"><span class="project__cat">Lojas</span><span class="project__badge">Projeto conceitual</span></div>
+              <h3>Loja de Moda Conceito</h3>
+              <p>Campanha de promoção para lançamento de coleção.</p>
+            </div>
+          </article>
+          <article class="project reveal" data-category="beleza">
+            <div class="project__img">
+              <img src="img/projetos/beleza.svg" alt="Estúdio de Beleza Conceito: Arte de promoção para tratamento facial, em tons suaves." width="800" height="600">
+            </div>
+            <div class="project__body">
+              <div class="project__meta"><span class="project__cat">Beleza</span><span class="project__badge">Projeto conceitual</span></div>
+              <h3>Estúdio de Beleza Conceito</h3>
+              <p>Arte de promoção para tratamento facial, em tons suaves.</p>
+            </div>
+          </article>
+          <article class="project reveal" data-category="identidade-visual">
+            <div class="project__img">
+              <img src="img/projetos/identidade.svg" alt="Manual de Marca Conceito: Logotipo, paleta de cores e tipografia organizados em um manual." width="800" height="600">
+            </div>
+            <div class="project__body">
+              <div class="project__meta"><span class="project__cat">Identidade Visual</span><span class="project__badge">Projeto conceitual</span></div>
+              <h3>Manual de Marca Conceito</h3>
+              <p>Logotipo, paleta de cores e tipografia organizados em um manual.</p>
+            </div>
+          </article>
+          <article class="project reveal" data-category="web-design">
+            <div class="project__img">
+              <img src="img/projetos/web.svg" alt="Site Conceito: Site de portfólio para computador e celular, com layout escuro." width="800" height="600">
+            </div>
+            <div class="project__body">
+              <div class="project__meta"><span class="project__cat">Web Design</span><span class="project__badge">Projeto conceitual</span></div>
+              <h3>Site Conceito</h3>
+              <p>Site de portfólio para computador e celular, com layout escuro.</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="note">Todos os projetos acima são <strong>conceituais</strong>: marcas fictícias, criadas apenas para demonstração. Não representam clientes reais.</p>
+      </div>
+    </section>
+
+    <!-- ===================== SERVIÇOS OFERECIDOS ===================== -->
+    <section class="section" id="artes">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="tag">Serviços</p>
+          <h2>O que a NEXO DESIGN faz</h2>
+          <p>Especialistas em barbearias, também atendemos restaurantes, lojas e negócios de beleza.</p>
         </div>
 
         <div class="cards">
-          <article class="card">
-            <div class="card__icon">✦</div>
-            <h3>Posts para Instagram</h3>
-            <p>Promoções, novidades, cortes da semana e datas especiais.</p>
+          <article class="card reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m20 15-5-5-9 10"/></svg></div>
+            <h3>Posts e stories</h3>
+            <p>Artes para Instagram e WhatsApp: promoções, novidades e datas especiais.</p>
           </article>
-          <article class="card">
-            <div class="card__icon">▣</div>
-            <h3>Stories</h3>
-            <p>Artes verticais para divulgar horários, combos e agenda.</p>
-          </article>
-          <article class="card">
-            <div class="card__icon">☰</div>
-            <h3>Tabela de preços</h3>
-            <p>Lista de serviços bonita e fácil de ler, para tela ou impressão.</p>
-          </article>
-          <article class="card">
-            <div class="card__icon">◆</div>
+          <article class="card reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg></div>
             <h3>Logotipo</h3>
-            <p>Uma marca marcante que representa o estilo da sua barbearia.</p>
+            <p>Uma marca marcante, pensada para o seu público e o seu estilo.</p>
           </article>
-          <article class="card">
-            <div class="card__icon">▤</div>
-            <h3>Cartão de visita</h3>
-            <p>Cartões digitais e para impressão com seus contatos.</p>
-          </article>
-          <article class="card">
-            <div class="card__icon">◎</div>
+          <article class="card reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><circle cx="16" cy="8" r="4"/><circle cx="12" cy="16" r="4"/></svg></div>
             <h3>Identidade visual</h3>
-            <p>Cores, fontes e padrões para tudo ter a mesma cara.</p>
+            <p>Logo, cores, fontes e manual de marca para tudo ter a mesma cara.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+            <h3>Web design</h3>
+            <p>Sites simples, rápidos e bonitos, adaptados para o celular.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div>
+            <h3>Cardápios e tabelas de preços</h3>
+            <p>Listas de serviços e produtos fáceis de ler, para tela ou impressão.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h6M7 14h4"/></svg></div>
+            <h3>Impressos</h3>
+            <p>Cartões de visita, flyers e banners com acabamento profissional.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===================== 3. PORTFÓLIO (5 trabalhos demonstrativos) ===================== -->
-    <section class="section" id="portfolio">
+    <!-- ===================== ETAPAS DE TRABALHO ===================== -->
+    <section class="section section--dark" id="etapas">
       <div class="container">
-        <div class="section__head">
-          <p class="tag">Portfólio</p>
-          <h2>Trabalhos demonstrativos</h2>
-          <p>Exemplos criados para mostrar nosso estilo. As marcas abaixo são fictícias.</p>
+        <div class="section__head reveal">
+          <p class="tag">Como funciona</p>
+          <h2>Do primeiro contato à entrega</h2>
+          <p>Um processo simples e transparente, sem surpresas.</p>
         </div>
 
-        <div class="portfolio">
-          <figure class="portfolio__item portfolio__item--big">
-            <img src="img/portfolio-1.svg" alt="Post de promoção para barbearia fictícia">
-            <figcaption><strong>Post de promoção</strong><span>Instagram · Feed</span></figcaption>
-          </figure>
-          <figure class="portfolio__item portfolio__item--big">
-            <img src="img/portfolio-2.svg" alt="Logotipo de barbearia fictícia">
-            <figcaption><strong>Logotipo</strong><span>Identidade visual</span></figcaption>
-          </figure>
-          <figure class="portfolio__item">
-            <img src="img/portfolio-3.svg" alt="Tabela de preços de barbearia">
-            <figcaption><strong>Tabela de preços</strong><span>Impressão e digital</span></figcaption>
-          </figure>
-          <figure class="portfolio__item">
-            <img src="img/portfolio-4.svg" alt="Story de agenda para barbearia">
-            <figcaption><strong>Story de agenda</strong><span>Instagram · Stories</span></figcaption>
-          </figure>
-          <figure class="portfolio__item">
-            <img src="img/portfolio-5.svg" alt="Cartão de visita de barbearia">
-            <figcaption><strong>Cartão de visita</strong><span>Impressão</span></figcaption>
-          </figure>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num">1</span>
+            <h3>Conversa</h3>
+            <p>Você chama no WhatsApp e conta sobre o seu negócio e o que precisa.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">2</span>
+            <h3>Orçamento</h3>
+            <p>Enviamos a proposta com valor, prazo e o que está incluído.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">3</span>
+            <h3>Criação</h3>
+            <p>Desenvolvemos as artes seguindo o estilo e o público da sua marca.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">4</span>
+            <h3>Ajustes</h3>
+            <p>Você avalia e pede ajustes dentro do que foi combinado.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">5</span>
+            <h3>Entrega</h3>
+            <p>Você recebe os arquivos finais, prontos para postar ou imprimir.</p>
+          </li>
+        </ol>
+
+        <div class="steps__cta reveal">
+          <a href="#contato" class="btn btn--big js-whatsapp" data-msg="Olá! Quero fazer um orçamento com a NEXO DESIGN.">Pedir orçamento no WhatsApp</a>
         </div>
       </div>
     </section>
 
     <!-- ===================== 4. SERVIÇOS E PREÇOS ===================== -->
-    <section class="section section--dark" id="servicos">
+    <section class="section" id="servicos">
       <div class="container">
-        <div class="section__head">
+        <div class="section__head reveal">
           <p class="tag">Serviços e preços</p>
           <h2>Preços iniciais</h2>
           <p>Valores de referência. O orçamento final depende do que você precisa.</p>

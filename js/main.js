@@ -36,3 +36,43 @@ menu.querySelectorAll("a").forEach((link) => {
 
 /* ---------- ANO AUTOMÁTICO NO RODAPÉ ---------- */
 document.getElementById("ano").textContent = new Date().getFullYear();
+
+/* ---------- FILTROS DO PORTFÓLIO ----------
+   Cada botão tem um data-filter e cada projeto um data-category.
+   Ao clicar, mostra só os projetos daquela categoria. */
+const filtros = document.querySelectorAll(".filter");
+const projetos = document.querySelectorAll(".project");
+
+filtros.forEach((filtro) => {
+  filtro.addEventListener("click", () => {
+    filtros.forEach((f) => f.classList.remove("is-active"));
+    filtro.classList.add("is-active");
+
+    const categoria = filtro.dataset.filter;
+    projetos.forEach((projeto) => {
+      const mostrar = categoria === "todos" || projeto.dataset.category === categoria;
+      projeto.classList.toggle("is-hidden", !mostrar);
+      if (mostrar) projeto.classList.add("is-visible");
+    });
+  });
+});
+
+/* ---------- ANIMAÇÕES AO ROLAR A PÁGINA ----------
+   Os elementos com a classe "reveal" aparecem suavemente
+   quando entram na tela. */
+document.documentElement.classList.add("js");
+
+if ("IntersectionObserver" in window) {
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add("is-visible");
+        observador.unobserve(entrada.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach((el) => observador.observe(el));
+} else {
+  document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif">
+  <rect width="800" height="600" fill="#7028FF"/>
+  <ellipse cx="420" cy="520" rx="330" ry="30" fill="#000" opacity=".25"/>
+  <g transform="translate(130 110)">
+    <rect width="560" height="350" rx="18" fill="#111" stroke="#2b2b2b" stroke-width="4"/>
+    <rect x="16" y="16" width="528" height="318" rx="6" fill="#090909"/>
+    <text x="36" y="48" fill="#fff" font-size="13" font-weight="700">ESTÚDIO</text>
+    <g fill="#888" font-size="10"><text x="330" y="48">Início</text><text x="375" y="48">Sobre</text><text x="420" y="48">Trabalhos</text></g>
+    <rect x="474" y="34" width="56" height="20" rx="10" fill="#222"/>
+    <text x="36" y="105" fill="#fff" font-size="30">ESTÚDIO CONCEITO</text>
+    <text x="360" y="100" fill="#fff" font-size="20">VAMOS</text><rect x="430" y="84" width="50" height="22" rx="11" fill="#7028FF"/>
+    <text x="360" y="128" fill="#fff" font-size="20">TRABALHAR JUNTOS</text>
+    <rect x="36" y="150" width="130" height="170" rx="6" fill="#f2b25a"/>
+    <circle cx="101" cy="215" r="34" fill="#3a2614"/>
+    <rect x="176" y="150" width="150" height="170" rx="6" fill="#d9481e"/>
+    <circle cx="251" cy="210" r="38" fill="#1a1a1a"/><rect x="215" y="250" width="72" height="70" rx="30" fill="#1a1a1a"/>
+    <rect x="336" y="150" width="90" height="80" rx="6" fill="#bcd7f0"/>
+    <rect x="336" y="240" width="90" height="80" rx="6" fill="#2f5fa8"/>
+    <rect x="436" y="150" width="94" height="170" rx="6" fill="#A78BFA"/>
+  </g>
+  <path d="M100 460 h620 l30 22 h-680z" fill="#c9c9cf"/>
+  <g transform="translate(60 150)">
+    <rect width="140" height="280" rx="20" fill="#111" stroke="#2b2b2b" stroke-width="4"/>
+    <rect x="10" y="12" width="120" height="256" rx="12" fill="#090909"/>
+    <text x="22" y="50" fill="#fff" font-size="13">ESTÚDIO</text>
+    <text x="22" y="70" fill="#fff" font-size="13">CONCEITO</text>
+    <rect x="22" y="85" width="34" height="14" rx="7" fill="#7028FF"/>
+    <rect x="22" y="115" width="46" height="60" rx="4" fill="#f2b25a"/><rect x="72" y="115" width="46" height="60" rx="4" fill="#d9481e"/>
+    <rect x="22" y="180" width="96" height="50" rx="4" fill="#A78BFA"/>
+  </g>
+</svg>

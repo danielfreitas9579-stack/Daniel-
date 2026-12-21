@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7028FF"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs>
+  <rect width="800" height="600" fill="#090909"/>
+  <rect x="30" y="30" width="360" height="260" rx="8" fill="#151515"/>
+  <rect x="410" y="30" width="360" height="260" rx="8" fill="#151515"/>
+  <rect x="30" y="310" width="360" height="260" rx="8" fill="#151515"/>
+  <rect x="410" y="310" width="360" height="260" rx="8" fill="#151515"/>
+  <rect x="290" y="30" width="100" height="16" fill="url(#g)"/>
+  <text x="55" y="75" fill="#A78BFA" font-size="12" letter-spacing="4">MANUAL DE MARCA</text>
+  <text x="55" y="175" fill="#fff" font-size="44" font-weight="300">Marca</text>
+  <text x="55" y="225" fill="url(#g)" font-size="44" font-weight="300">Conceito</text>
+  <g transform="translate(450 110)"><circle cx="30" cy="45" r="30" fill="#7028FF"/><circle cx="62" cy="45" r="30" fill="none" stroke="#fff" stroke-width="8"/><text x="112" y="60" fill="#fff" font-size="38" font-weight="700">CONCEITO</text></g>
+  <text x="435" y="270" fill="#777" font-size="11" letter-spacing="3">LOGO COMPLETO</text>
+  <text x="70" y="480" fill="url(#g)" font-size="150" font-weight="700">Aa</text>
+  <g fill="#ccc" font-size="13"><text x="260" y="400">Títulos · Bold</text><text x="260" y="425">Subtítulos · Medium</text><text x="260" y="450">Texto · Regular</text></g>
+  <text x="55" y="545" fill="#777" font-size="11" letter-spacing="3">TIPOGRAFIA</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="440" y="345" width="95" height="50" fill="#7028FF"/><text x="487" y="375" fill="#fff">#7028FF</text>
+    <rect x="545" y="345" width="95" height="50" fill="#A78BFA"/><text x="592" y="375" fill="#090909">#A78BFA</text>
+    <rect x="650" y="345" width="95" height="50" fill="#E6F88B"/><text x="697" y="375" fill="#090909">#E6F88B</text>
+    <rect x="440" y="405" width="95" height="50" fill="#fff"/><text x="487" y="435" fill="#090909">#FFFFFF</text>
+    <rect x="545" y="405" width="95" height="50" fill="#3b3b44"/><text x="592" y="435" fill="#fff">#3B3B44</text>
+    <rect x="650" y="405" width="95" height="50" fill="#090909" stroke="#333"/><text x="697" y="435" fill="#fff">#090909</text>
+  </g>
+  <text x="435" y="545" fill="#777" font-size="11" letter-spacing="3">PALETA DE CORES</text>
+</svg>

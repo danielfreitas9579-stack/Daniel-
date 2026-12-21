@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif">
+  <rect width="800" height="600" fill="#151515"/>
+  <text x="400" y="70" fill="#fff" font-size="20" font-style="italic" text-anchor="middle">Estúdio de Beleza Conceito</text>
+  <text x="400" y="125" fill="#fff" font-size="40" letter-spacing="3" text-anchor="middle">TRATAMENTO FACIAL</text>
+  <rect x="150" y="160" width="500" height="340" rx="40" fill="#ece8f7"/>
+  <path d="M150 160 h500 v120 q-250 60 -500 0z" fill="#ddd5f2"/>
+  <g transform="translate(250 230)">
+    <rect x="0" y="40" width="110" height="200" rx="18" fill="#6b1d3a"/>
+    <rect x="0" y="100" width="110" height="110" fill="#fff"/>
+    <rect x="30" y="10" width="50" height="34" rx="6" fill="#fff"/>
+    <ellipse cx="55" cy="6" rx="26" ry="20" fill="#f1f1f1"/>
+    <text x="55" y="160" fill="#7028FF" font-size="16" font-weight="700" text-anchor="middle">SÉRUM</text>
+  </g>
+  <g transform="translate(400 260)">
+    <rect x="0" y="40" width="90" height="170" rx="16" fill="#4a2a12"/>
+    <rect x="0" y="90" width="90" height="90" fill="#fff"/>
+    <rect x="25" y="14" width="40" height="30" rx="6" fill="#fff"/>
+    <ellipse cx="45" cy="10" rx="20" ry="16" fill="#f1f1f1"/>
+  </g>
+  <g transform="translate(510 360)"><rect width="110" height="70" rx="10" fill="#d9d4cc"/><rect y="-22" width="110" height="26" rx="8" fill="#b58a5a"/></g>
+  <circle cx="160" cy="490" r="80" fill="#A78BFA"/>
+  <text x="160" y="505" fill="#090909" font-size="42" font-family="Georgia, serif" text-anchor="middle">-50%</text>
+  <rect x="320" y="520" width="320" height="46" rx="14" fill="#A78BFA"/>
+  <text x="480" y="551" fill="#090909" font-size="18" font-family="Georgia, serif" text-anchor="middle">agende pelo WhatsApp</text>
+  <g fill="#fff"><path d="M90 200 v120" stroke="#fff" stroke-width="2"/><path d="M90 320 l6 10 -6 10 -6 -10z"/><path d="M700 470 l5 10 10 5 -10 5 -5 10 -5 -10 -10 -5 10 -5z"/></g>
+</svg>

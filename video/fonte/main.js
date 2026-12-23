@@ -5,7 +5,7 @@ const E={o:p=>1-Math.pow(1-p,4),x:p=>p>=1?1:1-Math.pow(2,-10*p),io:p=>p<.5?8*p**
 const P=(t,a,d,e=E.o)=>e(cl((t-a)/d));
 const v=document.getElementById('v');
 function rnd(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
-const h=(html,p=v)=>{const d=document.createElement('div');d.innerHTML=html.trim();const e=d.firstChild;p.appendChild(e);return e};
+var h=(html,p=v)=>{const d=document.createElement('div');d.innerHTML=html.trim();const e=d.firstChild;p.appendChild(e);return e};
 const Q=(e,s)=>[...e.querySelectorAll(s)];
 const T=(e,s,o)=>{e.style.transform=s;if(o!==undefined)e.style.opacity=o};
 const vis=(e,on)=>{e.style.visibility=on?'visible':'hidden';return on};

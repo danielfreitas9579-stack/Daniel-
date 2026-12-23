@@ -1,0 +1,58 @@
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Bebas;src:url(node_modules/@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2)}
+@font-face{font-family:Playfair;font-weight:700;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:Playfair;font-weight:400;font-style:italic;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-400-italic.woff2)}
+@font-face{font-family:Cormorant;font-weight:500;src:url(node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2)}
+@font-face{font-family:Cormorant;font-weight:500;font-style:italic;src:url(node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2)}
+@font-face{font-family:Grotesk;font-weight:500;src:url(node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2)}
+@font-face{font-family:Grotesk;font-weight:700;src:url(node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:400;src:url(node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent}
+body{font-family:Inter,sans-serif;color:#fff}
+.stage{width:1600px;height:1200px;position:relative;overflow:hidden;perspective:2600px}
+.stage.sq{width:1200px;height:1200px}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.abs{position:absolute}
+
+/* ---------- Celular ---------- */
+.phone{position:absolute;width:420px;height:870px;border-radius:66px;padding:14px;
+ background:linear-gradient(145deg,#3b3b40,#121214 40%,#26262a);
+ box-shadow:inset 0 0 0 2px #55555c,inset 0 0 0 6px #0b0b0c,0 60px 80px -20px rgba(0,0,0,.65),0 30px 40px -25px rgba(0,0,0,.5)}
+.phone .screen{position:relative;width:100%;height:100%;border-radius:54px;overflow:hidden;background:#000}
+.phone .island{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000;z-index:5}
+.phone .glare{position:absolute;inset:0;border-radius:54px;background:linear-gradient(115deg,rgba(255,255,255,.14),rgba(255,255,255,0) 35%);z-index:6;pointer-events:none}
+.phone .btn1{position:absolute;left:-4px;top:200px;width:5px;height:70px;border-radius:3px;background:#2a2a2e}
+.phone .btn2{position:absolute;right:-4px;top:240px;width:5px;height:110px;border-radius:3px;background:#2a2a2e}
+.status{height:56px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 34px 8px;font:600 17px Inter;color:#fff}
+.status .icons{display:flex;gap:6px;align-items:center}
+.status .bat{width:26px;height:12px;border:1.5px solid #fff;border-radius:4px;position:relative}
+.status .bat::after{content:"";position:absolute;inset:1.5px 5px 1.5px 1.5px;background:#fff;border-radius:2px}
+
+/* feed genérico */
+.feed{background:#000;height:100%;color:#fff}
+.feed .top{display:flex;justify-content:space-between;align-items:center;padding:10px 20px 12px;font:600 24px Grotesk}
+.feed .user{display:flex;align-items:center;gap:12px;padding:10px 16px;font:600 15px Inter}
+.feed .av{width:38px;height:38px;border-radius:50%;padding:2px;background:linear-gradient(45deg,#7028FF,#A78BFA)}
+.feed .av div{width:100%;height:100%;border-radius:50%;background:#111;border:2px solid #000;display:grid;place-items:center;font:700 13px Grotesk}
+.feed .user small{display:block;font-weight:400;color:#aaa;font-size:12px}
+.feed .acts{display:flex;gap:18px;padding:12px 16px 6px}
+.feed .acts svg{width:27px;height:27px;fill:none;stroke:#fff;stroke-width:1.9}
+.feed .likes{padding:0 16px;font:600 14px Inter}
+.feed .cap{padding:4px 16px;font:400 14px/1.4 Inter;color:#ddd}
+.feed .cap b{color:#fff}
+
+/* ---------- Notebook ---------- */
+.laptop{position:absolute;width:1100px}
+.laptop .lid{width:1100px;height:700px;border-radius:30px 30px 8px 8px;padding:22px;background:#0d0d0f;box-shadow:inset 0 0 0 2px #2b2b30}
+.laptop .lid .scr{width:100%;height:100%;border-radius:8px;overflow:hidden;background:#090909;position:relative}
+.laptop .base{width:1260px;height:34px;margin-left:-80px;border-radius:0 0 40px 40px;background:linear-gradient(#d8d8dc,#9d9da3);position:relative;box-shadow:0 50px 60px -20px rgba(0,0,0,.6)}
+.laptop .base::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:180px;height:12px;border-radius:0 0 12px 12px;background:#b4b4ba}
+
+/* ---------- Posts (1080 base, escalados) ---------- */
+.post{width:1080px;height:1080px;position:relative;overflow:hidden;transform-origin:0 0}
+.story{width:1080px;height:1920px;position:relative;overflow:hidden;transform-origin:0 0}
+.paper{position:absolute;box-shadow:0 2px 3px rgba(0,0,0,.25),0 30px 50px -15px rgba(0,0,0,.55)}

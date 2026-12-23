@@ -1,0 +1,21 @@
+@font-face{font-family:Comic;font-weight:700;src:url(node_modules/@fontsource/comic-neue/files/comic-neue-latin-700-normal.woff2)}
+@font-face{font-family:Lobster;src:url(node_modules/@fontsource/lobster/files/lobster-latin-400-normal.woff2)}
+@font-face{font-family:Pacifico;src:url(node_modules/@fontsource/pacifico/files/pacifico-latin-400-normal.woff2)}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#090909}
+#v{position:absolute;inset:0;overflow:hidden;background:#090909}
+canvas{position:absolute;inset:0}
+.sc{position:absolute;inset:0;perspective:2200px;overflow:hidden}
+.cam{position:absolute;inset:0;transform-style:preserve-3d}
+.a{position:absolute}
+.big{position:absolute;left:70px;width:940px;font-family:Anton;line-height:1.08;text-align:center;color:#fff;text-transform:uppercase}
+.big .ln{display:block;white-space:nowrap;overflow:hidden;padding:.03em 0 .05em}
+.big .w{display:inline-block;white-space:pre}
+.pu{color:#A78BFA}
+.card{position:absolute;overflow:hidden;border-radius:26px;box-shadow:0 40px 70px -15px rgba(0,0,0,.75)}
+.cap{position:absolute;left:90px;width:900px;top:1490px;text-align:center;font:800 56px/1.25 Inter;color:#fff}
+.cap span{display:inline-block;padding:2px 12px;border-radius:14px;text-shadow:0 3px 14px rgba(0,0,0,.95),0 0 3px #000}
+.tag{position:absolute;font:600 26px Inter;color:#d8ccff;letter-spacing:1px;padding:12px 24px;border-radius:40px;background:rgba(9,9,9,.72);border:1px solid rgba(167,139,250,.45);left:50%;transform:translateX(-50%);white-space:nowrap}
+.wm{font:700 40px Grotesk;letter-spacing:1px;white-space:nowrap}
+.note{position:absolute;left:14px;width:364px;height:80px;border-radius:22px;background:#2b2a33;padding:14px 16px;display:flex;gap:12px;align-items:center;font:600 16px/1.25 Inter;color:#fff;box-shadow:0 12px 24px rgba(0,0,0,.5)}
+.note i{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center}
+.note small{display:block;font:400 14px Inter;color:#b9b6c6}

@@ -1,0 +1,9 @@
+{
+  "name": "LendasDoChakra",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": { "Shared": { "$path": "src/shared" }, "Remotes": { "$className": "Folder", "Acao": { "$className": "RemoteEvent" }, "Evento": { "$className": "RemoteEvent" } } },
+    "ServerScriptService": { "Servidor": { "$path": "src/server" } },
+    "StarterPlayer": { "StarterPlayerScripts": { "Cliente": { "$path": "src/client/Main.client.luau", "Hud": { "$path": "src/client/Hud.luau" }, "Fx": { "$path": "src/client/Fx.luau" }, "Animate": { "$path": "src/client/Animate.luau" } } } }
+  }
+}

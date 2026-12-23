@@ -4,9 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NEXO DESIGN | Design para Barbearias</title>
-  <meta name="claude:search" content="Site de uma agência de design especializada em barbearias, em preto, branco e roxo. Apresenta a marca, um portfólio de seis projetos conceituais com filtros por categoria, serviços, etapas de trabalho, preços iniciais e orçamento pelo WhatsApp. Landing page de agência ou portfólio de designer.">
-  <meta name="description" content="NEXO DESIGN: artes para redes sociais, logotipos e identidade visual para barbearias.">
+  <meta name="claude:search" content="Site de uma agência de design especializada em barbearias, em preto, branco e roxo. Mostra mockups realistas de celulares, notebook e papelaria com projetos conceituais filtráveis por categoria, serviços, etapas, preços, perguntas frequentes e orçamento pelo WhatsApp. Landing page de agência ou portfólio de designer.">
+  <meta name="description" content="NEXO DESIGN: posts para Instagram, logotipos, identidade visual e sites para barbearias. Orçamento pelo WhatsApp.">
+  <meta name="theme-color" content="#090909">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://danielfreitas9579-stack.github.io/Daniel-/">
+
+  <!-- Prévia do link quando compartilhado no WhatsApp, Instagram e Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="NEXO DESIGN">
+  <meta property="og:title" content="NEXO DESIGN | Design para Barbearias">
+  <meta property="og:description" content="Posts, logotipos, identidade visual e sites para barbearias. Peça seu orçamento pelo WhatsApp.">
+  <meta property="og:url" content="https://danielfreitas9579-stack.github.io/Daniel-/">
+  <meta property="og:image" content="https://danielfreitas9579-stack.github.io/Daniel-/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- Fontes gratuitas do Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,6 +50,7 @@
         <a href="#artes">Serviços</a>
         <a href="#etapas">Como funciona</a>
         <a href="#servicos">Preços</a>
+        <a href="#duvidas">Dúvidas</a>
         <a href="#contato" class="btn btn--small">Contato</a>
       </nav>
     </div>
@@ -57,9 +72,14 @@
             <a href="#contato" class="btn js-whatsapp">Pedir orçamento</a>
             <a href="#portfolio" class="btn btn--outline">Ver portfólio</a>
           </div>
+          <ul class="hero__facts">
+            <li>Orçamento pelo WhatsApp</li>
+            <li>Ajustes inclusos</li>
+            <li>Arquivos prontos para postar e imprimir</li>
+          </ul>
         </div>
         <div class="hero__image">
-          <img src="img/hero.svg" alt="Exemplo de arte para barbearia em um celular">
+          <img src="img/mockups/hero.webp" alt="Mockup de celular com post conceitual para barbearia e artes para restaurante e loja" width="1000" height="1000" fetchpriority="high">
         </div>
       </div>
     </section>
@@ -113,7 +133,7 @@
         <div class="projects">
           <article class="project reveal" data-category="barbearias">
             <div class="project__img">
-              <img src="img/projetos/barbearia.svg" alt="Barbearia Conceito: Post de agenda e campanha para Instagram, com foco em cortes modernos." width="800" height="600">
+              <button class="project__zoom" aria-label="Ampliar imagem"><img src="img/mockups/barbearia.webp" alt="Barbearia Conceito: Post de agenda e campanha para Instagram, com foco em cortes modernos." width="1200" height="900" loading="lazy" decoding="async"></button>
             </div>
             <div class="project__body">
               <div class="project__meta"><span class="project__cat">Barbearias</span><span class="project__badge">Projeto conceitual</span></div>
@@ -123,7 +143,7 @@
           </article>
           <article class="project reveal" data-category="restaurantes">
             <div class="project__img">
-              <img src="img/projetos/restaurante.svg" alt="Hamburgueria Conceito: Post de cardápio com produto em destaque e chamada para pedido." width="800" height="600">
+              <button class="project__zoom" aria-label="Ampliar imagem"><img src="img/mockups/restaurante.webp" alt="Hamburgueria Conceito: Post de cardápio com produto em destaque e chamada para pedido." width="1200" height="900" loading="lazy" decoding="async"></button>
             </div>
             <div class="project__body">
               <div class="project__meta"><span class="project__cat">Restaurantes</span><span class="project__badge">Projeto conceitual</span></div>
@@ -133,7 +153,7 @@
           </article>
           <article class="project reveal" data-category="lojas">
             <div class="project__img">
-              <img src="img/projetos/loja.svg" alt="Loja de Moda Conceito: Campanha de promoção para lançamento de coleção." width="800" height="600">
+              <button class="project__zoom" aria-label="Ampliar imagem"><img src="img/mockups/loja.webp" alt="Loja de Moda Conceito: Campanha de promoção para lançamento de coleção." width="1200" height="900" loading="lazy" decoding="async"></button>
             </div>
             <div class="project__body">
               <div class="project__meta"><span class="project__cat">Lojas</span><span class="project__badge">Projeto conceitual</span></div>
@@ -143,7 +163,7 @@
           </article>
           <article class="project reveal" data-category="beleza">
             <div class="project__img">
-              <img src="img/projetos/beleza.svg" alt="Estúdio de Beleza Conceito: Arte de promoção para tratamento facial, em tons suaves." width="800" height="600">
+              <button class="project__zoom" aria-label="Ampliar imagem"><img src="img/mockups/beleza.webp" alt="Estúdio de Beleza Conceito: Arte de promoção para tratamento facial, em tons suaves." width="1200" height="900" loading="lazy" decoding="async"></button>
             </div>
             <div class="project__body">
               <div class="project__meta"><span class="project__cat">Beleza</span><span class="project__badge">Projeto conceitual</span></div>
@@ -153,7 +173,7 @@
           </article>
           <article class="project reveal" data-category="identidade-visual">
             <div class="project__img">
-              <img src="img/projetos/identidade.svg" alt="Manual de Marca Conceito: Logotipo, paleta de cores e tipografia organizados em um manual." width="800" height="600">
+              <button class="project__zoom" aria-label="Ampliar imagem"><img src="img/mockups/identidade.webp" alt="Manual de Marca Conceito: Logotipo, paleta de cores e tipografia organizados em um manual." width="1200" height="900" loading="lazy" decoding="async"></button>
             </div>
             <div class="project__body">
               <div class="project__meta"><span class="project__cat">Identidade Visual</span><span class="project__badge">Projeto conceitual</span></div>
@@ -163,7 +183,7 @@
           </article>
           <article class="project reveal" data-category="web-design">
             <div class="project__img">
-              <img src="img/projetos/web.svg" alt="Site Conceito: Site de portfólio para computador e celular, com layout escuro." width="800" height="600">
+              <button class="project__zoom" aria-label="Ampliar imagem"><img src="img/mockups/web.webp" alt="Site Conceito: Site de portfólio para computador e celular, com layout escuro." width="1200" height="900" loading="lazy" decoding="async"></button>
             </div>
             <div class="project__body">
               <div class="project__meta"><span class="project__cat">Web Design</span><span class="project__badge">Projeto conceitual</span></div>
@@ -322,12 +342,49 @@
       </div>
     </section>
 
+    <!-- ===================== PERGUNTAS FREQUENTES ===================== -->
+    <section class="section section--dark" id="duvidas">
+      <div class="container faq">
+        <div class="section__head reveal">
+          <p class="tag">Dúvidas</p>
+          <h2>Perguntas frequentes</h2>
+        </div>
+        <div class="faq__list">
+          <details class="faq__item reveal">
+            <summary>Quanto tempo leva para ficar pronto?</summary>
+            <p>Uma arte avulsa fica pronta em até 2 dias. Logotipos, identidades visuais e sites têm o prazo combinado no orçamento, de acordo com o tamanho do projeto.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Quantos ajustes eu posso pedir?</summary>
+            <p>Cada pacote já inclui ajustes: até 2 na arte avulsa e até 3 no logotipo. O número exato fica escrito no orçamento.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Em quais formatos eu recebo os arquivos?</summary>
+            <p>Você recebe arquivos prontos para postar (PNG ou JPG no tamanho do Instagram) e, quando for impresso, um PDF para a gráfica.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Vocês só atendem barbearias?</summary>
+            <p>Barbearias são a nossa especialidade, mas também criamos para restaurantes, lojas e negócios de beleza.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Os trabalhos do portfólio são de clientes reais?</summary>
+            <p>Não. Os projetos do portfólio são conceituais, com marcas fictícias, criados para mostrar o nosso estilo.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Como faço para pedir um orçamento?</summary>
+            <p>Clique em qualquer botão do WhatsApp, conte sobre o seu negócio e o que você precisa. Respondemos com valor, prazo e o que está incluído.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- ===================== 5. CONTATO (WHATSAPP) ===================== -->
     <section class="section contact" id="contato">
       <div class="container contact__inner">
         <h2>Vamos dar uma cara nova para a sua barbearia?</h2>
         <p>Chame no WhatsApp e receba um orçamento sem compromisso.</p>
         <a href="#" class="btn btn--big js-whatsapp">Falar no WhatsApp</a>
+        <p class="contact__phone">ou salve o número: <strong>(27) 99794-4659</strong></p>
       </div>
     </section>
 
@@ -335,11 +392,36 @@
 
   <!-- ===================== RODAPÉ ===================== -->
   <footer class="footer">
-    <div class="container footer__inner">
-      <span>NEXO<strong>DESIGN</strong></span>
+    <div class="container footer__grid">
+      <div>
+        <a href="#inicio" class="logo"><img src="img/logo.svg" alt="" width="28" height="28"><span>NEXO<strong>DESIGN</strong></span></a>
+        <p class="footer__text">Design para barbearias: posts, logotipos, identidade visual e sites.</p>
+      </div>
+      <div>
+        <h3>Navegação</h3>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#artes">Serviços</a>
+        <a href="#etapas">Como funciona</a>
+        <a href="#servicos">Preços</a>
+        <a href="#duvidas">Dúvidas</a>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <a href="#" class="js-whatsapp">WhatsApp: (27) 99794-4659</a>
+        <span>Atendimento online</span>
+      </div>
+    </div>
+    <div class="container footer__bottom">
       <span>© <span id="ano"></span> NEXO DESIGN. Todos os direitos reservados.</span>
+      <span>Projetos do portfólio são conceituais.</span>
     </div>
   </footer>
+
+  <!-- Janela para ver a imagem do portfólio ampliada -->
+  <dialog class="lightbox" aria-label="Imagem ampliada">
+    <button class="lightbox__close" aria-label="Fechar">×</button>
+    <img src="" alt="">
+  </dialog>
 
   <!-- Botão flutuante do WhatsApp (aparece no canto da tela) -->
   <a href="#" class="whatsapp-float js-whatsapp" aria-label="Falar no WhatsApp">

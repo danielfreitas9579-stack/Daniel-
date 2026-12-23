@@ -76,3 +76,20 @@ if ("IntersectionObserver" in window) {
 } else {
   document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
 }
+
+/* ---------- AMPLIAR IMAGENS DO PORTFÓLIO ---------- */
+const lightbox = document.querySelector(".lightbox");
+if (lightbox && lightbox.showModal) {
+  const imgGrande = lightbox.querySelector("img");
+  document.querySelectorAll(".project__zoom").forEach((botao) => {
+    botao.addEventListener("click", () => {
+      const img = botao.querySelector("img");
+      imgGrande.src = img.src;
+      imgGrande.alt = img.alt;
+      lightbox.showModal();
+    });
+  });
+  lightbox.querySelector(".lightbox__close").addEventListener("click", () => lightbox.close());
+  // Fecha ao clicar fora da imagem
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
+}

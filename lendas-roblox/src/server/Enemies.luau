@@ -31,6 +31,17 @@ local function flat(v: Vector3): Vector3
 	return Vector3.new(v.X, 0, v.Z)
 end
 
+-- Altura do chão num ponto (terreno ou piso do templo).
+local map = workspace:WaitForChild("Mapa")
+local groundParams = RaycastParams.new()
+groundParams.FilterType = Enum.RaycastFilterType.Include
+groundParams.FilterDescendantsInstances = { workspace.Terrain, map:WaitForChild("Templo"), map:WaitForChild("PatioDeTreino") }
+groundParams.IgnoreWater = true
+local function grounded(p: Vector3): Vector3
+	local hit = workspace:Raycast(Vector3.new(p.X, p.Y + 90, p.Z), Vector3.new(0, -200, 0), groundParams)
+	return if hit then hit.Position else p
+end
+
 local function livingPlayers(): { { player: Player, root: BasePart } }
 	local list = {}
 	for _, player in Players:GetPlayers() do
@@ -53,7 +64,8 @@ local function hurtInRadius(center: Vector3, radius: number, amount: number)
 	end
 end
 
-function Enemies.spawn(id: string, zone: string, position: Vector3, hpMult: number?, minion: boolean?): Enemy
+function Enemies.spawn(id: string, zone: string, at: Vector3, hpMult: number?, minion: boolean?): Enemy
+	local position = grounded(at)
 	local def = GameData.Enemies[id]
 	local model = (ServerStorage:WaitForChild("Modelos"):WaitForChild(id) :: Model):Clone()
 	local root = model:FindFirstChild("HumanoidRootPart") :: BasePart
@@ -221,7 +233,7 @@ local function think(enemy: Enemy, players: { { player: Player, root: BasePart }
 	if def.behavior == "dummy" then
 		return
 	end
-	if not root.Parent or root.Position.Y < -25 then
+	if not root.Parent or root.Position.Y < -40 then
 		enemy.model:PivotTo(CFrame.new(enemy.home + Vector3.new(0, 3 * def.scale + 0.1, 0)))
 		return
 	end
@@ -317,7 +329,7 @@ end
 
 function Enemies.start()
 	for _, s in GameData.Spawns do
-		Enemies.spawn(s[1], s[2], Vector3.new(s[3], 0, s[4]))
+		Enemies.spawn(s[1], s[2], Vector3.new(s[3], 20, s[4]))
 	end
 	local elapsed = 0
 	RunService.Heartbeat:Connect(function(dt: number)

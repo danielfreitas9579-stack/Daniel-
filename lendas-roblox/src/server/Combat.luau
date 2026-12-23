@@ -65,7 +65,9 @@ end
 local function inRadius(center: Vector3, radius: number): { Enemies.Enemy }
 	local list = {}
 	for enemy in Enemies.alive do
-		if (enemy.root.Position - center).Magnitude <= radius + 1.5 * enemy.def.scale then
+		-- Mede na horizontal, para funcionar em ladeiras.
+		local delta = enemy.root.Position - center
+		if math.abs(delta.Y) < 16 and Vector3.new(delta.X, 0, delta.Z).Magnitude <= radius + 1.5 * enemy.def.scale then
 			table.insert(list, enemy)
 		end
 	end

@@ -18,8 +18,9 @@ local Hud = {
 	send = function(_kind: string, _a: any?, _b: any?) end,
 }
 
-local GRAY, GREEN, RED = Color3.fromRGB(74, 77, 104), Color3.fromRGB(104, 200, 140), Color3.fromRGB(222, 78, 58)
-local BLUE, INK, CREAM = Color3.fromRGB(84, 168, 255), Color3.fromRGB(24, 26, 44), Color3.fromRGB(250, 240, 220)
+local GRAY, GREEN, RED = Color3.fromRGB(150, 132, 120), Color3.fromRGB(94, 176, 96), Color3.fromRGB(206, 54, 44)
+local BLUE, TAB = Color3.fromRGB(74, 142, 226), Color3.fromRGB(126, 98, 84)
+local MAP_SCALE = 0.55 -- a mesma de tools/gui.luau
 
 local function tween(object: Instance, time: number, goal: { [string]: any })
 	local t = TweenService:Create(object, TweenInfo.new(time, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), goal)
@@ -42,7 +43,6 @@ local function setButton(button: any, text: string, color: Color3?)
 	button.Active = color ~= nil
 	button.AutoButtonColor = color ~= nil
 	button.BackgroundColor3 = color or GRAY
-	button.TextColor3 = if color and color ~= RED then INK else CREAM
 end
 
 -- Avisos ---------------------------------------------------------------
@@ -97,6 +97,7 @@ local function nextLine()
 	end
 	local speaker = GameData.Speakers[line[1]]
 	gui.Dialogo.Nome.Text = speaker.name
+	gui.Dialogo.Etiqueta.Visible = speaker.name ~= ""
 	gui.Dialogo.Nome.TextColor3 = speaker.color
 	gui.Dialogo.Texto.Text = line[2]
 	local ticket = lineTicket
@@ -145,7 +146,7 @@ local TABS = { "Atributos", "Tecnicas", "Armas" }
 local function showTab(name: string)
 	for _, tab in TABS do
 		gui.Menu[tab].Visible = tab == name
-		gui.Menu["Aba" .. tab].BackgroundColor3 = if tab == name then RED else Color3.fromRGB(40, 43, 68)
+		gui.Menu["Aba" .. tab].BackgroundColor3 = if tab == name then RED else TAB
 	end
 end
 function Hud.isOpen(): boolean
@@ -168,7 +169,7 @@ end
 function Hud.setProfile(p: Stats.Profile)
 	Hud.profile = p
 	gui.Status.Selo.Nivel.Text = tostring(p.level)
-	gui.Status.Moedas.Text = `{p.coins} moedas`
+	gui.Status.Moedas.Text = tostring(p.coins)
 	setBar(gui.Status.XP, p.xp, if p.level >= GameData.MAX_LEVEL then 1 else Stats.xpToNext(p.level))
 	local quest, objective = GameData.Quests[p.quest], Stats.objective(p)
 	gui.Missao.Titulo.Text = quest.title
@@ -185,8 +186,8 @@ function Hud.setProfile(p: Stats.Profile)
 		end
 	end
 
-	gui.Menu.Saldo.Text = `{p.coins} moedas`
-	gui.Loja.Saldo.Text = `{p.coins} moedas`
+	gui.Menu.Saldo.Text = tostring(p.coins)
+	gui.Loja.Saldo.Text = tostring(p.coins)
 	gui.Menu.Pontos.Text = `{p.points} pontos livres`
 	for _, id in GameData.AttrOrder do
 		local row = gui.Menu.Atributos[id]
@@ -249,7 +250,7 @@ function Hud.update()
 			local skill = GameData.Skills[button.Name]
 			if skill then
 				local enough = if skill.secret then (chakra :: number) >= (maxChakra :: number) - 1 else (chakra :: number) >= skill.cost
-				b.Simbolo.TextTransparency = if enough then 0 else 0.6
+				b.Apagado.Visible = not enough
 			end
 		end
 	end
@@ -262,6 +263,51 @@ function Hud.update()
 	end
 end
 
+-- Minimapa: o plano desliza por baixo do jogador, que fica no centro.
+local dots: { any } = {}
+local function mapPoint(position: Vector3): UDim2
+	local b = GameData.BOUNDS
+	return UDim2.fromOffset((position.X + b.x) * MAP_SCALE, (position.Z - b.zMin) * MAP_SCALE)
+end
+function Hud.updateMap(position: Vector3, look: Vector3, goal: Vector3?, place: string)
+	local plan = gui.Minimapa.Janela.Plano
+	local at = mapPoint(position)
+	plan.Position = UDim2.fromOffset(66 - at.X.Offset, 66 - at.Y.Offset)
+	gui.Minimapa.Janela.Voce.Rotation = math.deg(math.atan2(look.X, -look.Z)) + 45
+	gui.Minimapa.Lugar.Nome.Text = place
+	if goal then
+		-- Objetivo longe fica preso na borda do mapa, apontando a direção.
+		local reach = 56 / MAP_SCALE
+		plan.Objetivo.Position = mapPoint(position + Vector3.new(math.clamp(goal.X - position.X, -reach, reach), 0, math.clamp(goal.Z - position.Z, -reach, reach)))
+	end
+	local used = 0
+	for _, model in enemies:GetChildren() do
+		local root = model:FindFirstChild("HumanoidRootPart")
+		if model.Name ~= "boneco" and root and root:IsA("BasePart") and (root.Position - position).Magnitude < 160 then
+			used += 1
+			if not dots[used] then
+				dots[used] = plan.Inimigo:Clone()
+				dots[used].Name = "Ponto"
+				dots[used].Parent = plan
+			end
+			dots[used].Position = mapPoint(root.Position)
+			dots[used].Visible = true
+		end
+	end
+	for i = used + 1, #dots do
+		dots[i].Visible = false
+	end
+end
+
+-- Durante a abertura, só o título aparece.
+local HIDDEN = { "Status", "Missao", "Minimapa", "AbrirMenu", "Acoes", "Pocoes" }
+function Hud.showGame(visible: boolean)
+	for _, name in HIDDEN do
+		gui[name].Visible = visible
+	end
+	gui.Abertura.Visible = not visible
+end
+
 -- Ajusta tamanhos para celular, tablet e computador.
 function Hud.layout(touch: boolean)
 	local view = camera.ViewportSize
@@ -270,14 +316,17 @@ function Hud.layout(touch: boolean)
 	for _, name in { "Status", "Missao", "Chefe", "Acoes", "Pocoes" } do
 		gui[name].UIScale.Scale = scale
 	end
-	gui.Missao.Position = UDim2.fromOffset(12, 16 + 92 * scale)
-	gui.AbrirMenu.Position = UDim2.fromOffset(22 + 268 * scale, 8)
+	gui.Missao.Position = UDim2.fromOffset(12, 14 + 92 * scale)
+	local mini = if small then 0.72 else scale
+	gui.Minimapa.UIScale.Scale = mini
+	gui.AbrirMenu.Position = UDim2.new(1, -28 - 132 * mini, 0, 12)
 	gui.Chefe.UIScale.Scale = if small then 0.62 else scale
-	gui.Dialogo.UIScale.Scale = math.min(scale, (view.X - 24) / 560)
+	gui.Dialogo.UIScale.Scale = math.min(scale, (view.X - 40) / 620)
 	-- No celular o diálogo sobe, para não cobrir os botões.
 	gui.Dialogo.AnchorPoint = Vector2.new(0.5, if small then 0 else 1)
-	gui.Dialogo.Position = if small then UDim2.new(0.5, 0, 0, 82) else UDim2.new(0.5, 0, 1, -30 - 64 * scale)
-	gui.Avisos.Position = UDim2.new(0.5, 30, 0, if small then 42 else 14 + 48 * scale)
+	gui.Dialogo.Position = if small then UDim2.new(0.5, 0, 0, 40) else UDim2.new(0.5, 0, 1, -36 - 66 * scale)
+	gui.Avisos.Position = UDim2.new(0.5, 0, 0, if small then 46 else 20 + 56 * scale)
+	gui.Abertura.Logo.UIScale.Scale = math.min(1.4, (view.X - 20) / 640, (view.Y - 20) / 340)
 	-- No toque, sobra espaço à direita para o botão de pulo do Roblox.
 	local right = if not touch then 16 elseif small then 104 else 186
 	gui.Acoes.Position = UDim2.new(1, -right, 1, -12)
@@ -298,6 +347,14 @@ function Hud.layout(touch: boolean)
 end
 
 function Hud.start()
+	task.spawn(function()
+		local ok, image = pcall(function()
+			return Players:GetUserThumbnailAsync(player.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size150x150)
+		end)
+		if ok then
+			gui.Status.Retrato.Foto.Image = image
+		end
+	end)
 	gui.Dialogo.Activated:Connect(nextLine)
 	gui.AbrirMenu.Activated:Connect(Hud.toggleMenu)
 	gui.Menu.Fechar.Activated:Connect(Hud.close)

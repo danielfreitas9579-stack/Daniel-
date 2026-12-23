@@ -197,7 +197,7 @@ function models.npcs(names, marks)
 			o[k] = v
 		end
 		local m = models.rig(id, names[id].name, o)
-		local turn = CF.new(marks[id].X, 0, marks[id].Z) * CF.Angles(0, math.rad(facing[id]), 0)
+		local turn = CF.new(marks[id].X, marks[id].Y + (id == "mirei" and 0.45 or 0), marks[id].Z) * CF.Angles(0, math.rad(facing[id]), 0)
 		for _, p in m:GetChildren() do
 			p.CFrame = turn * p.CFrame
 		end

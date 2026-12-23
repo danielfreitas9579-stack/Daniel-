@@ -3,6 +3,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local StarterGui = game:GetService("StarterGui")
 local SoundService = game:GetService("SoundService")
 local UserInputService = game:GetService("UserInputService")
 local GameData = require(ReplicatedStorage.Shared.GameData)
@@ -127,7 +128,8 @@ local function dodge()
 	params.FilterDescendantsInstances = { player.Character :: Instance, enemies }
 	params.CollisionGroup = "Jogadores"
 	local hit = workspace:Raycast(root.Position, direction * (GameData.DODGE_DISTANCE + 2), params)
-	local distance = if hit then math.max(0, hit.Distance - 2) else GameData.DODGE_DISTANCE
+	-- Subida suave não é parede.
+	local distance = if hit and hit.Normal.Y < 0.5 then math.max(0, hit.Distance - 2) else GameData.DODGE_DISTANCE
 	local velocity = direction * distance / GameData.DODGE_TIME
 	local elapsed = 0
 	while elapsed < GameData.DODGE_TIME and root.Parent do
@@ -138,6 +140,7 @@ local function dodge()
 end
 
 -- Entrada ------------------------------------------------------------------
+local playing = false
 local holding: InputObject? = nil
 local actions: { [string]: () -> () } = {
 	ataque = attack,
@@ -164,7 +167,7 @@ local KEYS: { [Enum.KeyCode]: string } = {
 }
 
 UserInputService.InputBegan:Connect(function(input, processed)
-	if processed then
+	if processed or not playing then
 		return
 	end
 	if input.KeyCode == Enum.KeyCode.M then
@@ -242,6 +245,7 @@ RunService.Heartbeat:Connect(function(dt)
 		return
 	end
 	local p: Stats.Profile? = Hud.profile
+	Hud.updateMap(root.Position, camera.CFrame.LookVector, if p then GameData.Marks[Stats.objective(p).mark] else nil, zone)
 	if p then
 		local mark = GameData.Marks[Stats.objective(p).mark]
 		local distance = (mark - root.Position).Magnitude
@@ -254,7 +258,9 @@ RunService.Heartbeat:Connect(function(dt)
 		if root.Position.Z > (z[1] :: number) then
 			if zone ~= z[2] then
 				zone = z[2] :: string
-				Hud.title(zone)
+				if playing then
+					Hud.title(zone)
+				end
 			end
 			break
 		end
@@ -310,4 +316,32 @@ if GameData.Sounds.musica ~= "" then
 	music.Parent = SoundService
 	music:Play()
 end
-acao:FireServer("pronto")
+
+-- Tela de abertura: a câmera passeia pela vila até o jogador tocar em JOGAR.
+Hud.showGame(false)
+local function orbit()
+	local a = os.clock() * 0.06
+	local eye = Vector3.new(math.sin(a) * 62, 34 + math.sin(a * 1.7) * 6, 8 + math.cos(a) * 62)
+	camera.CameraType = Enum.CameraType.Scriptable
+	camera.CFrame = CFrame.lookAt(eye, Vector3.new(0, 12, 10))
+end
+local orbiting = RunService.RenderStepped:Connect(orbit)
+Hud.gui.Abertura.Logo.Jogar.Activated:Connect(function()
+	if playing then
+		return
+	end
+	playing = true
+	orbiting:Disconnect()
+	camera.CameraType = Enum.CameraType.Custom
+	local _, humanoid = getRoot()
+	if humanoid then
+		camera.CameraSubject = humanoid
+	end
+	Hud.showGame(true)
+	Hud.title(if zone ~= "" then zone else "Vila de Aokiri")
+	acao:FireServer("pronto")
+end)
+-- O minimapa ocupa o lugar da lista de jogadores.
+pcall(function()
+	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
+end)

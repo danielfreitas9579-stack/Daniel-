@@ -141,6 +141,10 @@ roblox.implementMethod("Debris", "AddItem", function(_, item, t)
 		item:Destroy()
 	end)
 end)
+roblox.implementMethod("Players", "GetUserThumbnailAsync", function()
+	return "rbxthumb://teste"
+end)
+roblox.implementMethod("StarterGui", "SetCoreGuiEnabled", function() end)
 roblox.implementMethod("Sound", "Play", function() end)
 roblox.implementMethod("TweenService", "Create", function(_, object, _, goal)
 	local done = signal()
@@ -153,8 +157,14 @@ roblox.implementMethod("TweenService", "Create", function(_, object, _, goal)
 		end)
 	end }
 end)
-roblox.implementMethod("Workspace", "Raycast", function()
-	return nil
+-- Raio para baixo acha o relevo de verdade (ou o piso da arena); os outros passam direto.
+local relief = require("../tools/relief")
+roblox.implementMethod("Workspace", "Raycast", function(_, from, direction)
+	if direction.Y > -100 then
+		return nil
+	end
+	local arena = (from.X ^ 2 + (from.Z + 775) ^ 2) < 64 ^ 2
+	return { Position = V3.new(from.X, arena and 28.4 or relief.height(from.X, from.Z), from.Z), Normal = V3.new(0, 1, 0) }
 end)
 
 -- Save em memória
@@ -186,7 +196,7 @@ local input = game:GetService("UserInputService")
 input.TouchEnabled, input.MouseEnabled = false, true
 workspace.CurrentCamera.ViewportSize = roblox.Vector2.new(1280, 720)
 for _, d in game:GetDescendants() do
-	if d:IsA("BasePart") then
+	if d:IsA("BasePart") and d.ClassName ~= "Terrain" then
 		d.AssemblyLinearVelocity = V3.new()
 		d.Position = d.CFrame.Position
 	elseif d:IsA("Humanoid") then
@@ -332,7 +342,9 @@ end
 local client = game:GetService("StarterPlayer").StarterPlayerScripts.Cliente
 run(client)
 run(game:GetService("ServerScriptService").Servidor.Main)
-remotes.Acao.OnServerEvent:Fire(player, "pronto")
+check(interface.Abertura.Visible and not interface.Status.Visible, "tela de abertura")
+interface.Abertura.Logo.Jogar.Activated:Fire()
+check(interface.Status.Visible and not interface.Abertura.Visible, "JOGAR mostra o jogo")
 check(#enemiesFolder:GetChildren() == 25, "25 inimigos no mapa")
 run_for(1)
 
@@ -380,7 +392,7 @@ local function hunt(zone, done, limit)
 			local delta = goal - root.Position
 			-- anda a 20 passos por segundo; longe demais, teletransporta para poupar tempo
 			local move = if delta.Magnitude > 60 then delta else delta * math.min(1, 20 / 30 / math.max(delta.Magnitude, 0.01))
-			place(root, root.CFrame + V3.new(move.X, 0, move.Z))
+			place(root, CF.new(root.Position.X + move.X, at.Y, root.Position.Z + move.Z))
 		end
 		local hp = humanoid.Health
 		if session.chakra > 45 then
@@ -452,7 +464,7 @@ spend()
 print(`Chega ao chefe: nível {p.level}, ataque {session.stats.atk}, vida {session.stats.maxHp}, {deaths} derrotas em {math.floor(clock)} s`)
 local bossStart = clock
 deaths = 0
-place(root, CF.new(0, 7, -760))
+place(root, CF.new(0, 31.5, -760))
 run_for(1)
 check(enemiesFolder:FindFirstChild("varkun"), "Varkun apareceu")
 check(gui.Chefe.Visible, "barra do chefe na tela")

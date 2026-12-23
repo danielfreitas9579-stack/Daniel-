@@ -45,19 +45,33 @@ for _, m in models.npcs(GameData.Speakers, GameData.Marks) do
 	m.Parent = npcs
 end
 new("Folder", { Name = "Inimigos", Parent = workspace })
+local relief = require("./relief")
+local terrain = new("Terrain", {
+	Name = "Terrain", SmoothGrid = relief.encode(), Decoration = true, WaterColor = rgb(48, 140, 150), WaterTransparency = 0.55, WaterReflectance = 0.6, WaterWaveSize = 0.18, WaterWaveSpeed = 9, Anchored = true, Locked = true, Parent = workspace,
+})
+for material, color in {
+	Grass = rgb(112, 156, 74), LeafyGrass = rgb(92, 134, 68), Ground = rgb(140, 108, 78), Mud = rgb(98, 78, 60), Sand = rgb(206, 184, 140), Pavement = rgb(170, 158, 142),
+	Cobblestone = rgb(150, 142, 136), Slate = rgb(120, 116, 120), Rock = rgb(126, 120, 118), Basalt = rgb(70, 64, 76), Snow = rgb(240, 244, 252), Limestone = rgb(190, 180, 164),
+} do
+	terrain:SetMaterialColor(Enum.Material[material], color)
+end
+new("Clouds", { Cover = 0.58, Density = 0.6, Color = rgb(255, 236, 226), Parent = terrain })
+game:GetService("MaterialService").Use2022Materials = true
 workspace.CurrentCamera = new("Camera", {
-	Name = "Camera", CFrame = roblox.CFrame.lookAt(roblox.Vector3.new(60, 55, 130), roblox.Vector3.new(0, 5, -10)), FieldOfView = 70, Parent = workspace,
+	Name = "Camera", CFrame = roblox.CFrame.lookAt(roblox.Vector3.new(58, 40, 62), roblox.Vector3.new(-6, 6, -60)), FieldOfView = 70, Parent = workspace,
 })
 
 local lighting = game:GetService("Lighting")
 for k, v in {
-	Ambient = rgb(96, 92, 120), OutdoorAmbient = rgb(136, 130, 160), Brightness = 2.4, ClockTime = 16.6, GeographicLatitude = 32,
+	Ambient = rgb(96, 92, 120), OutdoorAmbient = rgb(136, 130, 160), Brightness = 2.4, ClockTime = 16.4, ExposureCompensation = 0.15, Technology = Enum.Technology.Future, LightingStyle = Enum.LightingStyle.Realistic, ShadowSoftness = 0.25, GeographicLatitude = 32,
 	ColorShift_Top = rgb(255, 222, 184), GlobalShadows = true, EnvironmentDiffuseScale = 0.6, EnvironmentSpecularScale = 0.4,
 } do
 	lighting[k] = v
 end
-new("Atmosphere", { Density = 0.3, Offset = 0.2, Color = rgb(228, 214, 224), Decay = rgb(150, 130, 170), Glare = 0.2, Haze = 1.6, Parent = lighting })
+new("Atmosphere", { Density = 0.32, Offset = 0.1, Color = rgb(228, 214, 224), Decay = rgb(150, 130, 170), Glare = 0.2, Haze = 1.6, Parent = lighting })
 new("Sky", { Name = "Ceu", Parent = lighting })
+new("SunRaysEffect", { Intensity = 0.12, Spread = 0.8, Parent = lighting })
+new("DepthOfFieldEffect", { FarIntensity = 0.12, FocusDistance = 60, InFocusRadius = 120, NearIntensity = 0, Parent = lighting })
 new("BloomEffect", { Intensity = 0.5, Size = 20, Threshold = 1.4, Parent = lighting })
 new("ColorCorrectionEffect", { Saturation = 0.14, Contrast = 0.06, TintColor = rgb(255, 250, 244), Parent = lighting })
 

@@ -76,8 +76,8 @@ GameData.Marks = {
 	treino = Vector3.new(-52, 0, -30),
 	campo = Vector3.new(0, 0, -215),
 	bosque = Vector3.new(-12, 0, -420),
-	ryo = Vector3.new(84, 0, -556),
-	arena = Vector3.new(0, 4, -775),
+	ryo = Vector3.new(84, 6, -556),
+	arena = Vector3.new(0, 28.5, -775),
 } :: { [string]: Vector3 }
 GameData.ARENA_RADIUS = 58
 GameData.BOUNDS = { x = 125, zMin = -850, zMax = 115 }
@@ -85,13 +85,13 @@ GameData.BOUNDS = { x = 125, zMin = -850, zMax = 115 }
 -- { inimigo, zona, x, z }
 GameData.Spawns = {
 	{ "boneco", "treino", -58, -36 }, { "boneco", "treino", -50, -40 }, { "boneco", "treino", -42, -36 }, { "boneco", "treino", -60, -24 },
-	{ "ladrao", "campo", -30, -175 }, { "ladrao", "campo", 28, -182 }, { "ladrao", "campo", -8, -215 }, { "ladrao", "campo", 48, -235 },
+	{ "ladrao", "campo", -26, -196 }, { "ladrao", "campo", 28, -200 }, { "ladrao", "campo", 8, -222 }, { "ladrao", "campo", 48, -235 },
 	{ "ladrao", "campo", -52, -240 }, { "ladrao", "campo", 12, -262 }, { "guerreiro_cinza", "campo", -24, -280 },
 	{ "guerreiro_cinza", "bosque", -40, -365 }, { "guerreiro_cinza", "bosque", 26, -385 }, { "guerreiro_cinza", "bosque", -8, -430 },
-	{ "guerreiro_cinza", "bosque", -62, -470 }, { "arqueiro", "bosque", 50, -420 }, { "arqueiro", "bosque", -30, -500 },
+	{ "guerreiro_cinza", "bosque", -50, -480 }, { "arqueiro", "bosque", 50, -420 }, { "arqueiro", "bosque", -30, -500 },
 	{ "arqueiro", "bosque", 12, -525 }, { "ladrao", "bosque", -70, -400 },
 	{ "renegado", "clareira", 66, -545 }, { "renegado", "clareira", 94, -536 }, { "renegado", "clareira", 78, -576 }, { "renegado", "clareira", 102, -568 },
-	{ "guardiao", "templo", -20, -650 }, { "guardiao", "templo", 20, -650 },
+	{ "guardiao", "templo", -17, -682 }, { "guardiao", "templo", 17, -682 },
 } :: { { any } }
 
 export type Objective = { type: string, target: string?, count: number, text: string, mark: string }

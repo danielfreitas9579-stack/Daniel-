@@ -25,6 +25,8 @@ Abra **StarterGui → Interface** na janela *Explorer*. Mude cores, textos, posi
 
 | Objeto | O que é |
 |---|---|
+| `Abertura` | tela de início; desmarque **Visible** para ver o resto enquanto edita e marque de novo no fim |
+| `Minimapa` | mapa pequeno no canto; o desenho fica em `Janela.Plano` |
 | `Status`, `Missao` | vida, chakra, XP, moedas e missão atual |
 | `Acoes`, `Pocoes` | botões de combate |
 | `Menu`, `Loja` | janelas (marque **Visible** para ver enquanto edita e desmarque no fim) |
@@ -33,7 +35,7 @@ Abra **StarterGui → Interface** na janela *Explorer*. Mude cores, textos, posi
 **Não mude os nomes dos objetos**: os scripts encontram cada um pelo nome.
 A posição e a escala dos painéis principais são recalculadas para cada tela em `Cliente.Hud`, na função `Hud.layout`.
 
-O mapa está em **Workspace → Mapa**, os moradores em **Workspace → NPCs** e os inimigos em **ServerStorage → Modelos**.
+As construções estão em **Workspace → Mapa**, o relevo em **Workspace → Terrain** (edite com o *Terrain Editor*), os moradores em **Workspace → NPCs** e os inimigos em **ServerStorage → Modelos**.
 Dano, preços, XP, missões e falas ficam em **ReplicatedStorage → Shared → GameData**.
 
 ## Publicar
@@ -60,5 +62,13 @@ O teste joga o capítulo inteiro numa imitação simples do motor. Ele não subs
 ```bash
 lune run tests/simulacao
 ```
+
+Este confere se dá para andar da vila até o templo e se nenhum inimigo nasce na água.
+
+```bash
+lune run tests/relevo
+```
+
+As texturas são os materiais do próprio Roblox (telha, madeira, pedra, reboco). O relevo é calculado em `tools/relief.luau`.
 
 `default.project.json` serve só para o luau-lsp conferir os tipos.

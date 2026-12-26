@@ -1,0 +1,191 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0f24;
+  --ink: #f4f1ea;
+  --orange: #ff7a12;
+  --red: #c4121e;
+  --blue: #2b6bff;
+  --gold: #ffd23a;
+  --panel: rgba(12, 16, 38, 0.92);
+}
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); overflow: hidden; }
+body { font: 600 16px/1.4 Rajdhani, system-ui, sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.hidden { display: none !important; }
+
+#app { position: fixed; inset: 0; }
+#field { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ------------------------------------------------ HUD */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#board {
+  position: absolute; top: max(8px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px; padding: 4px 14px 4px 8px;
+  background: linear-gradient(180deg, #161c3e, #0b0f24); border: 2px solid #2a3360; border-radius: 12px;
+  font-family: "Russo One", sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+#board .team { display: flex; align-items: center; gap: 6px; font-size: 15px; }
+#board .team i { width: 14px; height: 14px; border-radius: 4px; display: block; }
+#board .t0 i { background: var(--orange); }
+#board .t1 i { background: var(--red); }
+#score { font-size: 24px; display: flex; gap: 4px; }
+#score em { color: #6a74a8; font-style: normal; }
+#clock { font-size: 15px; color: var(--gold); margin-left: 6px; padding-left: 10px; border-left: 2px solid #2a3360; }
+#pauseBtn { position: absolute; top: max(8px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); pointer-events: auto; }
+.round { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #2a3360; background: #141a3a; font-family: "Russo One"; font-size: 14px; }
+
+#chakra {
+  position: absolute; bottom: max(10px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+  width: min(300px, 36vw); text-align: center; font-family: "Russo One"; font-size: 13px; letter-spacing: 0.04em;
+}
+#chakra div { height: 12px; border-radius: 8px; background: #141a3a; border: 2px solid #2a3360; overflow: hidden; margin-top: 3px; }
+#chakraFill { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #2b6bff, #4fc3ff); transition: width 0.15s; }
+#chakra.full #chakraFill { background: linear-gradient(90deg, var(--orange), var(--gold), var(--orange)); background-size: 200% 100%; animation: shine 0.8s linear infinite; }
+#chakra.full #chakraTxt { color: var(--gold); }
+@keyframes shine { to { background-position: -200% 0; } }
+
+#banner {
+  position: absolute; top: 34%; left: 0; right: 0; text-align: center; font-family: "Russo One"; font-size: clamp(44px, 11vw, 110px);
+  color: #fff; -webkit-text-stroke: 3px #0b0f24; text-shadow: 0 0 30px var(--orange); opacity: 0; transform: scale(0.6);
+  transition: opacity 0.2s, transform 0.3s cubic-bezier(.2,1.6,.4,1);
+}
+#banner.on { opacity: 1; transform: scale(1); }
+
+/* ------------------------------------------------ controles */
+#controls { position: absolute; inset: 0; pointer-events: none; }
+#stickZone { position: absolute; left: 0; bottom: 0; width: 46%; height: 72%; pointer-events: auto; touch-action: none; }
+#stickZone .hint { position: absolute; left: 50px; bottom: 26px; font-size: 13px; color: rgba(255,255,255,0.35); }
+#stick {
+  position: absolute; left: 110px; top: calc(100% - 120px); width: 128px; height: 128px; margin: -64px 0 0 -64px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.08), rgba(255,255,255,0.03)); border: 2px solid rgba(255,255,255,0.22);
+  transition: opacity 0.2s; opacity: 0.6;
+}
+#stick.on { opacity: 1; transition: none; }
+#knob { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(255,255,255,0.75); box-shadow: 0 0 16px rgba(79,195,255,0.6); }
+#buttons {
+  position: absolute; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom));
+  width: 250px; height: 220px; pointer-events: none; --s: var(--btn-scale, 1); transform: scale(var(--s)); transform-origin: bottom right;
+}
+.btn {
+  position: absolute; pointer-events: auto; touch-action: none; border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.4); background: rgba(20, 26, 58, 0.72); color: #fff;
+  font-family: "Russo One"; font-size: 13px; line-height: 1.05; width: 72px; height: 72px; display: grid; place-items: center;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.4);
+}
+.btn.down { transform: translateY(3px) scale(0.95); box-shadow: 0 1px 0 rgba(0,0,0,0.4); background: rgba(60, 70, 130, 0.85); }
+.btn.big { width: 92px; height: 92px; right: 0; bottom: 0; font-size: 16px; background: rgba(196, 50, 30, 0.78); border-color: #ffb08a; }
+#bPass { right: 102px; bottom: 6px; background: rgba(43, 107, 255, 0.72); border-color: #9fc0ff; }
+#bDribble { right: 20px; bottom: 104px; background: rgba(40, 150, 70, 0.72); border-color: #a8f0b8; }
+#bSprint { right: 182px; bottom: 0; width: 60px; height: 60px; font-size: 11px; }
+.btn.special { right: 108px; bottom: 96px; width: 84px; height: 84px; font-size: 12px; opacity: 0.45; background: rgba(60, 40, 10, 0.75); border-color: #a08040; }
+.btn.special.ready { opacity: 1; background: radial-gradient(circle, #ffb44a, #ff6a12 70%); border-color: #fff3c0; color: #2a1200; animation: pulse 0.7s ease-in-out infinite alternate; }
+@keyframes pulse { from { box-shadow: 0 0 6px #ffb44a, 0 4px 0 rgba(0,0,0,0.4); } to { box-shadow: 0 0 30px #ff8a1e, 0 4px 0 rgba(0,0,0,0.4); } }
+
+/* ------------------------------------------------ transições e cena 3D */
+.lines {
+  position: absolute; inset: -30%; pointer-events: none; opacity: 0;
+  background: repeating-conic-gradient(from 0deg, rgba(255,255,255,0.9) 0deg 0.7deg, transparent 0.7deg 5deg);
+  -webkit-mask: radial-gradient(circle, transparent 18%, #000 48%); mask: radial-gradient(circle, transparent 18%, #000 48%);
+}
+.lines.on { opacity: 0.75; animation: spin 0.12s steps(2) infinite; }
+@keyframes spin { to { transform: rotate(4deg) scale(1.03); } }
+#zoomFx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#zoomFx .lines { opacity: 0.6; animation: spin 0.1s steps(2) infinite; }
+
+#cine { position: absolute; inset: 0; background: #000; overflow: hidden; }
+#cine3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#cine.invert #cine3d { filter: invert(1) contrast(1.6) grayscale(0.5); }
+#cine .bar { position: absolute; left: 0; right: 0; height: 11%; background: #000; transition: transform 0.35s ease-out; z-index: 3; }
+#cine .bar.top { top: 0; transform: translateY(-100%); }
+#cine .bar.bottom { bottom: 0; transform: translateY(100%); }
+#cine.bars .bar { transform: none; }
+#cineLines { z-index: 2; }
+#cineTitle {
+  position: absolute; left: 4%; bottom: 15%; z-index: 4; pointer-events: none; transform: translateX(-120%) skewX(-12deg);
+  transition: transform 0.35s cubic-bezier(.2,1.4,.4,1);
+}
+#cineTitle.on { transform: translateX(0) skewX(-12deg); }
+#cineTitle .who { font-family: "Russo One"; font-size: clamp(16px, 3vw, 26px); color: #fff; background: var(--c, var(--orange)); display: inline-block; padding: 2px 14px; }
+#cineTitle .tech {
+  font-family: "Russo One"; font-size: clamp(30px, 7vw, 76px); line-height: 1; color: #fff;
+  -webkit-text-stroke: 2px #000; text-shadow: 0 0 22px var(--c, var(--orange)), 4px 4px 0 #000; margin-top: 4px;
+}
+#cineTitle .sub { font-size: clamp(13px, 2vw, 18px); color: #e8e8f0; text-shadow: 0 2px 4px #000; margin-top: 2px; }
+#cineResult {
+  position: absolute; inset: 0; display: grid; place-content: center; text-align: center; z-index: 4; pointer-events: none;
+  opacity: 0; transform: scale(1.8); transition: opacity 0.15s, transform 0.4s cubic-bezier(.2,1.6,.4,1);
+}
+#cineResult.on { opacity: 1; transform: scale(1); }
+#cineResult .big { font-family: "Russo One"; font-size: clamp(56px, 15vw, 150px); color: #fff; -webkit-text-stroke: 3px #000; text-shadow: 0 0 40px var(--c, var(--orange)), 6px 6px 0 #000; line-height: 1; }
+#cineResult .small { font-family: "Russo One"; font-size: clamp(16px, 3vw, 28px); color: var(--gold); text-shadow: 0 2px 6px #000; }
+#cineFlash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 5; }
+#cineSkip { position: absolute; right: 14px; top: 13%; z-index: 6; font-size: 13px; color: rgba(255,255,255,0.7); background: rgba(0,0,0,0.4); padding: 4px 10px; border-radius: 10px; }
+#whiteout { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 20; }
+
+/* ------------------------------------------------ telas */
+.screen { position: absolute; inset: 0; overflow-y: auto; z-index: 10; }
+#menu {
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(255,122,18,0.35), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgba(196,18,30,0.35), transparent 55%),
+    repeating-linear-gradient(90deg, #12402a 0 60px, #0f3a26 60px 120px);
+  touch-action: pan-y;
+}
+#menu::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,15,36,0.55), rgba(11,15,36,0.92)); pointer-events: none; }
+.menuInner { position: relative; max-width: 980px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 18px 24px; display: grid; gap: 14px; }
+h1 { font-family: "Russo One"; font-size: clamp(30px, 6.4vw, 56px); line-height: 1.02; margin: 4px 0 0; letter-spacing: 0.01em; text-shadow: 0 4px 0 #000; }
+h1 span { color: var(--orange); }
+.tag { margin: 4px 0 0; color: #c8cce0; font-size: 16px; }
+#teams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.teamCard {
+  text-align: left; border-radius: 14px; padding: 8px 12px 10px; border: 3px solid #2a3360; background: rgba(14, 18, 42, 0.85);
+  display: grid; gap: 2px;
+}
+.teamCard canvas { width: 100%; height: auto; aspect-ratio: 3 / 1; display: block; }
+.teamCard strong { font-family: "Russo One"; font-size: 22px; }
+.teamCard small { color: #aab0cc; font-size: 14px; }
+.teamCard[data-team="konoha"].sel { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,122,18,0.3), 0 0 30px rgba(255,122,18,0.35); }
+.teamCard[data-team="akatsuki"].sel { border-color: #ff3a4a; box-shadow: 0 0 0 3px rgba(196,18,30,0.35), 0 0 30px rgba(196,18,30,0.4); }
+.opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 14px; }
+.opt label { display: block; font-size: 14px; color: #aab0cc; margin-bottom: 3px; }
+.seg { display: flex; background: #0e1230; border: 2px solid #2a3360; border-radius: 10px; padding: 2px; }
+.seg button { flex: 1; min-height: 40px; border: 0; background: transparent; border-radius: 8px; font-size: 15px; color: #c8cce0; }
+.seg button.on { background: #2a3360; color: #fff; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.cta { min-height: 52px; padding: 0 34px; border-radius: 12px; border: 0; background: linear-gradient(180deg, #ff9a3a, #ff6a12); color: #1a0a00; font-family: "Russo One"; font-size: 22px; box-shadow: 0 5px 0 #a43c00; }
+.cta:active { transform: translateY(3px); box-shadow: 0 2px 0 #a43c00; }
+.ghost { min-height: 46px; padding: 0 20px; border-radius: 12px; border: 2px solid #3a4478; background: rgba(20,26,58,0.8); font-size: 17px; }
+.how { background: rgba(14,18,42,0.85); border: 2px solid #2a3360; border-radius: 12px; padding: 8px 14px; }
+.how summary { font-family: "Russo One"; font-size: 16px; cursor: pointer; min-height: 32px; display: flex; align-items: center; }
+.how ul { margin: 6px 0 4px; padding-left: 18px; color: #d8dbea; font-weight: 500; }
+.legal { margin: 0; font-size: 13px; color: #8a90b0; font-weight: 500; }
+
+.panel { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(380px, 92vw); padding: 22px; border-radius: 18px; background: var(--panel); border: 2px solid #2a3360; display: grid; gap: 10px; text-align: center; }
+.panel h2 { font-family: "Russo One"; font-size: 32px; margin: 0 0 4px; }
+#pause, #end { background: rgba(5, 8, 20, 0.6); }
+.endScore { font-family: "Russo One"; font-size: 40px; margin: 0; }
+.endStats { margin: 0 0 6px; color: #c8cce0; }
+
+#rotate { position: absolute; inset: 0; z-index: 30; background: rgba(5,8,20,0.94); display: grid; place-items: center; text-align: center; }
+#rotate div { display: grid; gap: 10px; padding: 20px; }
+#rotate b { font-family: "Russo One"; font-size: 28px; }
+#loading { position: absolute; inset: 0; z-index: 25; display: grid; place-items: center; background: rgba(0,0,0,0.55); font-family: "Russo One"; font-size: 20px; }
+
+@media (max-height: 460px) {
+  .menuInner { gap: 8px; padding-top: 10px; }
+  .tag { font-size: 14px; }
+  .teamCard canvas { aspect-ratio: 4 / 1; }
+  .teamCard small { display: none; }
+  .opts { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .opt label { font-size: 12px; }
+  .seg button { font-size: 13px; min-height: 36px; padding: 0 2px; }
+  #buttons { --btn-scale: 0.88; }
+}
+@media (max-width: 640px) and (min-height: 461px) {
+  .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lines.on, #zoomFx .lines, .btn.special.ready, #chakra.full #chakraFill { animation: none; }
+}

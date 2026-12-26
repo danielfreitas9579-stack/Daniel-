@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Naruto Ultimate Soccer (jogo de fã)</title>
+<meta name="claude:search" content="Jogo de futebol 5 contra 5 visto de cima, feito por fã e não oficial, com personagens ninja estilo anime. Você controla o time com joystick e botões na tela ou teclado, passa, dribla, chuta e enche a barra de chakra para soltar um chute especial. O chute especial abre uma cena cinematográfica em 3D com aura, raios, chamas e câmera lenta até o gol. Parecido com jogos de futebol arcade e jogos de luta de anime.">
+<meta name="theme-color" content="#0b0f24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="field" aria-label="Campo de futebol"></canvas>
+
+  <!-- placar e barra de chakra -->
+  <div id="hud" class="hidden">
+    <div id="board">
+      <span class="team t0"><i></i><b id="n0">KON</b></span>
+      <span id="score"><b id="s0">0</b><em>:</em><b id="s1">0</b></span>
+      <span class="team t1"><b id="n1">AKA</b><i></i></span>
+      <span id="clock">3:00</span>
+    </div>
+    <button id="pauseBtn" class="round" aria-label="Pausar">II</button>
+    <div id="chakra"><span id="chakraTxt">CHAKRA</span><div><i id="chakraFill"></i></div></div>
+    <div id="banner"></div>
+  </div>
+
+  <!-- controles de toque -->
+  <div id="controls" class="hidden">
+    <div id="stickZone"><div id="stick"><div id="knob"></div></div><span class="hint">mover</span></div>
+    <div id="buttons">
+      <button data-btn="special" id="bSpecial" class="btn special"><span>CHUTE<br>FORTE</span></button>
+      <button data-btn="shoot" id="bShoot" class="btn big">CHUTE</button>
+      <button data-btn="pass" id="bPass" class="btn">PASSE</button>
+      <button data-btn="dribble" id="bDribble" class="btn">DRIBLE</button>
+      <button data-btn="sprint" id="bSprint" class="btn small">CORRER</button>
+    </div>
+  </div>
+
+  <!-- transição 2D → 3D -->
+  <div id="zoomFx" class="hidden"><div class="lines"></div></div>
+
+  <!-- cena cinematográfica 3D -->
+  <div id="cine" class="hidden">
+    <canvas id="cine3d"></canvas>
+    <div class="bar top"></div><div class="bar bottom"></div>
+    <div id="cineLines" class="lines"></div>
+    <div id="cineTitle"><div class="who"></div><div class="tech"></div><div class="sub"></div></div>
+    <div id="cineResult"><div class="big"></div><div class="small"></div></div>
+    <div id="cineFlash"></div>
+    <div id="cineSkip">toque para pular</div>
+  </div>
+  <div id="whiteout"></div>
+
+  <!-- menu -->
+  <section id="menu" class="screen">
+    <div class="menuInner">
+      <header>
+        <h1><span>NARUTO</span> ULTIMATE SOCCER</h1>
+        <p class="tag">Futebol ninja 5 contra 5 · chutes especiais em 3D · jogo de fã, não oficial</p>
+      </header>
+      <div id="teams">
+        <button class="teamCard" data-team="konoha"><canvas width="360" height="120"></canvas><strong>Konoha</strong><small>Naruto · Sasuke · Rock Lee · Kakashi · Neji</small></button>
+        <button class="teamCard" data-team="akatsuki"><canvas width="360" height="120"></canvas><strong>Akatsuki</strong><small>Itachi · Madara · Gaara · Pain · Kisame</small></button>
+      </div>
+      <div class="opts">
+        <div class="opt"><label>Dificuldade</label><div class="seg" data-opt="diff"><button data-v="0">Fácil</button><button data-v="1">Normal</button><button data-v="2">Difícil</button></div></div>
+        <div class="opt"><label>Tempo</label><div class="seg" data-opt="mins"><button data-v="2">2 min</button><button data-v="3">3 min</button><button data-v="5">5 min</button></div></div>
+        <div class="opt"><label>Gráficos</label><div class="seg" data-opt="quality"><button data-v="0">Leve</button><button data-v="1">Bonito</button></div></div>
+        <div class="opt"><label>Cena especial</label><div class="seg" data-opt="short"><button data-v="0">Completa</button><button data-v="1">Curta</button></div></div>
+        <div class="opt"><label>Voz do golpe</label><div class="seg" data-opt="voice"><button data-v="1">Sim</button><button data-v="0">Não</button></div></div>
+        <div class="opt"><label>Som</label><div class="seg" data-opt="sound"><button data-v="1">Sim</button><button data-v="0">Não</button></div></div>
+      </div>
+      <div class="actions">
+        <button id="playBtn" class="cta">JOGAR</button>
+        <button id="fullBtn" class="ghost">Tela cheia</button>
+      </div>
+      <details class="how">
+        <summary>Como jogar</summary>
+        <ul>
+          <li><b>Joystick</b> (lado esquerdo da tela) ou <b>WASD / setas</b>: mover.</li>
+          <li><b>CHUTE</b> (J): chuta para o gol. Sem a bola, dá um carrinho.</li>
+          <li><b>PASSE</b> (K): passa na direção do joystick. Sem a bola, troca de jogador.</li>
+          <li><b>DRIBLE</b> (U): arrancada que protege a bola. <b>CORRER</b> (segure, L ou Shift).</li>
+          <li>Passes, dribles e roubadas enchem o <b>chakra</b>. Cheio e com a bola: <b>CHUTE FORTE</b> (Espaço) abre a cena especial em 3D.</li>
+        </ul>
+      </details>
+      <p class="legal">Projeto pessoal de fã, sem fins lucrativos. Naruto e seus personagens pertencem aos seus donos. Modelos, sons e código feitos para este jogo.</p>
+    </div>
+  </section>
+
+  <section id="pause" class="screen hidden">
+    <div class="panel">
+      <h2>Pausa</h2>
+      <button id="resumeBtn" class="cta">Continuar</button>
+      <button id="restartBtn" class="ghost">Reiniciar partida</button>
+      <button id="menuBtn" class="ghost">Menu</button>
+    </div>
+  </section>
+
+  <section id="end" class="screen hidden">
+    <div class="panel">
+      <h2 id="endTitle">Fim de jogo</h2>
+      <p id="endScore" class="endScore"></p>
+      <p id="endStats" class="endStats"></p>
+      <button id="againBtn" class="cta">Jogar de novo</button>
+      <button id="endMenuBtn" class="ghost">Menu</button>
+    </div>
+  </section>
+
+  <div id="rotate" class="hidden"><div><b>Gire o celular</b><span>O jogo fica melhor deitado.</span><button id="rotateOk" class="ghost">Jogar assim mesmo</button></div></div>
+  <div id="loading" class="hidden"><span>Carregando cena 3D…</span></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
